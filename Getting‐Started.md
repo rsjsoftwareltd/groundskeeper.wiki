@@ -100,8 +100,7 @@ Groundskeeper can produce plain-English summaries of your IT status. AI is
 
 See [AI Features](AI-Features) for the full comparison.
 
-<!-- SCREENSHOT: AI Assistant step. Caption: "Choose a local (Ollama) or cloud
-     AI provider, or skip AI entirely." -->
+<img width="537" height="491" alt="image" src="https://github.com/user-attachments/assets/3cbc1af5-0dcf-496a-b2a3-65cebaf168f0" />
 
 ### Connectors
 
@@ -115,8 +114,7 @@ Every connector is read-only and most just need an API key or a hostname. See
 > On the free **Community** edition you can enable up to 5 connectors. Pro
 > lifts that limit.
 
-<!-- SCREENSHOT: Connectors step. Caption: "Enable the connectors relevant to
-     your school. You can add more later from Settings." -->
+<img width="533" height="466" alt="image" src="https://github.com/user-attachments/assets/01788709-1a72-4443-b490-2051ec63549b" />
 
 ### Configure
 
@@ -124,14 +122,13 @@ Here you enter the details for the connectors you enabled -- API keys,
 hostnames, and similar. Each field has inline help explaining where to find
 the value in the source system.
 
-<!-- SCREENSHOT: Configure step. Caption: "Enter the credentials and settings
-     for each connector you enabled." -->
+<img width="536" height="395" alt="image" src="https://github.com/user-attachments/assets/3a4962a4-6d0c-40ee-ab8e-a3ba519880ef" />
 
 ### Done
 
 The final step confirms setup is complete and takes you to the dashboard.
 
-<!-- SCREENSHOT: Done step. Caption: "Setup complete -- on to the dashboard." -->
+<img width="535" height="461" alt="image" src="https://github.com/user-attachments/assets/875f9f66-c2eb-4cf6-af6e-17b957e7fff0" />
 
 ## Step 5 -- Activate your licence key
 
