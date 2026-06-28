@@ -13,8 +13,8 @@ and optional AI-assisted summaries -- all running on your own network.
 - [Connectors](Connectors) -- configuring each data source
 - [AI Features](AI-Features) -- local and cloud AI options
 - [SLT Dashboard](SLT-Dashboard) -- the traffic-light view for leadership
-- [Backup & Restore](Backup-and-Restore)
-- [Troubleshooting & FAQ](Troubleshooting)
+- [Backup and Restore](Backup-and-Restore) -- protecting your configuration and data
+- [Troubleshooting](Troubleshooting) -- common issues and FAQ
 - [Releases](https://github.com/ejjsoftware/groundskeeper/releases) -- download the latest version
 - [Discussions](https://github.com/ejjsoftware/groundskeeper/discussions) -- ask questions, request features, share feedback
 
