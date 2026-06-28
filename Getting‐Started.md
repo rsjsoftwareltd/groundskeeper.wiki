@@ -58,10 +58,7 @@ dashboard is at `https://localhost:8443`. From another machine, use
 > `tools\Trust-GroundskeeperCert.ps1`, which can be pushed via Group Policy to
 > trust the certificate estate-wide. See [Troubleshooting & FAQ](Troubleshooting).
 
-<!-- SCREENSHOT: Start Menu folder showing Open Dashboard / Open Settings /
-     Stop Service / Uninstall shortcuts. Caption: "Groundskeeper adds a Start
-     Menu folder with shortcuts to open the dashboard, open settings, stop the
-     service, and uninstall." -->
+<img width="213" height="172" alt="image" src="https://github.com/user-attachments/assets/be9c1c2a-0ef5-48d7-a6b4-37913852a071" />
 
 ## Step 3 -- Set your admin password
 
@@ -150,9 +147,7 @@ Running a Multi-Academy Trust? The banner also has a **Groundskeeper Central**
 enquiry option -- enter your Group UID and we'll be in touch to arrange a
 Central licence.
 
-<!-- SCREENSHOT: Key request banner on the dashboard. Caption: "Request your
-     free Community key from the dashboard banner. Already have a key? Activate
-     it under Settings > Licence." -->
+<img width="814" height="341" alt="image" src="https://github.com/user-attachments/assets/9465e2da-87e0-41de-a304-fa91fafdefa0" />
 
 ## Step 6 -- You're up and running
 
