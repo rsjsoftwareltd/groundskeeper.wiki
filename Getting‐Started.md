@@ -1,45 +1,174 @@
 # Getting Started
 
+This guide walks through installing Groundskeeper and completing the first-run
+setup wizard. The whole process takes a few minutes, and you can change
+anything later from Settings.
+
+> **Before you start, Groundskeeper is built to be safe by default:**
+> - All data stays on your network -- nothing is stored externally.
+> - Every connection is read-only -- Groundskeeper never changes anything on
+>   the systems it monitors.
+> - You can skip any step in setup and come back to it later.
+
 ## Requirements
 
-- **Operating system**: Windows Server 2019/2022 (domain-joined recommended
-  for Active Directory and Windows Server connectors)
-- **Python**: 3.12
-- **Hardware**: 8 cores / 16 GB RAM recommended. A CPU-only VM is sufficient
+- **Operating system:** Windows Server 2019/2022 (domain-joined recommended
+  for the Active Directory and Windows Server connectors), or Windows 10/11
+  version 1809 or later for evaluation.
+- **Hardware:** 8 cores / 16 GB RAM recommended. A CPU-only VM is sufficient
   for most connectors; local AI summaries run more comfortably with more RAM
-  (see [[AI Features](https://claude.ai/chat/AI-Features)](AI-Features))
-- **Network access**: outbound HTTPS to the cloud services you want to
-  monitor (Meraki, Microsoft 365 / Graph, Action1, Veeam, etc.). No inbound
-  access is required.
+  (see [AI Features](AI-Features)). Bare minimum without local AI is 4 GB RAM.
+- **Disk:** ~2 GB free. Python is bundled in the installer -- there is no
+  separate Python install to manage.
+- **Network:** outbound HTTPS to the cloud services you want to monitor
+  (Meraki, Microsoft 365 / Graph, Action1, Veeam, etc.) and to
+  `api.ejjsoftware.com` for licence activation. **No inbound access is
+  required.**
+- **Permissions:** Administrator rights to install (it runs as a Windows
+  service).
 
-## Installation
+## Step 1 -- Download
 
-1. Download the latest installer from the
-   [[Releases](https://github.com/ejjsoftware/groundskeeper/releases)](https://github.com/ejjsoftware/groundskeeper/releases) page.
-2. Run the installer on your Windows Server VM.
-3. Groundskeeper installs as a Windows Service (via NSSM) and starts
-   automatically.
-4. Open a browser to `http://<server-address>:8000`.
+Download the latest `GroundskeeperSetup.exe` from the
+[Releases page](https://github.com/ejjsoftware/groundskeeper/releases).
 
-## First-run setup
+The release also includes `GKAgentSetup.exe` -- that's the optional endpoint
+agent for per-device monitoring, deployed separately via Group Policy. You
+don't need it to get started; the main installer is all that's required for
+the server.
 
-On first visit, Groundskeeper will:
+## Step 2 -- Install
 
-1. Prompt you to create an **admin password**. This protects the dashboard
-   and all API endpoints — keep it safe, as there's no password reset other
-   than removing the stored hash from `config.yaml` and restarting.
-2. Walk you through a **5-step setup wizard** to configure your first
-   connectors (e.g. Meraki, Microsoft 365, Active Directory).
-3. Let you skip connectors you don't use yet — everything can be configured
-   or changed later in **Settings**.
+Run `GroundskeeperSetup.exe` as Administrator and follow the wizard. It will:
 
-Once setup is complete, the main dashboard will start populating as
-connectors run their first checks (this can take a few minutes depending on
-which connectors are enabled).
+- Install Groundskeeper to `C:\Program Files\Groundskeeper`
+- Register and start the Groundskeeper Windows service (it starts
+  automatically on boot from now on)
+- Open your browser to the first-run setup wizard
 
-## Next steps
+Groundskeeper serves its dashboard over HTTPS on port 8443 by default, using a
+self-signed certificate generated at install time. On the server itself the
+dashboard is at `https://localhost:8443`. From another machine, use
+`https://<server-address>:8443`.
 
-- [[Connectors](https://claude.ai/chat/Connectors)](Connectors) — set up each data source in detail
-- [[AI Features](https://claude.ai/chat/AI-Features)](AI-Features) — enable AI summaries and Ask Groundskeeper
-- [[SLT Dashboard](https://claude.ai/chat/SLT-Dashboard)](SLT-Dashboard) — share the traffic-light view with
-  leadership
+> **Note on the certificate:** because the certificate is self-signed, the
+> first time you open the dashboard your browser will show a security warning.
+> This is expected for a self-hosted tool on your own network. To remove the
+> warning on managed devices, the installer includes
+> `tools\Trust-GroundskeeperCert.ps1`, which can be pushed via Group Policy to
+> trust the certificate estate-wide. See [Troubleshooting & FAQ](Troubleshooting).
+
+<!-- SCREENSHOT: Start Menu folder showing Open Dashboard / Open Settings /
+     Stop Service / Uninstall shortcuts. Caption: "Groundskeeper adds a Start
+     Menu folder with shortcuts to open the dashboard, open settings, stop the
+     service, and uninstall." -->
+
+## Step 3 -- Set your admin password
+
+The first time you open the dashboard, Groundskeeper asks you to create an
+**admin password**. This protects the dashboard and all API endpoints.
+
+> **Keep it safe.** There is no self-service password reset -- recovery means
+> removing the stored password hash from `config.yaml` on the server and
+> restarting the service. See [Troubleshooting & FAQ](Troubleshooting).
+
+## Step 4 -- First-run setup wizard
+
+With the password set, you'll see the five-step setup wizard. Each step is
+optional and reversible -- anything you skip can be configured later from
+Settings.
+
+### Welcome
+
+The opening screen confirms the safety model (data stays local, read-only
+connections, skip-and-return). Click **Get started** to begin.
+
+<!-- SCREENSHOT: Welcome step of the setup wizard. Caption: "The setup wizard
+     opens in your browser after install." -->
+
+### AI Assistant
+
+Groundskeeper can produce plain-English summaries of your IT status. AI is
+**optional and off until you choose a provider**. You can pick:
+
+- **Ollama (local)** -- runs entirely on the server, no data leaves your
+  network, free. Recommended for most schools. Needs ~8 GB RAM.
+- **A cloud provider** (Azure OpenAI, Anthropic Claude) -- more capable, but
+  data is sent to that provider. If you choose cloud, prefer a UK/EU region
+  for data residency.
+- **None** -- skip AI entirely. The dashboard, alerts and SLT view all work
+  fully without it.
+
+See [AI Features](AI-Features) for the full comparison.
+
+<!-- SCREENSHOT: AI Assistant step. Caption: "Choose a local (Ollama) or cloud
+     AI provider, or skip AI entirely." -->
+
+### Connectors
+
+Connectors are how Groundskeeper reads from the systems you already run --
+Meraki, M365, Veeam, your MIS, domain security, and more. Pick the ones
+relevant to your school now; you can add the rest any time.
+
+Every connector is read-only and most just need an API key or a hostname. See
+[Connectors](Connectors) for setup details for each one.
+
+> On the free **Community** edition you can enable up to 5 connectors. Pro
+> lifts that limit.
+
+<!-- SCREENSHOT: Connectors step. Caption: "Enable the connectors relevant to
+     your school. You can add more later from Settings." -->
+
+### Configure
+
+Here you enter the details for the connectors you enabled -- API keys,
+hostnames, and similar. Each field has inline help explaining where to find
+the value in the source system.
+
+<!-- SCREENSHOT: Configure step. Caption: "Enter the credentials and settings
+     for each connector you enabled." -->
+
+### Done
+
+The final step confirms setup is complete and takes you to the dashboard.
+
+<!-- SCREENSHOT: Done step. Caption: "Setup complete -- on to the dashboard." -->
+
+## Step 5 -- Activate your licence key
+
+Groundskeeper needs a licence key to run. The free **Community** key is
+requested from within the dashboard:
+
+1. On first load, the dashboard shows a key request banner.
+2. Enter your name, email, school name, and your school **URN** (or your
+   trust's **Group UID**). Groundskeeper looks the identifier up to confirm
+   your school.
+3. Submit the request. Your Community key is emailed to you, usually within
+   one business day, and Groundskeeper activates it automatically.
+
+If you already have a key (for example you're reinstalling, or upgrading from
+Community to Pro), use **Settings > Licence** to paste it in directly --
+there's an "Already have a key?" link on the banner for exactly this.
+
+Running a Multi-Academy Trust? The banner also has a **Groundskeeper Central**
+enquiry option -- enter your Group UID and we'll be in touch to arrange a
+Central licence.
+
+<!-- SCREENSHOT: Key request banner on the dashboard. Caption: "Request your
+     free Community key from the dashboard banner. Already have a key? Activate
+     it under Settings > Licence." -->
+
+## Step 6 -- You're up and running
+
+Once a key is active and at least one connector is configured, the dashboard
+begins populating as connectors run their first checks (this can take a few
+minutes depending on which connectors are enabled). From here you might want
+to:
+
+- Set up the [SLT Dashboard](SLT-Dashboard) traffic-light view for leadership
+- Add more [Connectors](Connectors)
+- Configure [AI Features](AI-Features) if you skipped them in setup
+- Read [Backup & Restore](Backup-and-Restore) to protect your configuration
+
+Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
+[Discussions](https://github.com/ejjsoftware/groundskeeper/discussions).
