@@ -1,4 +1,4 @@
-# Backup & Restore
+# Backup and Restore
 
 Groundskeeper keeps everything it needs in a small number of files on the
 server. Backing up is mostly a matter of copying those somewhere safe; the
