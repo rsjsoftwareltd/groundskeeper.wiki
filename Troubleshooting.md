@@ -1,4 +1,4 @@
-# Troubleshooting & FAQ
+# Troubleshooting
 
 Common issues and questions. If something here doesn't cover it, ask in
 [Discussions](https://github.com/ejjsoftware/groundskeeper/discussions).
