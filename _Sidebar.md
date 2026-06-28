@@ -9,8 +9,8 @@
 - [Connectors](Connectors)
 - [AI Features](AI-Features)
 - [SLT Dashboard](SLT-Dashboard)
-- [Backup & Restore](Backup-and-Restore)
-- [Troubleshooting & FAQ](Troubleshooting)
+- [Backup and Restore](Backup-and-Restore)
+- [Troubleshooting](Troubleshooting)
 
 ---
 
