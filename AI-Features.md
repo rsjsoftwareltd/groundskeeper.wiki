@@ -1,0 +1,116 @@
+# AI Features
+
+Groundskeeper can use AI to turn raw monitoring data into plain-English
+summaries and answer questions about your IT estate. **AI is entirely
+optional** -- the dashboard, alerts, SLT view and every connector work fully
+without it. You choose whether to enable it, and which provider to use.
+
+> **The short version:** for most schools, run the local **Ollama** option. It
+> runs on your own server, costs nothing, and no data leaves your network. Only
+> choose a cloud provider if you specifically want the extra capability and are
+> comfortable with monitoring summaries being sent to that provider.
+
+## Choosing a provider
+
+AI is pluggable -- you pick one provider and can switch later from
+**Settings > AI Provider**.
+
+### Ollama (local) -- recommended
+
+Ollama runs an open-weight language model **directly on your Groundskeeper
+server**. Nothing is sent to any third party -- summaries are generated
+on-box, which keeps you fully aligned with the "data stays on your network"
+model.
+
+- **Cost:** free.
+- **Privacy:** the strongest option -- no data leaves the server.
+- **Hardware:** needs more RAM than the rest of Groundskeeper. ~8 GB RAM is a
+  sensible floor; more is smoother. It is CPU-only viable -- a GPU helps but
+  isn't required for the summary workload.
+- **Setup:** Groundskeeper can detect Ollama and pull a model for you (the
+  default is a small, capable general model). See setup below.
+
+### Azure OpenAI (cloud)
+
+A cloud provider with strong capability. Monitoring context is sent to your
+Azure OpenAI resource for processing.
+
+- **Cost:** pay-as-you-go via your Azure subscription.
+- **Privacy:** data is sent to Azure. **Prefer a UK or EU region** for data
+  residency. Azure is the cloud option most schools will find easiest to
+  justify, since many already have an Azure tenant and a data-processing
+  relationship with Microsoft.
+
+### Anthropic Claude (cloud)
+
+Another capable cloud provider. Monitoring context is sent to Anthropic's API
+for processing.
+
+- **Cost:** pay-as-you-go via an Anthropic API key.
+- **Privacy:** data is sent to Anthropic. Consider this where your data-handling
+  policy permits a US-based processor.
+
+### None
+
+Leave AI disabled. Everything else in Groundskeeper works exactly the same --
+you simply won't see the AI-generated narrative or the Ask Groundskeeper box.
+
+## Privacy and the PII scrubber
+
+When a **cloud** provider is selected, Groundskeeper runs the monitoring context
+through a **PII scrubber** before sending it, which removes things like IP
+addresses, `DOMAIN\user` names, email addresses, UPNs and MAC addresses from the
+text. This is a best-effort safeguard, not a guarantee -- it reduces what is
+sent but cannot promise that every identifier in free-form data is caught.
+
+Because of that, the privacy trade-off is simple:
+
+- **Local (Ollama):** nothing leaves the server. No scrubbing needed.
+- **Cloud (Azure / Claude):** scrubbed monitoring context is sent to the
+  provider. Choose a region appropriate to your data policy (UK/EU via Azure
+  for the tightest residency), and treat it like any other cloud processor in
+  your records.
+
+Groundskeeper logs a one-time warning when a cloud provider is selected, as a
+reminder that context will leave the network.
+
+## Where AI appears in Groundskeeper
+
+Once enabled, AI shows up in a few places -- all of which simply go quiet if AI
+is off:
+
+- **Dashboard summary** -- a short narrative of the current estate state,
+  refreshed by a background task. The SLT view does **not** depend on AI, so it
+  always loads instantly.
+- **Intelligence page** -- a fuller workspace: an **AI Briefing**, a
+  **Recurring Events** panel highlighting issues that keep coming back, and an
+  **Ask Groundskeeper** box where you can ask free-form questions about your
+  monitoring data ("what should I look at first?", "why does Veeam keep
+  failing?").
+- **AI Diagnostics page** -- provider health, a live call log, latency, and a
+  test-prompt box so you can confirm the AI is working and see exactly what it
+  returns.
+
+## Setting it up
+
+1. Go to **Settings > AI Provider**.
+2. Choose a provider:
+   - **Ollama:** if it isn't installed yet, Groundskeeper can detect it and pull
+     a model, showing progress as it downloads. Once the model is present, AI is
+     ready.
+   - **Azure OpenAI / Claude:** enter the endpoint/region and API key for your
+     resource.
+3. Save. The background summary task picks up the new provider on its next run
+   (every few minutes), or you can trigger a refresh from the Intelligence page.
+4. Check the **AI Diagnostics** page to confirm the provider is healthy and send
+   a test prompt.
+
+You can change provider or turn AI off again at any time -- it never becomes a
+hard dependency.
+
+## See also
+
+- [Getting Started](Getting-Started) -- the AI Assistant step in the setup
+  wizard.
+- [SLT Dashboard](SLT-Dashboard) -- the leadership view, which works with no AI
+  dependency.
