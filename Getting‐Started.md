@@ -83,8 +83,7 @@ Settings.
 The opening screen confirms the safety model (data stays local, read-only
 connections, skip-and-return). Click **Get started** to begin.
 
-<!-- SCREENSHOT: Welcome step of the setup wizard. Caption: "The setup wizard
-     opens in your browser after install." -->
+<img width="535" height="434" alt="image" src="https://github.com/user-attachments/assets/fa235cab-29b3-4218-9c0e-700b557d5f3e" />
 
 ### AI Assistant
 
