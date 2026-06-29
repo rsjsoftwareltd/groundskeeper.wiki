@@ -7,8 +7,10 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Connectors](Connectors)
+- [Firewall and Network](Firewall-and-Network)
 - [AI Features](AI-Features)
 - [SLT Dashboard](SLT-Dashboard)
+- [Central Edition](Central-Edition)
 - [Backup and Restore](Backup-and-Restore)
 - [Troubleshooting](Troubleshooting)
 
