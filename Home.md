@@ -13,6 +13,7 @@ and optional AI-assisted summaries -- all running on your own network.
 - [Connectors](Connectors) -- configuring each data source
 - [AI Features](AI-Features) -- local and cloud AI options
 - [SLT Dashboard](SLT-Dashboard) -- the traffic-light view for leadership
+- [Central Edition](Central-Edition) -- MAT hub-and-spoke aggregation
 - [Backup and Restore](Backup-and-Restore) -- protecting your configuration and data
 - [Troubleshooting](Troubleshooting) -- common issues and FAQ
 - [Releases](https://github.com/ejjsoftware/groundskeeper/releases) -- download the latest version
@@ -20,6 +21,6 @@ and optional AI-assisted summaries -- all running on your own network.
 
 ## About
 
-Groundskeeper is built by **EJJ Software** -- founded by a working school IT
-manager and a software developer. Visit [ejjsoftware.com](https://ejjsoftware.com)
+Groundskeeper is built by **EJJ Software** -- two school IT professionals
+who built it for themselves first. Visit [ejjsoftware.com](https://ejjsoftware.com)
 for more information.
