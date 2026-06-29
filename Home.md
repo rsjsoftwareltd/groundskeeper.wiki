@@ -11,6 +11,7 @@ and optional AI-assisted summaries -- all running on your own network.
 
 - [Getting Started](Getting-Started) -- installation and first-run setup
 - [Connectors](Connectors) -- configuring each data source
+- [Firewall and Network](Firewall-and-Network) -- allowlists and network requirements
 - [AI Features](AI-Features) -- local and cloud AI options
 - [SLT Dashboard](SLT-Dashboard) -- the traffic-light view for leadership
 - [Central Edition](Central-Edition) -- MAT hub-and-spoke aggregation
