@@ -1,4 +1,4 @@
-# Firewall and Network
+# Firewall & Network
 
 Groundskeeper is self-hosted: it runs on a Windows Server on your own network and
 reaches out to the systems it monitors. Most connectors talk to cloud APIs over
@@ -63,7 +63,7 @@ case allow HTTPS from the GK server to the relevant vendor domains.
 | Action1 | `app.eu.action1.com` (EU region) |
 | M365 - Service Health | `graph.microsoft.com`, `login.microsoftonline.com` |
 | M365 - Licence Usage | `graph.microsoft.com`, `login.microsoftonline.com` |
-| WatchGuard Endpoint | WatchGuard Cloud API (EU region) |
+| WatchGuard Endpoint | WatchGuard Cloud API (deu region) |
 | Domain Security | Public DNS + the domains you monitor (SPF/DMARC/TLS checks) |
 | Internet Health | The URLs you test (default: Google, Microsoft 365, GitHub) |
 | School Services | The cloud services you tick (ParentPay, Wonde, RM Unify, etc.) |
@@ -119,22 +119,29 @@ target, (3) any **third-party endpoint firewall** on the target isn't blocking i
 
 ---
 
-## Outbound -- SNMP devices (printers, switches, UPS)
+## Outbound -- SNMP devices (printers, switches, UPS, WatchGuard Firebox)
 
-These connectors poll network hardware using **SNMP v2c over UDP**.
+These connectors poll network hardware using **SNMP over UDP**.
 
 | Connector | Protocol / Port | Target |
 |---|---|---|
 | Printers / MFDs | UDP **161** (SNMP v2c) | Printer management IP |
 | HP Switches | UDP **161** (SNMP v2c) | Switch management IP |
 | UPS | UDP **161** (SNMP v2c) | UPS network management card |
+| WatchGuard Firebox | UDP **161** (SNMPv3) | Firebox management IP |
 
 What to check:
-- **SNMP must be enabled on the device** with a **read-only community string**
-  (commonly `public`) -- set the same string in the connector config.
+- **SNMP must be enabled on the device.** Printers, HP switches and UPS units
+  use **SNMPv2c** with a read-only community string (commonly `public`) --
+  set the same string in the connector config. The **WatchGuard Firebox**
+  uses **SNMPv3** instead (username + authentication password + privacy
+  password) -- configure this in Fireware Web UI or WatchGuard Cloud, not a
+  community string.
 - If the devices are on a **different VLAN/subnet** from the GK server, your
   **network firewall / router ACLs** must allow UDP 161 from the GK server to the
-  device subnet. SNMP is frequently blocked between VLANs by default.
+  device subnet. SNMP is frequently blocked between VLANs by default. For the
+  Firebox specifically, an SNMP management station entry or packet filter
+  policy on the Firebox itself must also allow the GK server's IP.
 - These are read-only polls -- Groundskeeper never writes to the device.
 
 ---
@@ -147,7 +154,6 @@ These reach LAN devices over a specific TCP port (not WMI, not SNMP):
 |---|---|---|
 | Veeam | TCP **9419** (HTTPS REST API) | Veeam B&R server (v11/12/13) |
 | Dell iDRAC | TCP **443** (Redfish API) | iDRAC management IP (not the server OS IP) |
-| WatchGuard Firebox | TCP **8080** (REST API, configurable) | Firebox management IP |
 
 If these devices are on a management VLAN separated from the GK server, allow the
 listed port from the GK server to the device on your network firewall. For Veeam,
@@ -185,7 +191,8 @@ WMI/DCOM (TCP 135 + the dynamic RPC range) from the Groundskeeper server's IP.
 | A **Windows** server/client shows "unreachable via WMI/DCOM" | WMI firewall rule not enabled on target, GK service account not local admin, or a managed endpoint firewall blocking it |
 | **Some** Windows machines work, others don't | Third-party endpoint firewall policy on the failing machines |
 | A **printer/switch/UPS** shows nothing | SNMP not enabled / wrong community string, or UDP 161 blocked between VLANs |
-| **Veeam / iDRAC / Firebox** shows nothing | The device-specific port (9419 / 443 / 8080) blocked between the GK server and the device |
+| **Veeam / iDRAC** shows nothing | The device-specific port (9419 / 443) blocked between the GK server and the device |
+| **WatchGuard Firebox** shows nothing | UDP 161 blocked, SNMPv3 credentials mismatched, or no SNMP management station/packet filter entry on the Firebox allowing the GK server |
 | Agents not appearing | Endpoints can't reach the GK server inbound on 8443 |
 
 ---
