@@ -91,11 +91,22 @@ domain-joined Windows Server, and the relevant RSAT feature must be installed
 
 ### WatchGuard Firebox
 
-- **What it shows:** firewall health, branch-office VPN (BOVPN) tunnel status,
-  and active alarms via the Firebox REST API.
-- **What you need:** the Firebox hostname/IP, REST API port (default 8080), and
-  an account with at least **Status** permissions.
+- **What it shows:** firewall reachability and branch-office VPN (BOVPN)
+  tunnel status, polled directly from the Firebox via SNMPv3.
+- **What you need:** SNMPv3 enabled on the Firebox (Fireware Web UI ->
+  System > SNMP, or for cloud-managed devices, WatchGuard Cloud > Configure
+  > Devices > [Firebox] > Device Configuration > Device Settings > SNMP)
+  with a username, authentication password (SHA or MD5) and privacy
+  password (AES or DES, or none), plus an SNMP management station entry or
+  packet filter policy allowing the Groundskeeper server to poll UDP 161.
 - **Default poll:** 5 minutes.
+
+> WatchGuard's REST API doesn't expose live reachability or VPN tunnel
+> status (the Management API is configuration-only; the Reports API is
+> historical traffic analytics), so this connector polls the Firebox
+> directly over SNMPv3 instead. Alarm traps aren't implemented yet -- that
+> would need a separate always-on trap listener and is tracked as a
+> possible future connector.
 
 ---
 
@@ -162,11 +173,14 @@ domain-joined Windows Server, and the relevant RSAT feature must be installed
 
 ### WatchGuard Endpoint
 
-- **What it shows:** AV/EDR coverage, unprotected endpoints, and active threat
-  detections.
-- **What you need:** OAuth2 client ID and secret plus your account ID, from
-  **WatchGuard Cloud > Administration > API Access** (account ID is under
-  **Account Settings**). UK schools use the **EU** region.
+- **What it shows:** AV/EDR coverage across enrolled endpoints, and new
+  security event alerts (malware, PUPs, exploits, blocked programs, network
+  attacks) from the last 30 days.
+- **What you need:** an Access ID and password (read-only recommended), an
+  API Key, and your Account ID, all from **WatchGuard Cloud > Administration
+  > Managed Access**. Account ID format varies by account type
+  (`ACC-XXXXXX` or `WGC-1-xxxxxxx`) -- it's on the same Managed Access page.
+  UK schools use the **deu** region (WatchGuard's EMEA data region).
 - **Tuning:** coverage warning threshold (default 95% of enrolled endpoints).
 - **Default poll:** 60 minutes.
 
