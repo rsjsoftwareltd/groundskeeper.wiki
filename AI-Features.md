@@ -27,6 +27,20 @@ model.
 - **Hardware:** needs more RAM than the rest of Groundskeeper. ~8 GB RAM is a
   sensible floor; more is smoother. It is CPU-only viable -- a GPU helps but
   isn't required for the summary workload.
+- **What affects response speed:** mostly the **CPU**, not the RAM. Once the
+  model fits in memory, extra RAM gives you headroom rather than speed --
+  answer times are driven by how many cores you have *and* how modern they
+  are. A measured reference point, so you can compare against something real
+  rather than guess: on an **8-core / 16 GB VM with an older-generation CPU**,
+  answers come back in **about 10 seconds** (and use under 8 GB of RAM). A
+  newer CPU may match that on fewer cores. We deliberately don't publish a
+  minimum core count, because core count alone predicts this badly across CPU
+  generations.
+- **If summaries feel slow:** that's usually CPU, not a fault. Summaries are
+  generated in the background on a schedule, so speed matters less than it
+  might seem -- the dashboard reads the cached result rather than waiting on
+  the model. Switching to a smaller model in Settings is the quickest
+  improvement if you want it faster.
 - **Setup:** Groundskeeper can detect Ollama and pull a model for you (the
   default is a small, capable general model). See setup below.
 
