@@ -11,7 +11,9 @@ and optional AI-assisted summaries -- all running on your own network.
 
 - [Getting Started](Getting-Started) -- installation and first-run setup
 - [Connectors](Connectors) -- configuring each data source
+- [What Groundskeeper Watches](What-Groundskeeper-Watches) -- every threshold a school can change, its default, and the rule behind it
 - [Firewall and Network](Firewall-and-Network) -- allowlists and network requirements
+- [Service Account](Service-Account) -- the Windows account the service runs as, and why it matters for remote monitoring
 - [AI Features](AI-Features) -- local and cloud AI options
 - [SLT Dashboard](SLT-Dashboard) -- the traffic-light view for leadership
 - [Central Edition](Central-Edition) -- MAT hub-and-spoke aggregation
@@ -29,4 +31,4 @@ Groundskeeper is built by **EJJ Software** -- two school IT professionals
 who built it for themselves first. Visit [ejjsoftware.com](https://ejjsoftware.com)
 for more information.
 
-_Last updated: 2026-09-03 (v0.127.0)_
+_Last updated: 2026-09-05 (v0.138.2)_
