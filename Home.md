@@ -16,6 +16,9 @@ and optional AI-assisted summaries -- all running on your own network.
 - [SLT Dashboard](SLT-Dashboard) -- the traffic-light view for leadership
 - [Central Edition](Central-Edition) -- MAT hub-and-spoke aggregation
 - [Backup and Restore](Backup-and-Restore) -- protecting your configuration and data
+- [Maintenance Windows](Maintenance-Windows) -- telling Groundskeeper about planned downtime
+- [Alerts and Notifications](Alerts-and-Notifications) -- the digest, immediate alerts, quiet hours and muting
+- [Two-Factor Sign-in](Two-Factor-Login) -- a code from your authenticator app at sign-in
 - [Troubleshooting](Troubleshooting) -- common issues and FAQ
 - [Releases](https://github.com/ejjsoftware/groundskeeper/releases) -- download the latest version
 - [Discussions](https://github.com/ejjsoftware/groundskeeper/discussions) -- ask questions, request features, share feedback
@@ -25,3 +28,5 @@ and optional AI-assisted summaries -- all running on your own network.
 Groundskeeper is built by **EJJ Software** -- two school IT professionals
 who built it for themselves first. Visit [ejjsoftware.com](https://ejjsoftware.com)
 for more information.
+
+_Last updated: 2026-09-03 (v0.127.0)_

@@ -128,3 +128,5 @@ hard dependency.
   wizard.
 - [SLT Dashboard](SLT-Dashboard) -- the leadership view, which works with no AI
   dependency.
+
+_Last updated: 2026-08-23 (v0.89.46)_

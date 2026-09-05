@@ -1,4 +1,4 @@
-# Troubleshooting
+# Troubleshooting & FAQ
 
 Common issues and questions. If something here doesn't cover it, ask in
 [Discussions](https://github.com/ejjsoftware/groundskeeper/discussions).
@@ -16,6 +16,17 @@ they can't verify it. On a self-hosted tool on your own network this is normal.
   `tools\Trust-GroundskeeperCert.ps1`, which can be pushed via Group Policy to
   trust the certificate estate-wide -- handy for a wall display or shared
   machine where you don't want a warning every time.
+
+### Can I use it on my phone?
+
+Yes. Open the same address in your phone's browser (you will meet the same
+certificate warning as above). On a screen narrower than a tablet the
+sidebar becomes a narrow icon rail down the left, and the first page you
+open in a session slides the full menu out with its names for a moment so
+you can see what the icons mean. Tap the chevrons at the bottom of the rail
+to open the full menu over the page, tap the page to close it. The activity
+feed puts each event's buttons in a row under its title, sized for a thumb.
+Nothing changes on a laptop or desktop.
 
 ### The dashboard won't load
 
@@ -108,9 +119,40 @@ agent version, it simply hasn't been updated yet -- deploy the matching
 `GKAgentSetup.exe` from the release. The agent only checks in to your local
 Groundskeeper server, never to the internet.
 
+### How does the agent know it's talking to the right server?
+
+The agent pins your Groundskeeper server's TLS certificate fingerprint the
+first time it checks in successfully, and validates against **only** that
+pinned fingerprint on every checkin afterwards -- this is why endpoints don't
+need `tools\Trust-GroundskeeperCert.ps1` run against them individually just to
+stop checkin failing (see the certificate warning note above for the
+alternative, estate-wide GPO route). If the server's certificate ever changes
+unexpectedly on a later checkin, the agent flags a distinct `cert_mismatch`
+state rather than silently re-trusting it.
+
+That first checkin is a **trust-establishing moment**: whoever the agent
+reaches first is the fingerprint that gets pinned, permanently, and there's no
+way for the agent to tell a legitimate first contact from an intercepted one.
+In practice:
+
+- **Deploy on a network you trust.** Run each endpoint's first checkin on the
+  school's own managed LAN, not somewhere it could be intercepted (an
+  unmanaged guest network, a public network, an untrusted wireless AP).
+- **For extra assurance, verify the fingerprint afterwards.** After an
+  endpoint's first checkin, you can compare the `cert_fingerprint` value in
+  that device's `agent-health.json` against your Groundskeeper server's actual
+  certificate fingerprint (viewable via your browser's certificate details
+  when you visit the dashboard). If they match, the pin is genuine.
+
+This is standard Trust-On-First-Use (TOFU) behaviour -- the same model SSH
+uses for host keys -- rather than something specific to Groundskeeper, but
+it's worth knowing before a wide agent rollout across an estate.
+
 ## See also
 
 - [Getting Started](Getting-Started)
 - [Connectors](Connectors)
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
+
+_Last updated: 2026-09-03 (v0.128.0)_

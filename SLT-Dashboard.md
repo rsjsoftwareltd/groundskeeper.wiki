@@ -56,3 +56,5 @@ tips:
 - [Getting Started](Getting-Started) -- installation and first-run setup.
 - [AI Features](AI-Features) -- note that the SLT view works with AI off.
 - [Connectors](Connectors) -- the data sources behind the traffic lights.
+
+_Last updated: 2026-06-28 (v0.61.2)_

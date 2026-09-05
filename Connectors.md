@@ -29,7 +29,7 @@ domain-joined Windows Server, and the relevant RSAT feature must be installed
 
 ### Cisco Meraki
 
-- **What it shows:** WiFi access point health, switch status, and MT sensor
+- **What it shows:** Wi-Fi access point health, switch status, and MT sensor
   readings across one or more Meraki organisations.
 - **What you need:** a Meraki Dashboard API key, and your organisation ID (or a
   list of organisations for multi-site).
@@ -37,6 +37,16 @@ domain-joined Windows Server, and the relevant RSAT feature must be installed
   -> **API access** -> **Generate API key**. The organisation ID is under
   **Organisation > Settings**. For multiple schools, add one row per Meraki
   org -- the name label feeds through to events.
+- **Firmware upgrades:** Meraki publishes when it will upgrade each
+  network's firmware and reboot its devices. The connector reads that
+  schedule on every poll and shows it at the bottom of its own settings
+  (Connector Settings -> Cisco Meraki). A newly scheduled upgrade is
+  announced on the dashboard feed, and again if Meraki moves or cancels
+  it; the devices it reboots are covered by an automatic maintenance
+  window so their outage on the night is recorded as expected (see
+  [Maintenance Windows](Maintenance-Windows)). Untick *Treat Meraki's
+  scheduled firmware upgrades as maintenance windows* on the connector to
+  turn all of this off.
 - **Default poll:** 5 minutes.
 
 ### Veeam
@@ -65,13 +75,54 @@ domain-joined Windows Server, and the relevant RSAT feature must be installed
   `Add-WindowsFeature RSAT-DHCP`.
 - **Default poll:** 15 minutes.
 
-### HP Switches
+### Switches (SNMP)
 
-- **What it shows:** port status, interface errors and uptime for HP ProCurve
-  and Aruba switches via SNMP v2c.
+- **What it shows:** port status, uplink-vs-device-port classification,
+  interface errors and uptime for any managed switch via SNMP v2c. Tested on
+  HP ProCurve and Aruba; any switch that speaks the standard interface MIB
+  works, and LLDP on the switch improves the port classification. (Called
+  "HP Switches" before v0.105.0 -- the name changed, nothing else did; an
+  existing configuration carries over automatically.)
 - **What you need:** one row per switch (management IP/hostname) and the
   read-only SNMP community string (often `public`).
 - **Default poll:** 5 minutes.
+- **On the Devices page (v0.109.0 and later):** open a switch and the
+  drawer lists every monitored port with its kind (uplink, device port,
+  unclassified), what was last seen at the other end -- the neighbouring
+  switch or access point, or the maker and DHCP name of the device -- and
+  when. The same evidence the feed events use, in one place.
+- **Naming the device (v0.106.0 and later):** with the DNS & DHCP connector
+  enabled and its "remember which device has which address" box ticked
+  (the default), a port event also says which machine was on the port by
+  the name DHCP knows it by -- "1 device seen behind it (a Dell called
+  LIB-PC-07)". The name is remembered for 30 days after DHCP last saw the
+  device, so a PC that was switched off yesterday is still named today.
+- **Uplinks vs device ports (v0.103.0 and later):** Groundskeeper works out
+  which ports lead to another switch or access point and which have a
+  single PC, printer or phone on them, from what the switch reports at the
+  other end (LLDP) and how many devices it has seen behind each port. A
+  port-down event says which kind it was and what was last seen there. Two
+  tick boxes choose whether each kind raises a warning: uplinks are on by
+  default; device ports are on for installs upgrading from an earlier
+  version and off for new installs, because a device port going down is
+  usually just a machine being switched off. Untick a box and that kind of
+  port stays OFF the feed entirely (v0.107.1 and later) -- the port is still
+  tracked, it just says nothing. Ports Groundskeeper cannot classify always
+  warn, as they always have.
+- **Throughput history (v0.110.0 and later):** each monitored port's traffic
+  counters are read every poll and kept as a rate -- 5-minute detail for 48
+  hours, hourly for 7 days, daily for 90 days -- along with every switch
+  reboot and outage. This adds up to about 90 MB to the database on a
+  40-switch estate and far less on a small one; the "Keep throughput
+  history" tick box on the connector turns it off. The per-port charts
+  that read this history arrive in a later release.
+- **Which ports (v0.118.0 and later):** two lists on the connector, one
+  name per line. *Only monitor these ports* limits monitoring to the
+  named ports (leave it empty to monitor every enabled port, the usual
+  choice); *Ignore ports whose name contains* skips the switch's own
+  virtual and management interfaces, and is shown pre-filled with the
+  defaults so you can see and edit what is skipped. Both could previously
+  be set only by editing config.yaml.
 
 ### UPS
 
@@ -313,3 +364,5 @@ are added in Groundskeeper releases; see the
 [Releases page](https://github.com/ejjsoftware/groundskeeper/releases) and
 [Discussions](https://github.com/ejjsoftware/groundskeeper/discussions) to
 request one.
+
+_Last updated: 2026-09-05 (v0.137.1)_

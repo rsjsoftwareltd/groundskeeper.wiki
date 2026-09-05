@@ -126,7 +126,7 @@ These connectors poll network hardware using **SNMP over UDP**.
 | Connector | Protocol / Port | Target |
 |---|---|---|
 | Printers / MFDs | UDP **161** (SNMP v2c) | Printer management IP |
-| HP Switches | UDP **161** (SNMP v2c) | Switch management IP |
+| Switches (SNMP) | UDP **161** (SNMP v2c) | Switch management IP |
 | UPS | UDP **161** (SNMP v2c) | UPS network management card |
 | WatchGuard Firebox | UDP **161** (SNMPv3) | Firebox management IP |
 
@@ -199,3 +199,5 @@ WMI/DCOM (TCP 135 + the dynamic RPC range) from the Groundskeeper server's IP.
 
 *See also: [Connectors](Connectors) for what each connector does, and
 [Troubleshooting](Troubleshooting) for general first-run checks.*
+
+_Last updated: 2026-09-02 (v0.105.0)_

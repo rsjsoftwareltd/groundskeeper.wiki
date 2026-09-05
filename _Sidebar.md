@@ -7,11 +7,16 @@
 - [Home](Home)
 - [Getting Started](Getting-Started)
 - [Connectors](Connectors)
+- [What Groundskeeper Watches](What-Groundskeeper-Watches)
 - [Firewall and Network](Firewall-and-Network)
+- [Service Account](Service-Account)
 - [AI Features](AI-Features)
 - [SLT Dashboard](SLT-Dashboard)
 - [Central Edition](Central-Edition)
 - [Backup and Restore](Backup-and-Restore)
+- [Maintenance Windows](Maintenance-Windows)
+- [Alerts and Notifications](Alerts-and-Notifications)
+- [Two-Factor Sign-in](Two-Factor-Login)
 - [Troubleshooting](Troubleshooting)
 
 ---

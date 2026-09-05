@@ -1,3 +1,15 @@
+<!-- ============================================================ -->
+<!-- MIRROR OF LIVE WIKI PAGE -- includes real GitHub-hosted image URLs. -->
+<!-- Because the <img> links below point at GitHub's user-attachments store,
+     this file is a COMPLETE copy of the live page (text + images). A full
+     Ctrl-A paste-over of the live page from this file is SAFE -- the images
+     come back with the text.
+     Workflow: edit/add images on the live wiki -> paste the live page's full
+     source back into chat -> Claude overwrites this file verbatim. Keep this
+     file a true 1:1 of live.
+     STATUS: all 7 images present -- page fully illustrated. -->
+<!-- ============================================================ -->
+
 # Getting Started
 
 This guide walks through installing Groundskeeper and completing the first-run
@@ -38,6 +50,15 @@ don't need it to get started; the main installer is all that's required for
 the server.
 
 ## Step 2 -- Install
+
+> **What to expect: two security prompts that are normal.** Groundskeeper isn't
+> yet from a code-signed publisher, so Windows SmartScreen will likely show
+> "Windows protected your PC" the first time you run the installer -- click
+> **More info**, then **Run anyway**. A second warning, about the dashboard's
+> certificate, comes later in this step and is explained below. Neither means
+> anything is wrong; both are expected for a self-hosted tool that isn't (yet)
+> signed or on the public internet. Each GitHub release also lists a SHA-256
+> checksum for both installers if you want to verify your download first.
 
 Run `GroundskeeperSetup.exe` as Administrator and follow the wizard. It will:
 
@@ -160,6 +181,11 @@ to:
 - Add more [Connectors](Connectors)
 - Configure [AI Features](AI-Features) if you skipped them in setup
 - Read [Backup & Restore](Backup-and-Restore) to protect your configuration
+- Use the search box above the dashboard's activity feed to find every event
+  mentioning a device or a word, and **Export CSV** (on the feed, and on the
+  Devices page) when a governor or insurer wants a spreadsheet
 
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/ejjsoftware/groundskeeper/discussions).
+
+_Last updated: 2026-09-03 (v0.121.0)_

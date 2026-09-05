@@ -69,3 +69,5 @@ The spoke continues to function normally for its own IT team.
 
 **Can we add schools to the trust after initial setup?**
 Yes. Pair additional spokes at any time from Settings on each new school.
+
+_Last updated: 2026-06-29 (v0.61.8)_
