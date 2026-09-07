@@ -27,7 +27,7 @@ existing network or VPN. School data stays within the trust's own infrastructure
    server, or the IT team's existing Groundskeeper install).
 2. During installation, or via **Settings --> Role**, set this instance to
    **Central Hub**.
-3. Under **Schools in this group**, set this hub's address as schools
+3. Under **Settings --> Schools**, set this hub's address as schools
    should reach it (pre-filled from your browser's address bar), then
    add each school: its pairing bundle is generated in one step and
    carries that address. Share the bundle with the school.
@@ -73,4 +73,4 @@ The spoke continues to function normally for its own IT team.
 **Can we add schools to the trust after initial setup?**
 Yes. Pair additional spokes at any time from Settings on each new school.
 
-_Last updated: 2026-09-07 (v0.157.0)_
+_Last updated: 2026-09-07 (v0.158.0)_
