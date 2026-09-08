@@ -28,6 +28,7 @@ than *when* it speaks.
 - [Active Directory](#active-directory)
 - [AD Account Health](#ad-account-health)
 - [Adobe - Licence Usage](#adobe---licence-usage)
+- [Aruba Central](#aruba-central)
 - [Cisco Meraki](#cisco-meraki)
 - [Dell iDRAC](#dell-idrac)
 - [Devices Left On Overnight](#devices-left-on-overnight)
@@ -89,6 +90,14 @@ Creative Cloud / Document Cloud product profile seat consumption -- warns when a
 | Threshold | Warning threshold (%) | 90 | Warn when consumed seats reach this percentage of the configured quota. Default 90%. |
 | Threshold | Reclaim: dormant threshold (days) | 90 | Flag an enabled AD account with a seat as a reclaim candidate if it hasn't logged on in this many days. |
 | How often | Poll interval (minutes) | 1440 | 1440 = once per day. Adobe's UMAPI rate limits are tight (a few requests per minute) -- daily polling is recommended, not more frequent. |
+
+## Aruba Central
+
+Access point, switch and gateway health via Aruba Central's classic API Gateway (exploratory -- see specs/ARUBA_CENTRAL_CONNECTOR.md; no Aruba tenant has been used to verify the exact API shape)
+
+| | Setting | Default | The rule |
+|---|---|---|---|
+| How often | Poll interval (minutes) | 5 | How often to check device status. 5 minutes recommended. |
 
 ## Cisco Meraki
 
@@ -322,4 +331,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-09-05 (v0.137.1)_
+_Last updated: 2026-09-08 (v0.167.0)_
