@@ -261,6 +261,7 @@ Port status, uplink vs device-port classification, interface errors and uptime f
 | | Setting | Default | The rule |
 |---|---|---|---|
 | Threshold | Interface error threshold (per poll) | 100 | Warn when an interface accumulates more than this many errors between polls. |
+| Threshold | Alert unreachable after (consecutive failed polls) | 2 | How many polls in a row a switch must fail to answer SNMP before it is alerted as unreachable. SNMP runs over UDP, so a single lost packet is normal -- each poll already retries before it counts as a failure, and this waits for that many failed polls (2 recommended) so one blip never emails you. Set to 1 to alert on the first failed poll. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended. |
 
 ## UPS
@@ -340,4 +341,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-09-13 (v0.177.0)_
+_Last updated: 2026-09-21 (v0.180.19)_
