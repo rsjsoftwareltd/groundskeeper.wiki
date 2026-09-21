@@ -274,6 +274,7 @@ Battery capacity, runtime, load and on-battery detection for APC and Eaton UPS u
 | Threshold | Battery critical threshold (%) | 20 | Critical alert when battery capacity falls below this percentage. |
 | Threshold | Runtime warning threshold (minutes) | 10 | Warn when estimated battery runtime falls below this many minutes. |
 | Threshold | Load warning threshold (%) | 80 | Warn when UPS output load exceeds this percentage of capacity. |
+| Threshold | Alert unreachable after (consecutive failed polls) | 2 | How many polls in a row a UPS must fail to answer SNMP before it is alerted as unreachable. SNMP runs over UDP, so a single lost packet is normal -- each poll already retries, and this waits for that many failed polls (2 recommended) so one blip never emails you. Set to 1 to alert on the first failed poll. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended. |
 
 ## Veeam
@@ -341,4 +342,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-09-21 (v0.180.19)_
+_Last updated: 2026-09-21 (v0.180.20)_
