@@ -1,7 +1,7 @@
 # Troubleshooting & FAQ
 
 Common issues and questions. If something here doesn't cover it, ask in
-[Discussions](https://github.com/ejjsoftware/groundskeeper/discussions).
+[Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
 ## Installation & access
 
@@ -72,7 +72,7 @@ do.
 
 ### My licence key won't activate
 
-- Confirm the server can reach **`api.ejjsoftware.com`** over outbound HTTPS --
+- Confirm the server can reach **`api.rsjsoftware.com`** over outbound HTTPS --
   that's where activation and the periodic heartbeat happen.
 - If you requested a Community key, allow up to one business day for it to be
   emailed; activation is then automatic.
@@ -88,7 +88,7 @@ do.
 No school monitoring data is stored externally. Groundskeeper runs on your
 server and reads from your systems locally. The only outbound traffic is:
 
-- The **licence heartbeat** to `api.ejjsoftware.com` (install identity and
+- The **licence heartbeat** to `api.rsjsoftware.com` (install identity and
   status -- no monitoring data).
 - Periodic **version checks** to GitHub (to tell you when an update is
   available -- no monitoring data).
@@ -155,4 +155,4 @@ it's worth knowing before a wide agent rollout across an estate.
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
 
-_Last updated: 2026-09-03 (v0.128.0)_
+_Last updated: 2026-09-22 (v0.180.23)_

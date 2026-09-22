@@ -22,13 +22,13 @@ and optional AI-assisted summaries -- all running on your own network.
 - [Alerts and Notifications](Alerts-and-Notifications) -- the digest, immediate alerts, quiet hours and muting
 - [Two-Factor Sign-in](Two-Factor-Login) -- a code from your authenticator app at sign-in
 - [Troubleshooting](Troubleshooting) -- common issues and FAQ
-- [Releases](https://github.com/ejjsoftware/groundskeeper/releases) -- download the latest version
-- [Discussions](https://github.com/ejjsoftware/groundskeeper/discussions) -- ask questions, request features, share feedback
+- [Releases](https://github.com/rsjsoftwareltd/groundskeeper/releases) -- download the latest version
+- [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) -- ask questions, request features, share feedback
 
 ## About
 
-Groundskeeper is built by **EJJ Software** -- two school IT professionals
-who built it for themselves first. Visit [ejjsoftware.com](https://ejjsoftware.com)
+Groundskeeper is built by **RSJ Software** -- a school IT professional
+who built it for himself first. Visit [rsjsoftware.com](https://rsjsoftware.com)
 for more information.
 
-_Last updated: 2026-09-05 (v0.138.2)_
+_Last updated: 2026-09-22 (v0.180.23)_

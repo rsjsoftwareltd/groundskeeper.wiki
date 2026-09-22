@@ -34,7 +34,7 @@ anything later from Settings.
   separate Python install to manage.
 - **Network:** outbound HTTPS to the cloud services you want to monitor
   (Meraki, Microsoft 365 / Graph, Action1, Veeam, etc.) and to
-  `api.ejjsoftware.com` for licence activation. **No inbound access is
+  `api.rsjsoftware.com` for licence activation. **No inbound access is
   required.**
 - **Permissions:** Administrator rights to install (it runs as a Windows
   service).
@@ -42,7 +42,7 @@ anything later from Settings.
 ## Step 1 -- Download
 
 Download the latest `GroundskeeperSetup.exe` from the
-[Releases page](https://github.com/ejjsoftware/groundskeeper/releases).
+[Releases page](https://github.com/rsjsoftwareltd/groundskeeper/releases).
 
 The release also includes `GKAgentSetup.exe` -- that's the optional endpoint
 agent for per-device monitoring, deployed separately via Group Policy. You
@@ -186,6 +186,6 @@ to:
   Devices page) when a governor or insurer wants a spreadsheet
 
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
-[Discussions](https://github.com/ejjsoftware/groundskeeper/discussions).
+[Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
-_Last updated: 2026-09-03 (v0.121.0)_
+_Last updated: 2026-09-22 (v0.180.23)_

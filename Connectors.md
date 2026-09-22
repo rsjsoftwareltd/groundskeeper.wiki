@@ -361,8 +361,8 @@ GKAgent endpoint agent; see [Getting Started](Getting-Started).)
 You can enable, disable or reconfigure connectors at any time from
 **Settings > Connectors** -- nothing here is locked in at setup. New connectors
 are added in Groundskeeper releases; see the
-[Releases page](https://github.com/ejjsoftware/groundskeeper/releases) and
-[Discussions](https://github.com/ejjsoftware/groundskeeper/discussions) to
+[Releases page](https://github.com/rsjsoftwareltd/groundskeeper/releases) and
+[Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
 request one.
 
-_Last updated: 2026-09-05 (v0.137.1)_
+_Last updated: 2026-09-22 (v0.180.23)_

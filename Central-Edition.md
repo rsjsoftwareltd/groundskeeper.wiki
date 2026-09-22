@@ -46,7 +46,7 @@ adds hub reporting without changing anything for the local IT team.
 ## Licensing
 
 Central is available as an annual subscription per trust group
-(see [groundskeeper.ejjsoftware.com](https://groundskeeper.ejjsoftware.com)
+(see [groundskeeper.rsjsoftware.com](https://groundskeeper.rsjsoftware.com)
 for current pricing). Spoke schools do not need separate Pro licences --
 the Central licence covers the hub and all paired spokes.
 
@@ -73,4 +73,4 @@ The spoke continues to function normally for its own IT team.
 **Can we add schools to the trust after initial setup?**
 Yes. Pair additional spokes at any time from Settings on each new school.
 
-_Last updated: 2026-09-07 (v0.163.0)_
+_Last updated: 2026-09-22 (v0.180.23)_

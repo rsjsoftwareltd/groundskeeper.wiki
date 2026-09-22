@@ -21,5 +21,5 @@
 
 ---
 
-- [Releases](https://github.com/ejjsoftware/groundskeeper/releases)
-- [Discussions](https://github.com/ejjsoftware/groundskeeper/discussions)
+- [Releases](https://github.com/rsjsoftwareltd/groundskeeper/releases)
+- [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions)
