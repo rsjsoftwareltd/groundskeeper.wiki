@@ -6,10 +6,12 @@ installer already preserves them across upgrades.
 
 ## What to back up
 
-Everything lives under `C:\ProgramData\Groundskeeper\Server` (not the install
-directory -- as of v0.66.0, Groundskeeper's writable data is kept separate
-from the application binaries in `C:\Program Files\Groundskeeper`, so the
-service account only ever needs write access to the ProgramData folder). The
+Everything lives under `C:\ProgramData\RSJ Software\Groundskeeper\Server` (not
+the install directory -- as of v0.66.0, Groundskeeper's writable data is kept
+separate from the application binaries in `C:\Program Files\Groundskeeper`, so
+the service account only ever needs write access to the ProgramData folder;
+as of v0.181.0 that folder sits under the `RSJ Software` company folder, beside
+the other RSJ products). The
 two files that matter are:
 
 - **`config.yaml`** -- all your configuration: enabled connectors, their
@@ -117,16 +119,18 @@ Restoring onto a **different** machine is still the manual sequence under
 ### Still worth having your own copy
 
 An automatic backup on the server is a floor, not a ceiling. Including
-`C:\ProgramData\Groundskeeper\Server` in your normal server backup regime
-(Veeam or similar) is still the right thing to do -- it gets the backups
+`C:\ProgramData\RSJ Software\Groundskeeper\Server` in your normal server backup
+regime (Veeam or similar) is still the right thing to do -- it gets the backups
 off the box, and covers `config.yaml` at the same time.
 
-> **Upgrading from a version before v0.66.0?** Groundskeeper moves your
-> existing `config.yaml`, `groundskeeper.db`, and logs from the install
-> directory to `C:\ProgramData\Groundskeeper\Server` automatically the first
-> time the service starts on the new version. You don't need to do anything --
-> just make sure any existing backup job pointed at the old install-directory
-> location gets updated to the new path after upgrading.
+> **Upgrading from a version before v0.181.0?** Groundskeeper moves your
+> existing data folder from `C:\ProgramData\Groundskeeper\Server` to
+> `C:\ProgramData\RSJ Software\Groundskeeper\Server` automatically the first
+> time the service starts on the new version (and, from a version before
+> v0.66.0, out of the install directory in the same step). You don't need to
+> do anything -- just make sure any existing backup job pointed at the old
+> location gets updated to the new path after upgrading. Nothing is deleted:
+> if a file could not be moved, it stays where it was and the log says so.
 >
 > One confusing side effect worth knowing about: you may still find an old
 > `config.yaml` or `groundskeeper.db` sitting in
@@ -169,9 +173,9 @@ note the credentials you'll need ahead of the move.
 1. Install the same (or newer) version of Groundskeeper on the target server.
 2. Stop the Groundskeeper service.
 3. Copy your backed-up `config.yaml` and `groundskeeper.db` into
-   `C:\ProgramData\Groundskeeper\Server`, replacing the fresh ones (create the
-   folder first if it doesn't exist yet -- a fresh install creates it on first
-   service start). If you are restoring one of Groundskeeper's own nightly
+   `C:\ProgramData\RSJ Software\Groundskeeper\Server`, replacing the fresh ones
+   (create the folder first if it doesn't exist yet -- a fresh install creates
+   it on first service start). If you are restoring one of Groundskeeper's own nightly
    backups, it will be named `groundskeeper-YYYYMMDD-HHMMSS.db` -- copy it in
    and **rename it to `groundskeeper.db`**.
    **Delete any `groundskeeper.db-wal` and `groundskeeper.db-shm` files sitting
@@ -218,8 +222,8 @@ two tables against it is worth building into your routine.
 
 ## Suggested routine
 
-- Schedule a copy of `C:\ProgramData\Groundskeeper\Server\config.yaml` +
-  `groundskeeper.db` to a file share, or include that folder in your existing
+- Schedule a copy of `C:\ProgramData\RSJ Software\Groundskeeper\Server\config.yaml`
+  + `groundskeeper.db` to a file share, or include that folder in your existing
   server backup job.
 - Keep at least one copy off the server itself.
 - Test a restore once, onto the same machine, so you know the process before you
@@ -232,4 +236,4 @@ two tables against it is worth building into your routine.
 - [Getting Started](Getting-Started) -- installation and upgrades.
 - [Troubleshooting & FAQ](Troubleshooting).
 
-_Last updated: 2026-09-05 (v0.137.1)_
+_Last updated: 2026-09-22 (v0.181.0)_

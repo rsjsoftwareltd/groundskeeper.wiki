@@ -98,8 +98,8 @@ Security Policy, file permissions, or `sc config` by hand:
 - Grants the account **read access to the TLS private key**, so the app can
   still serve HTTPS once it's running under the account instead of Local System.
 - Grants the account **Modify on the ProgramData data directory**
-  (`C:\ProgramData\Groundskeeper\Server`), so it can write config, the database,
-  and logs.
+  (`C:\ProgramData\RSJ Software\Groundskeeper\Server`), so it can write config,
+  the database, and logs.
 - Grants the account **service-level start/stop control**, which the
   **Restart Service** button on this same screen relies on (see below).
 - Grants the account **Remote Desktop Services "Query Information" rights**
@@ -230,4 +230,4 @@ current account until it is next restarted or upgraded.
 and [Firewall and Network](Firewall-and-Network) for the WMI/DCOM firewall and
 permission checklist.*
 
-_Last updated: 2026-08-27 (v0.95.4)_
+_Last updated: 2026-09-22 (v0.181.0)_
