@@ -234,4 +234,4 @@ two tables against it is worth building into your routine.
 - [Getting Started](Getting-Started) -- installation and upgrades.
 - [Troubleshooting & FAQ](Troubleshooting).
 
-_Last updated: 2026-09-23 (v0.181.4)_
+_Last updated: 2026-09-23 (v0.182.0)_

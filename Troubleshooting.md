@@ -102,21 +102,24 @@ See the privacy notice on the marketing site for the full statement.
 No. Every connector is **read-only** -- Groundskeeper reads status and never
 writes to, reconfigures or controls a monitored system.
 
-## Agent (GKAgent)
+## Agent (RSJ Agent)
 
 ### Do I need the agent?
 
 No -- it's optional. The agentless connectors cover a lot on their own. The
-GKAgent endpoint agent adds richer per-device detail (BitLocker, Defender,
+RSJ Agent, the endpoint agent, adds richer per-device detail (BitLocker, Defender,
 firewall, pending reboots, SMART disk health, battery, crash events, local admin
 audit, update compliance) by running on each endpoint and checking in to your
-local Groundskeeper server. It's deployed separately via Group Policy.
+local Groundskeeper server. It's deployed separately, from **Agent Settings** or
+via Group Policy.
 
 ### The agent version doesn't match the server
 
-The agent shares the server's version number. If an endpoint shows an older
-agent version, it simply hasn't been updated yet -- deploy the matching
-`GKAgentSetup.exe` from the release. The agent only checks in to your local
+That's expected: the RSJ Agent has its own version number, separate from
+Groundskeeper's. Each Groundskeeper release bundles a version of the agent and
+offers it to your machines, and each machine updates itself at a following
+check-in. **Agent Settings -> Devices** shows each machine's agent version and,
+if an update failed, the reason. The agent only checks in to your local
 Groundskeeper server, never to the internet.
 
 ### How does the agent know it's talking to the right server?
@@ -155,4 +158,4 @@ it's worth knowing before a wide agent rollout across an estate.
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
 
-_Last updated: 2026-09-22 (v0.180.23)_
+_Last updated: 2026-09-23 (v0.182.3)_

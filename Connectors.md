@@ -258,9 +258,9 @@ domain-joined Windows Server, and the relevant RSAT feature must be installed
 ## Endpoints (agentless)
 
 These connectors read endpoint data over the network from a domain-joined
-Groundskeeper server, without the optional GKAgent. (For richer per-device
+Groundskeeper server, without the optional RSJ Agent. (For richer per-device
 detail -- BitLocker, Defender, SMART, battery health and more -- deploy the
-GKAgent endpoint agent; see [Getting Started](Getting-Started).)
+RSJ Agent to your endpoints; see [Getting Started](Getting-Started).)
 
 ### Windows Servers
 
@@ -365,4 +365,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
 request one.
 
-_Last updated: 2026-09-22 (v0.180.23)_
+_Last updated: 2026-09-23 (v0.182.3)_

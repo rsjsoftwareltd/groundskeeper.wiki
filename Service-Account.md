@@ -143,7 +143,7 @@ restart the service manually in that case.
 ## Step 3 -- admin rights on monitored machines (WMI connectors)
 
 Only needed if you use the **agentless** Windows server/client connectors (as
-opposed to deploying the GKAgent to those machines, which needs none of this).
+opposed to deploying the RSJ Agent to those machines, which needs none of this).
 Without this step, the Windows Servers **Test connection** button -- and the
 connector itself -- reports **"Access is denied"** for every server: Windows
 requires the calling account to have admin rights on the target machine
@@ -177,7 +177,7 @@ a security audit or Cyber Essentials assessment may flag.
 
 See [Firewall and Network](Firewall-and-Network) for the matching firewall
 rules (TCP 135 + the dynamic RPC range) and the full agentless-WMI checklist.
-If you deploy the GKAgent to endpoints instead, skip this step entirely --
+If you deploy the RSJ Agent to endpoints instead, skip this step entirely --
 the agent reports in over outbound HTTPS and needs no domain account of its
 own (it runs as Local System per endpoint).
 
@@ -230,4 +230,4 @@ current account until it is next restarted or upgraded.
 and [Firewall and Network](Firewall-and-Network) for the WMI/DCOM firewall and
 permission checklist.*
 
-_Last updated: 2026-09-22 (v0.181.0)_
+_Last updated: 2026-09-23 (v0.182.3)_

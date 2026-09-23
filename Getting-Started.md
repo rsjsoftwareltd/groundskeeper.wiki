@@ -44,10 +44,10 @@ anything later from Settings.
 Download the latest `GroundskeeperSetup.exe` from the
 [Releases page](https://github.com/rsjsoftwareltd/groundskeeper/releases).
 
-The release also includes `GKAgentSetup.exe` -- that's the optional endpoint
-agent for per-device monitoring, deployed separately via Group Policy. You
-don't need it to get started; the main installer is all that's required for
-the server.
+The release also includes `RSJAgentSetup.exe` -- the RSJ Agent, the optional
+endpoint agent for per-device monitoring. Groundskeeper carries it too, so you
+can deploy it from **Agent Settings** or via Group Policy. You don't need it to
+get started; the main installer is all that's required for the server.
 
 ## Step 2 -- Install
 
@@ -188,4 +188,4 @@ to:
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
-_Last updated: 2026-09-23 (v0.181.4)_
+_Last updated: 2026-09-23 (v0.182.3)_

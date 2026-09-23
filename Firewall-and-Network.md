@@ -27,7 +27,7 @@ installed it but can't open the dashboard from my PC".
 | Purpose | Direction | Protocol / Port | Where |
 |---|---|---|---|
 | Dashboard (browser) | Inbound to the GK server | TCP **8443** (HTTPS) | Windows Firewall on the GK server |
-| GKAgent check-in | Inbound to the GK server | TCP **8443** (HTTPS) | Windows Firewall on the GK server |
+| RSJ Agent check-in | Inbound to the GK server | TCP **8443** (HTTPS) | Windows Firewall on the GK server |
 
 The installer can add this rule for you (a tick-box during setup). If you declined
 it, manage the firewall centrally by GPO, or want to add it by hand:
@@ -174,7 +174,7 @@ built-in firewall and admin rights look correct, the managed endpoint firewall i
 the usual culprit. Add an allow rule in that product's policy for inbound
 WMI/DCOM (TCP 135 + the dynamic RPC range) from the Groundskeeper server's IP.
 
-> If you deploy the **GKAgent** to endpoints instead of (or alongside) agentless
+> If you deploy the **RSJ Agent** to endpoints instead of (or alongside) agentless
 > scanning, the agent makes an **outbound** HTTPS connection to the GK server on
 > 8443 and reports in -- so it sidesteps the inbound WMI/DCOM firewall question on
 > the endpoint entirely. Agentless is simplest for servers; the agent is often
@@ -200,4 +200,4 @@ WMI/DCOM (TCP 135 + the dynamic RPC range) from the Groundskeeper server's IP.
 *See also: [Connectors](Connectors) for what each connector does, and
 [Troubleshooting](Troubleshooting) for general first-run checks.*
 
-_Last updated: 2026-09-02 (v0.105.0)_
+_Last updated: 2026-09-23 (v0.182.3)_
