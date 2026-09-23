@@ -62,7 +62,7 @@ the server.
 
 Run `GroundskeeperSetup.exe` as Administrator and follow the wizard. It will:
 
-- Install Groundskeeper to `C:\Program Files\Groundskeeper`
+- Install Groundskeeper to `C:\Program Files\RSJ Software\Groundskeeper`
 - Register and start the Groundskeeper Windows service (it starts
   automatically on boot from now on)
 - Open your browser to the first-run setup wizard
@@ -188,4 +188,4 @@ to:
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
-_Last updated: 2026-09-22 (v0.180.23)_
+_Last updated: 2026-09-23 (v0.181.4)_

@@ -8,7 +8,7 @@ installer already preserves them across upgrades.
 
 Everything lives under `C:\ProgramData\RSJ Software\Groundskeeper\Server` (not
 the install directory -- as of v0.66.0, Groundskeeper's writable data is kept
-separate from the application binaries in `C:\Program Files\Groundskeeper`, so
+separate from the application binaries in `C:\Program Files\RSJ Software\Groundskeeper`, so
 the service account only ever needs write access to the ProgramData folder;
 as of v0.181.0 that folder sits under the `RSJ Software` company folder, beside
 the other RSJ products). The
@@ -132,18 +132,16 @@ off the box, and covers `config.yaml` at the same time.
 > location gets updated to the new path after upgrading. Nothing is deleted:
 > if a file could not be moved, it stays where it was and the log says so.
 >
-> One confusing side effect worth knowing about: you may still find an old
-> `config.yaml` or `groundskeeper.db` sitting in
-> `C:\Program Files\Groundskeeper` afterwards, frozen at the date of that
-> upgrade. The migration deliberately never deletes anything from the old
-> location, so stale copies can linger there for ever. **They are not the
-> live files** -- the app only reads the ProgramData location -- and their
-> small size or old date does not mean anything is wrong. If they bother
-> you, the only leftover names are `config.yaml`, `config.yaml.bak`,
-> `groundskeeper.db` (plus `-wal`/`-shm`), and the `logs` folder; everything
-> else in the install directory belongs to the product (in particular,
-> `certs` holds your live HTTPS certificate and `config.example.yaml` is the
-> shipped settings reference -- leave both alone).
+> One confusing side effect worth knowing about: an install that dates from
+> before v0.66.0 may still have an old `config.yaml` or `groundskeeper.db` in
+> its program folder, frozen at the date of that upgrade. **They are not the
+> live files** -- the app only reads the ProgramData location. From v0.182.0
+> the program folder itself moves, from `C:\Program Files\Groundskeeper` to
+> `C:\Program Files\RSJ Software\Groundskeeper`, and any such stale copies are
+> kept, not deleted, in a `program-folder-leftovers` folder inside the data
+> folder above. Everything else in the program folder belongs to the product
+> (in particular, `certs` holds your live HTTPS certificate, which the move
+> carries across -- leave it alone).
 
 ## The DPAPI caveat -- important if you move servers
 
@@ -236,4 +234,4 @@ two tables against it is worth building into your routine.
 - [Getting Started](Getting-Started) -- installation and upgrades.
 - [Troubleshooting & FAQ](Troubleshooting).
 
-_Last updated: 2026-09-22 (v0.181.0)_
+_Last updated: 2026-09-23 (v0.181.4)_
