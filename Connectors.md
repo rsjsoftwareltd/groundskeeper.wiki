@@ -19,8 +19,8 @@ status), longer for slow ones (warranty, certificates, licence counts).
 
 A note on the Windows-infrastructure connectors (Windows Servers/Clients,
 Hyper-V, DNS & DHCP, Active Directory, Endpoint Reports, AD-based discovery):
-these use PowerShell remoting and AD queries, so Groundskeeper should run on a
-domain-joined Windows Server, and the relevant RSAT feature must be installed
+these reach the servers over WMI (DCOM -- WinRM is not needed) and query AD, so
+Groundskeeper should run on a domain-joined Windows Server, and the relevant RSAT feature must be installed
 (noted per connector).
 
 ---
@@ -198,7 +198,7 @@ domain-joined Windows Server, and the relevant RSAT feature must be installed
 
 - **What it shows:** uptime checks for common school cloud services --
   ParentPay, Wonde, Arbor, Bromcom, SIMS Online, RM Unify, Smoothwall Cloud,
-  ScholarPack, eduLink One, Firefly, MCAS, Lightspeed, Senso, Azure, Google
+  CEDAR, eduLink One, Firefly, MCAS, Lightspeed, Senso, Azure, Google
   Workspace, and any custom services you add.
 - **What you need:** nothing but the list of services to watch -- tick the ones
   you use. Custom entries take the form `Name|https://url`.
@@ -344,8 +344,9 @@ RSJ Agent to your endpoints; see [Getting Started](Getting-Started).)
 
 ### MIS Status
 
-- **What it shows:** live service status for your management information system
-  -- Arbor, SIMS, Bromcom or SEEMiS.
+- **What it shows:** live service status for Arbor. SIMS, Bromcom and SEEMiS
+  publish no status page Groundskeeper can read, so choosing one of those posts a
+  one-off note saying so rather than a green light over nothing.
 - **What you need:** just select your MIS provider.
 - **Default poll:** 10 minutes.
 
@@ -375,4 +376,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
 request one.
 
-_Last updated: 2026-09-24 (v0.183.0)_
+_Last updated: 2026-09-24 (v0.183.1)_

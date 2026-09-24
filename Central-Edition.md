@@ -25,8 +25,9 @@ existing network or VPN. School data stays within the trust's own infrastructure
 
 1. Install Groundskeeper on the server that will act as the hub (a trust-level
    server, or the IT team's existing Groundskeeper install).
-2. During installation, or via **Settings --> Role**, set this instance to
-   **Central Hub**.
+2. Enter the trust's Central licence key under **Settings --> Licence**. The
+   server becomes the hub as soon as the key is active -- there is no separate
+   role to choose.
 3. Under **Settings --> Organisation**, set this hub's address as schools
    should reach it (pre-filled from your browser's address bar), then
    add each school: its pairing bundle is generated in one step and
@@ -36,9 +37,10 @@ existing network or VPN. School data stays within the trust's own infrastructure
 
 At each member school:
 
-1. Go to **Settings --> Role** and select **Spoke (MAT member)**.
-2. Enter the hub's address and the pairing code provided by the trust.
-3. Confirm pairing. The school will begin reporting to the hub.
+1. Open the school's **Central** page (`/mat`).
+2. Paste the pairing bundle the trust gave you (it begins `GK-PAIR-V1:` and
+   already carries the hub's address) into **Pairing bundle from hub**.
+3. Click **Apply pairing**. The school will begin reporting to the hub.
 
 The school's own dashboard continues to work exactly as before -- pairing
 adds hub reporting without changing anything for the local IT team.
@@ -47,15 +49,18 @@ adds hub reporting without changing anything for the local IT team.
 
 Central is available as an annual subscription per trust group
 (see [groundskeeper.rsjsoftware.com](https://groundskeeper.rsjsoftware.com)
-for current pricing). Spoke schools do not need separate Pro licences --
-the Central licence covers the hub and all paired spokes.
+for current pricing). Each school in the group holds its own Pro licence;
+Central is a separate fee for the hub on top, so a group pays for each school's
+Pro plus one Central.
 
 ## Requirements
 
 - The hub must be reachable by spoke schools over the network (direct
   or via site-to-site VPN). No inbound internet access is required.
-- Each spoke school must be running Groundskeeper v0.58.0 or later.
-- Windows Server 2019 or 2022 at each site.
+- Keep every school on a current release -- the hub's views rely on what recent
+  versions report.
+- Windows Server 2022 at each site (the platform Groundskeeper is built and
+  tested on).
 
 ## FAQ
 
@@ -71,6 +76,7 @@ The hub marks that school as unreachable and shows the last known status.
 The spoke continues to function normally for its own IT team.
 
 **Can we add schools to the trust after initial setup?**
-Yes. Pair additional spokes at any time from Settings on each new school.
+Yes. Add the school on the hub (**Settings --> Organisation**) and apply its
+pairing bundle on the school's Central page, at any time.
 
-_Last updated: 2026-09-22 (v0.180.23)_
+_Last updated: 2026-09-24 (v0.183.1)_

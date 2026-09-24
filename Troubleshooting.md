@@ -39,14 +39,19 @@ Work through:
   `https://<server-address>:8443` (not `http`, not port 8000).
 - **Firewall:** if you're reaching it from another machine, make sure inbound
   TCP 8443 is allowed to the server on the local network.
-- **Logs:** check the `logs` folder in the install directory for startup errors.
+- **Logs:** check the `logs` folder under
+  `C:\ProgramData\RSJ Software\Groundskeeper\Server` (not the install
+  directory) for startup errors.
 
 ### I've forgotten the admin password
 
-There is no self-service reset. Recovery is done on the server: remove the
-stored password hash from `config.yaml` and restart the Groundskeeper service,
-which returns you to the first-run password prompt. Your configuration and data
-are untouched. (Keep the admin password somewhere safe to avoid needing this.)
+If you have named user accounts (Settings > Users) with a recovery email, and
+email is set up, use **Forgot password?** on the login page. Otherwise --
+including the single password a new install starts with -- recovery is done on
+the server: remove the stored password hash from `config.yaml` and restart the
+Groundskeeper service, which returns you to the first-run password prompt. Your
+configuration and data are untouched. (Keep the admin password somewhere safe to
+avoid needing this.)
 
 ## Connectors
 
@@ -158,4 +163,4 @@ it's worth knowing before a wide agent rollout across an estate.
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
 
-_Last updated: 2026-09-23 (v0.182.4)_
+_Last updated: 2026-09-24 (v0.183.1)_

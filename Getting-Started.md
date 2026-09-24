@@ -24,12 +24,13 @@ anything later from Settings.
 
 ## Requirements
 
-- **Operating system:** Windows Server 2019/2022 (domain-joined recommended
+- **Operating system:** Windows Server 2022, the platform Groundskeeper is built
+  and tested on (domain-joined recommended
   for the Active Directory and Windows Server connectors), or Windows 10/11
   version 1809 or later for evaluation.
 - **Hardware:** 8 cores / 16 GB RAM recommended. A CPU-only VM is sufficient
   for most connectors; local AI summaries run more comfortably with more RAM
-  (see [AI Features](AI-Features)). Bare minimum without local AI is 4 GB RAM.
+  (see [AI Features](AI-Features)). Bare minimum is 8 GB RAM.
 - **Disk:** ~2 GB free. Python is bundled in the installer -- there is no
   separate Python install to manage.
 - **Network:** outbound HTTPS to the cloud services you want to monitor
@@ -188,4 +189,4 @@ to:
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
-_Last updated: 2026-09-23 (v0.182.4)_
+_Last updated: 2026-09-24 (v0.183.1)_
