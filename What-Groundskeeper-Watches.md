@@ -28,7 +28,7 @@ than *when* it speaks.
 - [Active Directory](#active-directory)
 - [AD Account Health](#ad-account-health)
 - [Adobe - Licence Usage](#adobe---licence-usage)
-- [Aruba Central](#aruba-central)
+- [Aruba Central (beta)](#aruba-central-beta)
 - [Cisco Meraki](#cisco-meraki)
 - [Dell iDRAC](#dell-idrac)
 - [Devices Left On Overnight](#devices-left-on-overnight)
@@ -42,7 +42,7 @@ than *when* it speaks.
 - [M365 - Service Health](#m365---service-health)
 - [MIS Status](#mis-status)
 - [Printers / MFDs](#printers--mfds)
-- [Public SharePoint sites](#public-sharepoint-sites)
+- [Public SharePoint sites (beta)](#public-sharepoint-sites-beta)
 - [School Services](#school-services)
 - [SSL Certificates](#ssl-certificates)
 - [Switches (SNMP)](#switches-snmp)
@@ -92,9 +92,9 @@ Creative Cloud / Document Cloud product profile seat consumption -- warns when a
 | Threshold | Reclaim: dormant threshold (days) | 90 | Flag an enabled AD account with a seat as a reclaim candidate if it hasn't logged on in this many days. |
 | How often | Poll interval (minutes) | 1440 | 1440 = once per day. Adobe's UMAPI rate limits are tight (a few requests per minute) -- daily polling is recommended, not more frequent. |
 
-## Aruba Central
+## Aruba Central (beta)
 
-Access point, switch and gateway health via Aruba Central's classic API Gateway. Exploratory: built from Aruba's API documentation, not yet tested against a live Aruba Central account.
+Access point, switch and gateway health via Aruba Central's classic API Gateway. Beta: built from Aruba's API documentation and not yet tested against a live Aruba Central account -- tell us how it goes.
 
 | | Setting | Default | The rule |
 |---|---|---|---|
@@ -227,9 +227,9 @@ Toner/ink levels, paper trays and error state for network printers via SNMP v2c
 | Threshold | Toner/ink critical threshold (%) | 10 | Critical alert when toner or ink drops below this percentage. |
 | How often | Poll interval (minutes) | 60 | 60 minutes recommended -- toner levels change slowly. |
 
-## Public SharePoint sites
+## Public SharePoint sites (beta)
 
-Flags Teams / Microsoft 365 groups (and their SharePoint sites) shared PUBLIC, via Microsoft Graph -- read-only, it never changes sharing. Exploratory: verified against the Graph docs, not yet against a live tenant.
+Flags Teams / Microsoft 365 groups (and their SharePoint sites) shared PUBLIC, via Microsoft Graph -- read-only, it never changes sharing. Beta: verified against the Graph docs, not yet against a live tenant.
 
 | | Setting | Default | The rule |
 |---|---|---|---|
@@ -342,4 +342,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-09-24 (v0.183.4)_
+_Last updated: 2026-09-24 (v0.183.5)_
