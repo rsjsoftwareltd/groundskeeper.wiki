@@ -94,7 +94,7 @@ Creative Cloud / Document Cloud product profile seat consumption -- warns when a
 
 ## Aruba Central
 
-Access point, switch and gateway health via Aruba Central's classic API Gateway (exploratory -- see specs/ARUBA_CENTRAL_CONNECTOR.md; no Aruba tenant has been used to verify the exact API shape)
+Access point, switch and gateway health via Aruba Central's classic API Gateway. Exploratory: built from Aruba's API documentation, not yet tested against a live Aruba Central account.
 
 | | Setting | Default | The rule |
 |---|---|---|---|
@@ -342,4 +342,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-09-21 (v0.180.20)_
+_Last updated: 2026-09-24 (v0.183.4)_
