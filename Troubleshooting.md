@@ -162,12 +162,20 @@ genuine first contact from an intercepted one. So:
   (SHA-256), shown in your browser's certificate details when you visit the
   dashboard.
 
-**If the server's certificate changes** (you replaced it, or the self-signed
-one was renewed -- it lasts about two years), a machine pinned by fingerprint
-refuses the new one and stops checking in, and its log says why. Once you are
-sure the change is yours, remove the `pin` line from that machine's
-`agent.conf` and restart the `RSJAgent` service; it pins the new certificate at
-its next contact. Machines pinned as `system` are unaffected by a renewal.
+**When the certificate renews.** Groundskeeper's own certificate lasts about
+two years and renews itself a month before it ends, keeping the same key. The
+agents remember the key as well as the certificate, so they follow the renewal
+on their own (RSJ Agent 0.8.28 and later). Machines pinned as `system` follow
+any certificate your machines trust, so renewing your own is fine too.
+
+**If you replace the certificate** -- you switch to your own, or you delete the
+`certs` folder to get a new key -- machines pinned by fingerprint refuse the new
+one and stop checking in, and each one's log says why. So set up your own
+certificate *before* rolling out the agents if you can. If you change it later,
+re-deploy the agents: run the deploy script from Agent Settings again (by Group
+Policy or by hand). Each machine takes the new pin at once, with no restart.
+For a single machine you can instead remove the `pin` line from its
+`agent.conf`; it pins the new certificate at its next connection.
 
 This is standard Trust-On-First-Use (TOFU) behaviour -- the same model SSH
 uses for host keys -- but it's worth knowing before a wide agent rollout.
@@ -179,4 +187,4 @@ uses for host keys -- but it's worth knowing before a wide agent rollout.
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
 
-_Last updated: 2026-09-24 (v0.183.2)_
+_Last updated: 2026-09-24 (v0.183.3)_
