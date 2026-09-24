@@ -158,4 +158,4 @@ it's worth knowing before a wide agent rollout across an estate.
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
 
-_Last updated: 2026-09-23 (v0.182.3)_
+_Last updated: 2026-09-23 (v0.182.4)_

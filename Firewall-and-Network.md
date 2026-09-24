@@ -200,4 +200,4 @@ WMI/DCOM (TCP 135 + the dynamic RPC range) from the Groundskeeper server's IP.
 *See also: [Connectors](Connectors) for what each connector does, and
 [Troubleshooting](Troubleshooting) for general first-run checks.*
 
-_Last updated: 2026-09-23 (v0.182.3)_
+_Last updated: 2026-09-23 (v0.182.4)_

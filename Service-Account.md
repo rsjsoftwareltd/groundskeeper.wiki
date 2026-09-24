@@ -230,4 +230,4 @@ current account until it is next restarted or upgraded.
 and [Firewall and Network](Firewall-and-Network) for the WMI/DCOM firewall and
 permission checklist.*
 
-_Last updated: 2026-09-23 (v0.182.3)_
+_Last updated: 2026-09-23 (v0.182.4)_

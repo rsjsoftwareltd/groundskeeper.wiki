@@ -97,6 +97,16 @@ domain-joined Windows Server, and the relevant RSAT feature must be installed
   the name DHCP knows it by -- "1 device seen behind it (a Dell called
   LIB-PC-07)". The name is remembered for 30 days after DHCP last saw the
   device, so a PC that was switched off yesterday is still named today.
+- **New and moved devices (v0.183.0 and later):** each switch remembers
+  what it has seen on each port (LLDP) for 30 days, and the feed gets an
+  information line when something new appears on a switch or moves to
+  another port. "New" means not seen on that switch in the last 30 days, so
+  a PC coming back on in the morning is not news. A drop-down chooses which
+  devices count: switches, access points and routers only (the default --
+  a device counts when it says so itself, or when Groundskeeper already
+  knows it as one), every device, or none. On "every device", a PC or phone
+  is named by the name DHCP knows it by, with its address. The Devices page
+  lists every neighbour whichever you choose.
 - **Uplinks vs device ports (v0.103.0 and later):** Groundskeeper works out
   which ports lead to another switch or access point and which have a
   single PC, printer or phone on them, from what the switch reports at the
@@ -365,4 +375,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
 request one.
 
-_Last updated: 2026-09-23 (v0.182.3)_
+_Last updated: 2026-09-24 (v0.183.0)_
