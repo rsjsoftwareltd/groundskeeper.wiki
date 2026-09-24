@@ -129,32 +129,48 @@ Groundskeeper server, never to the internet.
 
 ### How does the agent know it's talking to the right server?
 
-The agent pins your Groundskeeper server's TLS certificate fingerprint the
-first time it checks in successfully, and validates against **only** that
-pinned fingerprint on every checkin afterwards -- this is why endpoints don't
-need `tools\Trust-GroundskeeperCert.ps1` run against them individually just to
-stop checkin failing (see the certificate warning note above for the
-alternative, estate-wide GPO route). If the server's certificate ever changes
-unexpectedly on a later checkin, the agent flags a distinct `cert_mismatch`
-state rather than silently re-trusting it.
+Each machine's RSJ Agent is **pinned** to your Groundskeeper server: it
+records which certificate the server presents, and refuses to talk to anything
+presenting a different one. It is recorded in two ways:
 
-That first checkin is a **trust-establishing moment**: whoever the agent
-reaches first is the fingerprint that gets pinned, permanently, and there's no
-way for the agent to tell a legitimate first contact from an intercepted one.
-In practice:
+- **Groundskeeper's own certificate (the default, self-signed one).** The agent
+  records the certificate's fingerprint and accepts only that certificate.
+- **A certificate your machines already trust** (one you configured in
+  `config.yaml`'s `app.tls` section,
+  issued by a certificate authority your machines trust). The agent records
+  `system` and accepts any certificate your machines trust for that name, so
+  renewing the certificate does not cut the agents off, while a home-made
+  certificate is still refused.
 
-- **Deploy on a network you trust.** Run each endpoint's first checkin on the
-  school's own managed LAN, not somewhere it could be intercepted (an
-  unmanaged guest network, a public network, an untrusted wireless AP).
-- **For extra assurance, verify the fingerprint afterwards.** After an
-  endpoint's first checkin, you can compare the `cert_fingerprint` value in
-  that device's `agent-health.json` against your Groundskeeper server's actual
-  certificate fingerprint (viewable via your browser's certificate details
-  when you visit the dashboard). If they match, the pin is genuine.
+**When the pin is made.** A machine installed from Agent Settings (the deploy
+script or push-deploy, v0.183.2 and later) is pinned during the install: the
+script carries the server's fingerprint, checks the installer's download
+against it and against the installer's own checksum, and enrols the agent
+with the pin. A machine enrolled any other way, or before v0.183.2, is pinned
+the first time it reaches the server after its agent updates to host 0.8.27,
+and keeps that pin from then on.
+
+That first contact is a **trust-establishing moment**: the agent cannot tell a
+genuine first contact from an intercepted one. So:
+
+- **Deploy on a network you trust** -- the school's own managed LAN, not a
+  guest network or an untrusted wireless access point.
+- **For extra assurance, check the pin.** It is the `pin` line in the
+  `[server:groundskeeper]` section of
+  `C:\ProgramData\RSJ Software\Agent\agent.conf` (readable by
+  administrators only). Compare it with your server's certificate fingerprint
+  (SHA-256), shown in your browser's certificate details when you visit the
+  dashboard.
+
+**If the server's certificate changes** (you replaced it, or the self-signed
+one was renewed -- it lasts about two years), a machine pinned by fingerprint
+refuses the new one and stops checking in, and its log says why. Once you are
+sure the change is yours, remove the `pin` line from that machine's
+`agent.conf` and restart the `RSJAgent` service; it pins the new certificate at
+its next contact. Machines pinned as `system` are unaffected by a renewal.
 
 This is standard Trust-On-First-Use (TOFU) behaviour -- the same model SSH
-uses for host keys -- rather than something specific to Groundskeeper, but
-it's worth knowing before a wide agent rollout across an estate.
+uses for host keys -- but it's worth knowing before a wide agent rollout.
 
 ## See also
 
@@ -163,4 +179,4 @@ it's worth knowing before a wide agent rollout across an estate.
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
 
-_Last updated: 2026-09-24 (v0.183.1)_
+_Last updated: 2026-09-24 (v0.183.2)_
