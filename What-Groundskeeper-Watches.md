@@ -336,10 +336,11 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 |---|---|---|---|
 | Threshold | Skip inactive AD computers (days) | 90 | Skip computers with no AD logon in this many days. Set to 0 to include all. |
 | Threshold | CPU warning threshold (%) | 85 | Alert if CPU stays above this % for two consecutive polls. |
-| Threshold | RAM warning threshold (%) | 90 | Alert if RAM stays above this % for two consecutive polls, so a one-off burst is not reported. |
+| Threshold | RAM warning threshold (%) | 90 | Alert if RAM stays above this % for two consecutive polls, so a one-off burst is not reported. The warning clears once RAM is five points below this line, so a server hovering at it is one warning, not a new one every hour. CPU clears the same way. |
+| Threshold | Alert unreachable after (consecutive failed polls) | 2 | A server must miss this many polls in a row before it is reported unreachable. 2 (the default, ten minutes at the usual interval) lets a reboot for Windows Update pass in silence -- the Devices page still shows it as unreachable meanwhile. Set 1 to be told on the first missed poll. |
 | Threshold | Disk warning threshold (% used) | 90 | Warn when any fixed drive is more than this % full. |
 | Threshold | Disk critical threshold (% used) | 95 | Critical alert when any fixed drive is more than this % full. |
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-09-24 (v0.183.5)_
+_Last updated: 2026-09-25 (v0.183.9)_
