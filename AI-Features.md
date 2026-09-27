@@ -13,8 +13,8 @@ without it. You choose whether to enable it, and which provider to use.
 ## Choosing a provider
 
 AI is pluggable -- you pick one provider and can switch later from
-**Settings > AI Provider**. **Ollama is included in every edition, Community
-too; the cloud providers and LM Studio need Pro.**
+**Settings > AI Provider**. **Every provider is included in every edition,
+Community too** -- you pay the cloud provider directly, not us.
 
 ### Ollama (local) -- recommended
 
@@ -45,7 +45,7 @@ model.
 - **Setup:** Groundskeeper can detect Ollama and pull a model for you (the
   default is a small, capable general model). See setup below.
 
-### Cloud providers (Pro)
+### Cloud providers
 
 Settings offers five: **Azure OpenAI**, **OpenAI**, **Anthropic Claude**,
 **Google Gemini** (suits Google Workspace schools) and a **custom
@@ -72,7 +72,7 @@ for processing.
 - **Privacy:** data is sent to Anthropic. Consider this where your data-handling
   policy permits a US-based processor.
 
-### LM Studio (local, GPU) -- Pro
+### LM Studio (local, GPU)
 
 An alternative local engine for a server with a GPU, under Settings > AI
 Provider's GPU tier. Like Ollama, nothing leaves the server.
@@ -125,7 +125,7 @@ is off:
    - **Ollama:** if it isn't installed yet, Groundskeeper can detect it and pull
      a model, showing progress as it downloads. Once the model is present, AI is
      ready.
-   - **A cloud provider (Pro):** enter its API key -- and, for Azure OpenAI, your
+   - **A cloud provider:** enter its API key -- and, for Azure OpenAI, your
      resource's endpoint.
 3. Save. The background summary task picks up the new provider on its next run
    (every few minutes), or you can trigger a refresh from the Intelligence page.
@@ -142,4 +142,4 @@ hard dependency.
 - [SLT Dashboard](SLT-Dashboard) -- the leadership view, which works with no AI
   dependency.
 
-_Last updated: 2026-09-24 (v0.183.1)_
+_Last updated: 2026-09-27 (v0.187.0)_
