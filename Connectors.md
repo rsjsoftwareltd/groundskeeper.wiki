@@ -176,8 +176,18 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
 ### Microsoft 365 -- Service Health
 
 - **What it shows:** M365 service incidents and advisories via Microsoft Graph.
+  What Microsoft classes as an **incident** ("Exchange mailbox service is
+  down") is critical and turns the SLT card red; an **advisory** ("users may
+  see delays") is a warning. Each service is reported once, at its worst open
+  issue, and again when that changes or clears.
 - **What you need:** an Azure app registration (tenant ID, client ID, client
-  secret) with the **ServiceHealth.Read.All** application permission.
+  secret) with the **ServiceHealth.Read.All** application permission, with
+  admin consent granted. **Test** checks the permission as well as the sign-in.
+- **When it stops working:** a client secret expires (after 24 months at
+  most). The connector then reports "the client secret has expired": create a
+  new secret in the Azure portal and paste its **Value** into the connector's
+  settings. The Licence Usage and Public SharePoint sites connectors use the
+  same secret and say the same.
 - **Where to find it:** tenant/directory ID is in **Azure Portal > Azure Active
   Directory > Overview**; the client ID and secret come from **App
   registrations > [your app] > Certificates & secrets**.
@@ -376,4 +386,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
 request one.
 
-_Last updated: 2026-09-24 (v0.183.1)_
+_Last updated: 2026-10-01 (v0.189.7)_
