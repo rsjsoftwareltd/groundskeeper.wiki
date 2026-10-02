@@ -73,10 +73,13 @@ remains on the spoke's own server.
 
 **What happens if a spoke goes offline?**
 The hub marks that school as unreachable and shows the last known status.
-The spoke continues to function normally for its own IT team.
+The spoke continues to function normally for its own IT team. Estate Agents
+and Estate Cyber Essentials say why beside the school ("Not reached: ..."),
+and the trust's overall Cyber Essentials posture is never green while a
+school is not reached: it reads amber and says how many schools are missing.
 
 **Can we add schools to the trust after initial setup?**
 Yes. Add the school on the hub (**Settings --> Organisation**) and apply its
 pairing bundle on the school's Central page, at any time.
 
-_Last updated: 2026-09-24 (v0.183.1)_
+_Last updated: 2026-10-02 (v0.189.7)_
