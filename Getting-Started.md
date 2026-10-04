@@ -52,14 +52,15 @@ get started; the main installer is all that's required for the server.
 
 ## Step 2 -- Install
 
-> **What to expect: two security prompts that are normal.** Groundskeeper isn't
-> yet from a code-signed publisher, so Windows SmartScreen will likely show
-> "Windows protected your PC" the first time you run the installer -- click
-> **More info**, then **Run anyway**. A second warning, about the dashboard's
-> certificate, comes later in this step and is explained below. Neither means
-> anything is wrong; both are expected for a self-hosted tool that isn't (yet)
-> signed or on the public internet. Each GitHub release also lists a SHA-256
-> checksum for both installers if you want to verify your download first.
+> **What to expect: two security prompts that are normal.** The installer is
+> code-signed by **RSJ Software Ltd**, but while the signature is new Windows
+> SmartScreen may still show "Windows protected your PC" the first time you run
+> it. Click **More info**: it should name the publisher as RSJ Software Ltd. Then
+> click **Run anyway**. A second warning, about the dashboard's certificate, comes
+> later in this step and is explained below. Neither means anything is wrong;
+> both are expected for a new, self-hosted tool that isn't on the public internet.
+> Each GitHub release also lists a SHA-256 checksum for both installers if you
+> want to verify your download first.
 
 Run `GroundskeeperSetup.exe` as Administrator and follow the wizard. It will:
 
@@ -189,4 +190,4 @@ to:
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
-_Last updated: 2026-09-24 (v0.183.1)_
+_Last updated: 2026-10-04 (v0.189.8)_
