@@ -45,6 +45,27 @@ model.
 - **Setup:** Groundskeeper can detect Ollama and pull a model for you (the
   default is a small, capable general model). See setup below.
 
+#### Running Ollama on another machine
+
+Ollama doesn't have to run on the Groundskeeper server. If you have a machine
+with a good graphics card, run Ollama there and point Groundskeeper at it.
+Answers come back much faster, and the Groundskeeper server can stay a small
+virtual machine that's easy to back up and restore. Your data still stays on
+your network.
+
+1. **Install Ollama on that machine and let it listen on the network.** Set
+   the environment variable `OLLAMA_HOST` to `0.0.0.0` there, then restart
+   Ollama.
+2. **Firewall it.** Ollama has no password: anyone who can reach it can use
+   it. On that machine, allow port **11434** from your **Groundskeeper
+   server's address only**.
+3. **Point Groundskeeper at it.** In **Settings > AI Provider**, choose
+   Ollama, enter its address (for example `http://gpu-server:11434`), click
+   **Test connection**, then save.
+4. **Manage models from Groundskeeper as usual.** The Model Library lists,
+   downloads and removes models on that machine. Installing or updating
+   Ollama itself is done on that machine, not from Groundskeeper.
+
 ### Cloud providers
 
 Settings offers five: **Azure OpenAI**, **OpenAI**, **Anthropic Claude**,
@@ -142,4 +163,4 @@ hard dependency.
 - [SLT Dashboard](SLT-Dashboard) -- the leadership view, which works with no AI
   dependency.
 
-_Last updated: 2026-09-27 (v0.187.0)_
+_Last updated: 2026-10-07 (v0.189.8)_
