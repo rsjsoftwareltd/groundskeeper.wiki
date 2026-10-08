@@ -45,13 +45,14 @@ Work through:
 
 ### I've forgotten the admin password
 
-If you have named user accounts (Settings > Users) with a recovery email, and
-email is set up, use **Forgot password?** on the login page. Otherwise --
-including the single password a new install starts with -- recovery is done on
-the server: remove the stored password hash from `config.yaml` and restart the
-Groundskeeper service, which returns you to the first-run password prompt. Your
-configuration and data are untouched. (Keep the admin password somewhere safe to
-avoid needing this.)
+If your account has a recovery email and email is set up, use **Forgot password?**
+on the login page, or ask another admin to reset it from **Settings > Users**.
+If you are the only admin and neither works, recovery is done on the server:
+in `config.yaml`, delete the `users:` list under `app:` and restart the
+Groundskeeper service. The login page then offers to create the first admin
+account again -- from a browser on the server itself. Your configuration and
+data are untouched; any other accounts need adding again in Settings > Users.
+(Keep the admin password somewhere safe to avoid needing this.)
 
 ## Connectors
 
@@ -187,4 +188,4 @@ uses for host keys -- but it's worth knowing before a wide agent rollout.
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
 
-_Last updated: 2026-09-24 (v0.183.3)_
+_Last updated: 2026-10-08 (v0.189.8)_
