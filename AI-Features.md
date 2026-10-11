@@ -13,7 +13,7 @@ without it. You choose whether to enable it, and which provider to use.
 ## Choosing a provider
 
 AI is pluggable -- you pick one provider and can switch later from
-**Settings > AI Provider**. **Every provider is included in every edition,
+**Settings > AI** (the AI Provider card). **Every provider is included in every edition,
 Community too** -- you pay the cloud provider directly, not us.
 
 ### Ollama (local) -- recommended
@@ -59,7 +59,7 @@ your network.
 2. **Firewall it.** Ollama has no password: anyone who can reach it can use
    it. On that machine, allow port **11434** from your **Groundskeeper
    server's address only**.
-3. **Point Groundskeeper at it.** In **Settings > AI Provider**, choose
+3. **Point Groundskeeper at it.** In **Settings > AI** (the AI Provider card), choose
    Ollama, enter its address (for example `http://gpu-server:11434`), click
    **Test connection**, then save.
 4. **Manage models from Groundskeeper as usual.** The Model Library lists,
@@ -141,7 +141,7 @@ is off:
 
 ## Setting it up
 
-1. Go to **Settings > AI Provider**.
+1. Go to **Settings > AI** (the AI Provider card).
 2. Choose a provider:
    - **Ollama:** if it isn't installed yet, Groundskeeper can detect it and pull
      a model, showing progress as it downloads. Once the model is present, AI is
@@ -163,4 +163,4 @@ hard dependency.
 - [SLT Dashboard](SLT-Dashboard) -- the leadership view, which works with no AI
   dependency.
 
-_Last updated: 2026-10-07 (v0.189.8)_
+_Last updated: 2026-10-11 (v0.189.10)_
