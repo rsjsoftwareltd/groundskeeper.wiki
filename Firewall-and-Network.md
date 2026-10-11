@@ -111,8 +111,8 @@ configured in schools and DCOM works out of the box on a domain once the firewal
 and admin rights are in place -- no per-machine `winrm quickconfig` needed.
 
 **Symptom when this isn't set up:** the connector reports targets as
-*"Server unreachable -- Could not connect via WMI/DCOM"*, or returns no data for a
-machine that is clearly online. Check, in order: (1) the WMI firewall rule group
+*"Server unreachable: SERVER01 -- The RPC server is unavailable."* (the firewall), *"... Access is denied."*
+(the account), or returns no data for a machine that is clearly online. Check, in order: (1) the WMI firewall rule group
 is enabled on the target, (2) the GK service account is a local admin on the
 target, (3) any **third-party endpoint firewall** on the target isn't blocking it
 (see the callout below).
@@ -200,4 +200,4 @@ WMI/DCOM (TCP 135 + the dynamic RPC range) from the Groundskeeper server's IP.
 *See also: [Connectors](Connectors) for what each connector does, and
 [Troubleshooting](Troubleshooting) for general first-run checks.*
 
-_Last updated: 2026-09-23 (v0.182.4)_
+_Last updated: 2026-10-11 (v0.189.11)_
