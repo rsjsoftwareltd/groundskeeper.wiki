@@ -197,6 +197,37 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
 
 ## Cloud & online services
 
+### Setting up the Microsoft 365 app registration (once, for all three)
+
+The Microsoft 365 connectors (Service Health, Licence Usage, Public SharePoint
+sites) share one app registration in your tenant. It only reads, and you choose
+which permissions it has. You need a Global Administrator (or Privileged Role
+Administrator) for step 4.
+
+1. In the **Microsoft Entra admin centre** (or Azure portal), go to
+   **Applications > App registrations > New registration**. Name it
+   `Groundskeeper`, choose **Accounts in this organizational directory only**,
+   leave the redirect URI empty, and click **Register**.
+2. On the app's **Overview**, copy the **Application (client) ID** and the
+   **Directory (tenant) ID**.
+3. Open **API permissions > Add a permission > Microsoft Graph > Application
+   permissions** and tick only the ones for the connectors you will use:
+   **ServiceHealth.Read.All** (Service Health), **Organization.Read.All**
+   (Licence Usage), **Group.Read.All** (Public SharePoint sites). Click **Add
+   permissions**. (Application permissions, not Delegated.)
+4. Click **Grant admin consent for** your organisation. Each permission's status
+   should turn to a green tick; until it does, the connector's test says the
+   permission is missing.
+5. Open **Certificates & secrets > Client secrets > New client secret**, give it a
+   description and an expiry (at most 24 months), and copy its **Value** straight
+   away -- it is shown only once. The *Secret ID* beside it is not the secret.
+6. In Groundskeeper's **Connector Settings**, paste the tenant ID, client ID and
+   secret value into each Microsoft 365 connector and click **Test connection**.
+
+Put the secret's expiry date in your calendar: when it expires the connectors
+report "the client secret has expired" until you add a new one (step 5) and paste
+its value in.
+
 ### Microsoft 365 -- Service Health
 
 - **What it shows:** M365 service incidents and advisories via Microsoft Graph.
