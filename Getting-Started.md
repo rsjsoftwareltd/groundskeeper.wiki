@@ -24,8 +24,8 @@ anything later from Settings.
 
 ## Requirements
 
-- **Operating system:** Windows Server 2022, the platform Groundskeeper is built
-  and tested on (domain-joined recommended
+- **Operating system:** Windows Server 2019 or later -- Groundskeeper is built
+  and tested on Windows Server 2022 (domain-joined recommended
   for the Active Directory and Windows Server connectors), or Windows 10/11
   version 1809 or later for evaluation.
 - **Hardware:** 8 cores / 16 GB RAM recommended. A CPU-only VM is sufficient
@@ -159,8 +159,9 @@ requested from within the dashboard:
 2. Enter your name, email, school name, and your school **URN** (or your
    trust's **Group UID**). Groundskeeper looks the identifier up to confirm
    your school.
-3. Submit the request. Your Community key is emailed to you, usually within
-   one business day, and Groundskeeper activates it automatically.
+3. Submit the request. With a school email address your Community key is
+   issued straight away; from a webmail address it is checked by hand and
+   emailed within a business day. Groundskeeper activates it automatically.
 
 If you already have a key (for example you're reinstalling, or upgrading from
 Community to Pro), use **Settings > Licence** to paste it in directly --
@@ -190,4 +191,4 @@ to:
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
-_Last updated: 2026-10-04 (v0.189.8)_
+_Last updated: 2026-10-12 (v0.189.14)_
