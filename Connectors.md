@@ -8,8 +8,9 @@ runs. Each one pulls status into the dashboard, the feed, and the SLT view.
 > are stored encrypted at rest on your server (Windows DPAPI) and never leave
 > your network except as the direct API call to the service being monitored.
 
-Connectors are enabled and configured in **Settings > Connectors**. Each
-connector card has a **Test** button so you can confirm the credentials work
+Connectors are enabled and configured on the **Connector Settings** page (in
+the left-hand menu). Each connector card has a **Test connection** button so you
+can confirm the credentials work
 before relying on it, and inline help on every field. On the free **Community**
 edition you can enable up to 5 connectors; **Pro** lifts the limit.
 
@@ -49,6 +50,24 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
   turn all of this off.
 - **Default poll:** 5 minutes.
 
+### Aruba Central (Beta)
+
+- **What it shows:** access point, switch and gateway health from Aruba
+  Central's classic API Gateway. **Beta:** built from Aruba's API documentation
+  and not yet tested against a live Aruba Central account -- please tell us how
+  it goes in Discussions.
+- **What you need:** a classic API Gateway client (Aruba Central > Account Home >
+  API Gateway): your region's API Gateway host as the base URL (for example
+  `apigw-eucentral3.central.arubanetworks.com`, no `https://`), the client ID and
+  secret, and the initial refresh token issued when you authorise the client.
+  Aruba's refresh tokens are single-use and rotate, so you paste it once;
+  Groundskeeper keeps the current one. If it later reports an authentication
+  error, generate a fresh refresh token and paste it again.
+- **Several schools on one tenant (a trust):** list this school's group(s) or
+  site(s), one per line, so this install only sees its own; leave blank for the
+  whole tenant.
+- **Default poll:** 5 minutes.
+
 ### Veeam
 
 - **What it shows:** backup job status, failures and warnings.
@@ -62,8 +81,13 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
 - **What it shows:** VM state, replication health, and VM-count changes on
   Hyper-V hosts.
 - **What you need:** one row per Hyper-V host. Requires
-  `Add-WindowsFeature RSAT-Hyper-V-Tools` on the Groundskeeper server. You can
-  list VMs that are intentionally switched off so they don't raise alerts.
+  `Add-WindowsFeature RSAT-Hyper-V-Tools` on the Groundskeeper server. Hosts must
+  be reachable on TCP 135. Leave a row's username and password blank for a
+  domain-joined host (the service account is used); for a host that is not on the
+  domain, fill them in and enable its WMI firewall rules. You can list VMs that
+  are intentionally switched off so they don't raise alerts.
+- **Clusters (optional):** set the failover cluster's name to add node and
+  Cluster Shared Volume checks; this also needs `RSAT-Clustering-PowerShell`.
 - **Default poll:** 5 minutes.
 
 ### DNS & DHCP
@@ -188,8 +212,8 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
   new secret in the Azure portal and paste its **Value** into the connector's
   settings. The Licence Usage and Public SharePoint sites connectors use the
   same secret and say the same.
-- **Where to find it:** tenant/directory ID is in **Azure Portal > Azure Active
-  Directory > Overview**; the client ID and secret come from **App
+- **Where to find it:** tenant/directory ID is in **Azure Portal > Microsoft
+  Entra ID > Overview**; the client ID and secret come from **App
   registrations > [your app] > Certificates & secrets**.
 - **Default poll:** 15 minutes.
 
@@ -203,6 +227,40 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
 - **Tuning:** warning threshold (default 95% of purchased seats), and an
   optional ignore-list for free/trial SKUs that create noise.
 - **Default poll:** 60 minutes.
+
+### Public SharePoint sites (Beta)
+
+- **What it shows:** Teams and Microsoft 365 groups (and their SharePoint sites)
+  that are shared **public** -- anyone in the organisation can join and read them.
+  Read-only: it never changes sharing. **Beta:** checked against Microsoft's
+  Graph documentation, not yet against a live school tenant.
+- **What you need:** the same app registration as the Microsoft 365 connectors,
+  with the **Group.Read.All** application permission added (read-only), with
+  admin consent granted.
+- **Deliberately public groups:** list their group IDs (comma-separated) under
+  *Acknowledged public groups* -- for example a whole-school announcements Team --
+  and they are not flagged. A group's ID is in the event's details or the
+  Microsoft 365 admin centre.
+- **Default poll:** 1440 minutes (once a day).
+
+### Adobe -- Licence Usage
+
+- **What it shows:** seat use per Creative Cloud / Document Cloud product
+  profile -- warns when a profile approaches or exceeds the seats you bought.
+- **What you need:** an **Enterprise or ETLA** Adobe plan (Adobe's User
+  Management API is not available on Adobe Teams), an Adobe Developer Console
+  **OAuth Server-to-Server** credential with User Management API access (its
+  client ID and secret), and your Adobe Org ID (`...@AdobeOrg`, on the project's
+  overview).
+- **Your seat counts:** Adobe's API does not reliably give purchased seats, so
+  enter them, one profile per line, as `Profile Name|seats` -- for example
+  `All Apps|50`. Only profiles you list are alerted on.
+- **Tuning:** warning threshold (default 90% of the seats you entered).
+  Optionally, *Detect reclaim candidates* cross-references seats with Active
+  Directory to flag disabled, dormant or departed accounts; it assumes Adobe
+  sign-ins match AD user principal names, and needs `RSAT-AD-PowerShell` on the
+  Groundskeeper server.
+- **Default poll:** 1440 minutes (once a day; Adobe's rate limits are tight).
 
 ### School Services
 
@@ -290,6 +348,10 @@ RSJ Agent to your endpoints; see [Getting Started](Getting-Started).)
   re-discovery schedule) or a manual server list -- or both. Set thresholds for
   CPU, RAM and disk, and list any Windows services to watch (e.g. DNS, NTDS,
   W32Time, Spooler).
+- **Permissions:** the Groundskeeper service account needs administrator rights
+  on each server it checks -- the [Service Account](Service-Account) page shows
+  how, without Domain Admin. Active Directory discovery needs
+  `RSAT-AD-PowerShell` on the Groundskeeper server.
 - **Default poll:** 5 minutes.
 
 ### Windows Clients
@@ -346,10 +408,12 @@ RSJ Agent to your endpoints; see [Getting Started](Getting-Started).)
 ### Exam Marking Software
 
 - **What it shows:** detects teacher-side exam-marking applications on domain
-  endpoints (RM Assessor, Scoris, ePEN, and others) -- so IT gets early warning
-  of exam-season support demand.
-- **What you need:** AD search base (auto-detects); tick the products to look
-  for. Requires `RSAT-AD-PowerShell`.
+  endpoints -- **RM Assessor** and **Scoris Assessor** today -- so IT gets early
+  warning of exam-season support demand.
+- **What you need:** the Groundskeeper server joined to the domain, and an
+  account with administrator rights on the clients, with the Remote Registry
+  service running on them. AD search base (auto-detects); tick the products to
+  look for. No RSAT module is needed.
 - **Default poll:** 10080 minutes (once a week).
 
 ### MIS Status
@@ -379,11 +443,11 @@ RSJ Agent to your endpoints; see [Getting Started](Getting-Started).)
 
 ## Adding more later
 
-You can enable, disable or reconfigure connectors at any time from
-**Settings > Connectors** -- nothing here is locked in at setup. New connectors
+You can enable, disable or reconfigure connectors at any time on the
+**Connector Settings** page -- nothing here is locked in at setup. New connectors
 are added in Groundskeeper releases; see the
 [Releases page](https://github.com/rsjsoftwareltd/groundskeeper/releases) and
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
 request one.
 
-_Last updated: 2026-10-01 (v0.189.7)_
+_Last updated: 2026-10-12 (v0.189.14)_

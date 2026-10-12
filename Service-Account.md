@@ -104,8 +104,8 @@ Security Policy, file permissions, or `sc config` by hand:
   **Restart Service** button on this same screen relies on (see below).
 - Grants the account **Remote Desktop Services "Query Information" rights**
   (added 2026-07-12), so it can see other users' RDP/console sessions via
-  `quser` -- needed for the Ollama automatic-install feature (Settings > AI
-  and Settings > Updates) to find a live admin session to install into. A
+  `quser` -- needed for the Ollama automatic-install feature (Settings > AI)
+  to find a live admin session to install into. A
   plain domain user can otherwise only see its own session, not anyone
   else's. If you configured a service account before 2026-07-12, click
   **Apply now** again once to pick up this grant -- it isn't applied
@@ -206,6 +206,20 @@ what lets it survive upgrades.
 
 ---
 
+## If the account's password changes
+
+Set the account's password to never expire (Step 1). If it is changed in Active
+Directory anyway, Windows can no longer start the service: it fails with error
+1069 ("logon failure") at the next restart, and the dashboard is simply
+unreachable -- Groundskeeper is not running, so it cannot tell you. To fix it:
+
+1. In `services.msc`, open **Groundskeeper > Log On**, enter the new password (or
+   choose Local System for now), and start the service.
+2. Open **General Settings > About**, enter the new password in the Service
+   Account section and click **Apply now**.
+
+---
+
 ## Stop managing the account
 
 To hand the service back to manual management, open **General Settings > About**
@@ -230,4 +244,4 @@ current account until it is next restarted or upgraded.
 and [Firewall and Network](Firewall-and-Network) for the WMI/DCOM firewall and
 permission checklist.*
 
-_Last updated: 2026-09-23 (v0.182.4)_
+_Last updated: 2026-10-12 (v0.189.14)_

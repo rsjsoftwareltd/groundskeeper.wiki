@@ -33,7 +33,7 @@ The installer can add this rule for you (a tick-box during setup). If you declin
 it, manage the firewall centrally by GPO, or want to add it by hand:
 
 ```powershell
-netsh advfirewall firewall add rule name="Groundskeeper Dashboard" `
+netsh advfirewall firewall add rule name="Groundskeeper Dashboard (TCP 8443)" `
   dir=in action=allow protocol=TCP localport=8443
 ```
 
@@ -200,4 +200,4 @@ WMI/DCOM (TCP 135 + the dynamic RPC range) from the Groundskeeper server's IP.
 *See also: [Connectors](Connectors) for what each connector does, and
 [Troubleshooting](Troubleshooting) for general first-run checks.*
 
-_Last updated: 2026-10-11 (v0.189.11)_
+_Last updated: 2026-10-12 (v0.189.14)_

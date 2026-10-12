@@ -35,8 +35,10 @@ anything later from Settings.
   separate Python install to manage.
 - **Network:** outbound HTTPS to the cloud services you want to monitor
   (Meraki, Microsoft 365 / Graph, Action1, Veeam, etc.) and to
-  `api.rsjsoftware.com` for licence activation. **No inbound access is
-  required.**
+  `api.rsjsoftware.com` for licence activation. **No inbound access from the
+  internet is required.** Inside your network, open TCP 8443 to the server if you
+  want to reach the dashboard from other machines, and for the RSJ Agent on PCs
+  (see [Firewall and Network](Firewall-and-Network)).
 - **Permissions:** Administrator rights to install (it runs as a Windows
   service).
 
@@ -85,12 +87,18 @@ dashboard is at `https://localhost:8443`. From another machine, use
 
 ## Step 3 -- Set your admin password
 
-The first time you open the dashboard, Groundskeeper asks you to create an
-**admin password**. This protects the dashboard and all API endpoints.
+The first time you open the dashboard, Groundskeeper asks you to create the
+first **admin account** (the username defaults to `admin`; the password must be
+at least 10 characters). This protects the dashboard and all API endpoints.
 
-> **Keep it safe.** There is no self-service password reset -- recovery means
-> removing the stored password hash from `config.yaml` on the server and
-> restarting the service. See [Troubleshooting & FAQ](Troubleshooting).
+> **Do this on the server itself**, at `https://localhost:8443`. For safety the
+> first admin account can only be created from the server's own browser; other
+> machines can sign in once it exists.
+
+> **Keep the password safe.** If it is forgotten: **Forgot password?** on the
+> sign-in page emails a reset link (once email is set up under Settings >
+> Notifications), or another admin can reset it under **Settings > Users**. The
+> last resort is in [Troubleshooting & FAQ](Troubleshooting).
 
 ## Step 4 -- First-run setup wizard
 

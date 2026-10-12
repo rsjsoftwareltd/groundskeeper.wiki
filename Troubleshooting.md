@@ -42,6 +42,13 @@ Work through:
 - **Logs:** check the `logs` folder under
   `C:\ProgramData\RSJ Software\Groundskeeper\Server` (not the install
   directory) for startup errors.
+- **The service won't start after the service account's password changed in
+  Active Directory?** Windows then refuses to start it (error 1069, "logon
+  failure"), and nothing in Groundskeeper can say so because it isn't running.
+  In `services.msc`, open **Groundskeeper > Log On** and enter the new password
+  (or switch it to Local System for now), start the service, then update the
+  password under **General Settings > About > Service account** and click
+  **Apply now**. See [Service Account](Service-Account).
 
 ### I've forgotten the admin password
 
@@ -58,8 +65,8 @@ data are untouched; any other accounts need adding again in Settings > Users.
 
 ### A connector shows an error
 
-- Use the **Test** button on that connector's card in **Settings > Connectors**
-  -- it exchanges the credentials and does a small live check, and the error it
+- Use **Test connection** on that connector's card on the **Connector
+  Settings** page -- it exchanges the credentials and does a small live check, and the error it
   returns usually points straight at the cause (bad key, wrong region,
   unreachable host).
 - Check the credential is current and has the permission level the connector
@@ -67,6 +74,21 @@ data are untouched; any other accounts need adding again in Settings > Users.
 - For the Windows-infrastructure connectors, confirm the relevant **RSAT
   feature** is installed and that Groundskeeper is running on a domain-joined
   server.
+- **Active Directory discovery or the AD connector fails:** install the AD
+  module (`Install-WindowsFeature RSAT-AD-PowerShell`, as Administrator), and run
+  the service as a domain account rather than Local System -- see
+  [Service Account](Service-Account).
+
+### The AI says Ollama isn't running
+
+- The local AI needs **Ollama** on the server. Install or update it from
+  **Settings > AI > Ollama on this server**, then use **Test connection** and
+  download a model from the same tab.
+- If Ollama runs on another machine, check the address under Settings > AI and
+  that the machine accepts connections on port 11434 from this server -- see
+  [AI Features](AI-Features).
+- Everything else keeps working without the AI; only the summaries and
+  "Ask Groundskeeper" wait for it.
 
 ### I can only enable 5 connectors
 
@@ -80,8 +102,10 @@ do.
 
 - Confirm the server can reach **`api.rsjsoftware.com`** over outbound HTTPS --
   that's where activation and the periodic heartbeat happen.
-- If you requested a Community key, allow up to one business day for it to be
-  emailed; activation is then automatic.
+- If you requested a Community key with a school email address, it is issued
+  and activated straight away. From a webmail address it is checked by hand and
+  emailed within a business day; activation is then automatic. Not arrived?
+  Check spam, or email licences@rsjsoftware.com.
 - If you already have a key, enter it under **Settings > Licence** (the "Already
   have a key?" link on the dashboard banner takes you there).
 - Groundskeeper has a **7-day offline grace period**, so a brief loss of
@@ -188,4 +212,4 @@ uses for host keys -- but it's worth knowing before a wide agent rollout.
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
 
-_Last updated: 2026-10-08 (v0.189.8)_
+_Last updated: 2026-10-12 (v0.189.14)_
