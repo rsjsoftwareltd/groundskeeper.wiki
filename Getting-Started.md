@@ -47,10 +47,12 @@ anything later from Settings.
 Download the latest `GroundskeeperSetup.exe` from the
 [Releases page](https://github.com/rsjsoftwareltd/groundskeeper/releases).
 
-The release also includes `RSJAgentSetup.exe` -- the RSJ Agent, the optional
-endpoint agent for per-device monitoring. Groundskeeper carries it too, so you
-can deploy it from **Agent Settings** or via Group Policy. You don't need it to
-get started; the main installer is all that's required for the server.
+That one installer is all you need. The RSJ Agent -- the optional endpoint
+agent for per-device monitoring -- is inside it: Groundskeeper serves the
+agent's installer to your machines, and you deploy it from **Agent Settings**
+(the deploy script, push-deploy or Group Policy) once the server is running.
+The two *Source code* links GitHub shows on every release hold only the
+repository's README and security policy, not the product.
 
 ## Step 2 -- Install
 
