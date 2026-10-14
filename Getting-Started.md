@@ -201,4 +201,4 @@ to:
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
-_Last updated: 2026-10-12 (v0.189.14)_
+_Last updated: 2026-10-14 (v0.191.0)_
