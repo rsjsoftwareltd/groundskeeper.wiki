@@ -198,7 +198,33 @@ to:
   mentioning a device or a word, and **Export CSV** (on the feed, and on the
   Devices page) when a governor or insurer wants a spreadsheet
 
+## Keeping Groundskeeper up to date
+
+Groundskeeper checks this repository's releases for a newer version: shortly
+after every service start, and then daily by default (hourly or weekly under
+**Settings -> Updates**). When one is found, a notice appears once in the
+Dashboard feed and a banner offers three things:
+
+- **Download** -- the installer, fetched through your server, to run yourself.
+- **Update now** -- the server downloads the installer, checks its SHA-256
+  against the checksum published in the release notes, runs it and restarts
+  itself. The dashboard goes offline for a minute or two and reloads on the
+  new version.
+- **Release notes** -- what changed.
+
+Tick **Allow automatic updates** on Settings -> Updates and the scheduled
+check does the same without asking: one installation attempt per version
+(an installer not yet visible on GitHub is tried again at a later check),
+with every outcome (and any failure) recorded in the Dashboard feed. It is
+off by default. The
+installers are code-signed by RSJ Software Ltd, and each release is scanned
+on VirusTotal before it is published, with the scan linked in its notes.
+
+Your machines follow the server: each release bundles a version of the RSJ
+Agent, and every machine's agent updates itself to it at a following
+check-in.
+
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
-_Last updated: 2026-10-14 (v0.191.0)_
+_Last updated: 2026-10-14 (v0.191.1)_
