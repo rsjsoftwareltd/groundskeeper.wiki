@@ -11,13 +11,14 @@ a separate Groundskeeper install (at the trust or IT team level) that schools
 pair with. Once paired, the hub pulls a summary feed from each spoke school
 on a regular schedule and aggregates them into a unified trust-level dashboard.
 
-There is no cloud layer. All communication is direct, school-to-hub, over your
-existing network or VPN. School data stays within the trust's own infrastructure.
+There is no cloud layer. The hub asks each school for its status directly, over
+your existing network or VPN. School data stays within the trust's own infrastructure.
 
 ## What the hub shows
 
 - **Trust overview** -- RAG status across all member schools at a glance
-- **Per-school drill-down** -- click any school to see its live feed
+- **Per-school drill-down** -- click any school to see its category status, its open
+  critical and warning issues, its agent totals and the connectors it has switched on
 - **Cross-school alerts** -- critical events from any spoke surface at the hub
 - **Version tracking** -- see which Groundskeeper version each school is running
 
@@ -40,10 +41,11 @@ At each member school:
 1. Open the school's **Central** page (`/mat`).
 2. Paste the pairing bundle the trust gave you (it begins `GK-PAIR-V1:` and
    already carries the hub's address) into **Pairing bundle from hub**.
-3. Click **Apply pairing**. The school will begin reporting to the hub.
+3. Click **Apply pairing**. This saves the hub's details. The hub then collects
+   this school's status itself, and the school appears on the hub at its next check.
 
 The school's own dashboard continues to work exactly as before -- pairing
-adds hub reporting without changing anything for the local IT team.
+lets the hub read the school's summary without changing anything for the local IT team.
 
 ## Licensing
 
@@ -55,8 +57,9 @@ Pro plus one Central.
 
 ## Requirements
 
-- The hub must be reachable by spoke schools over the network (direct
-  or via site-to-site VPN). No inbound internet access is required.
+- The hub must be able to reach each school's Groundskeeper over your network
+  (direct or via site-to-site VPN): the hub contacts the schools, not the other
+  way round. Nothing needs to be open to the internet.
 - Keep every school on a current release -- the hub's views rely on what recent
   versions report.
 - Windows Server 2022 at each site (the platform Groundskeeper is built and
@@ -82,4 +85,4 @@ school is not reached: it reads amber and says how many schools are missing.
 Yes. Add the school on the hub (**Settings --> Organisation**) and apply its
 pairing bundle on the school's Central page, at any time.
 
-_Last updated: 2026-10-02 (v0.189.7)_
+_Last updated: 2026-10-16 (v0.191.2)_
