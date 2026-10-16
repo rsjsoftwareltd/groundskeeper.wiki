@@ -97,6 +97,12 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
 - **What you need:** your Windows DHCP server hostname/IP, and optionally a DNS
   server and test hostnames to resolve. Requires
   `Add-WindowsFeature RSAT-DHCP`.
+- **Two or more DHCP servers:** list them one per line. Each is checked on its
+  own, so one going down is reported by name. A scope the servers share through
+  Windows DHCP failover (load balance or hot standby) is counted once, as both
+  hold every lease, and a warning says when the two partners lose touch with
+  each other. An older split scope (80/20) has its two parts added up, and is
+  not judged on one part alone while the other server cannot be reached.
 - **Default poll:** 15 minutes.
 
 ### Switches (SNMP)
@@ -481,4 +487,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
 request one.
 
-_Last updated: 2026-10-12 (v0.189.14)_
+_Last updated: 2026-10-16 (v0.192.0)_
