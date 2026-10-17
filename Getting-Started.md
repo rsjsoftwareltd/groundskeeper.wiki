@@ -12,6 +12,9 @@
 
 # Getting Started
 
+> **Prefer to watch?** The [getting started videos](https://www.youtube.com/playlist?list=PLQzYokzyzaLU) on YouTube show
+> installing, adding your first connector and rolling out the agent, in under two minutes each.
+
 This guide walks through installing Groundskeeper and completing the first-run
 setup wizard. The whole process takes a few minutes, and you can change
 anything later from Settings.

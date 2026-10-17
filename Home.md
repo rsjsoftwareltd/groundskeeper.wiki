@@ -10,6 +10,7 @@ and optional AI-assisted summaries -- all running on your own network.
 ## Quick links
 
 - [Getting Started](Getting-Started) -- installation and first-run setup
+- [How-to videos](https://www.youtube.com/@RSJSoftware/playlists) -- short videos on YouTube: getting started, and using Groundskeeper day to day
 - [Connectors](Connectors) -- configuring each data source
 - [What Groundskeeper Watches](What-Groundskeeper-Watches) -- every connector threshold a school can change, its default, and the rule behind it
 - [Firewall and Network](Firewall-and-Network) -- allowlists and network requirements
