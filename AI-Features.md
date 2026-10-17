@@ -137,7 +137,7 @@ is off:
   **Ask Groundskeeper** box where you can ask free-form questions about your
   monitoring data ("what should I look at first?", "why does Veeam keep
   failing?").
-- **Why? and Draft Comms on the dashboard feed** -- **Why?** asks the AI to
+- **Why? and Draft Comms on the [dashboard](Dashboard) feed** -- **Why?** asks the AI to
   explain an event in plain English. **Draft Comms**, on critical events,
   drafts a short note for senior leaders, with a **Copy** button so you can
   paste it into an email and adjust it there.

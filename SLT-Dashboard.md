@@ -27,6 +27,14 @@ Cards give plain-English reasons, not technical detail. On an amber or red
 card, **Copy details for IT** and **Email IT** hand the detail to a
 technician. The goal is a 5-second "all clear" or "go and ask IT about X".
 
+### How long a problem has been going on
+
+Where Groundskeeper can tell, an item on an amber or red card also says how
+long the problem has been open: for example "since yesterday", "since
+Tuesday", "since 3 Oct", or "for over a month". If the same problem has come
+back, it adds how many times it has happened in 30 days. The main
+[Dashboard](Dashboard) feed shows the repeat count too, but not the age.
+
 ## Who it's for
 
 - **Senior leadership** who are accountable for IT but don't manage it day to
@@ -70,5 +78,8 @@ tips:
 - [Getting Started](Getting-Started) -- installation and first-run setup.
 - [AI Features](AI-Features) -- note that the SLT view works with AI off.
 - [Connectors](Connectors) -- the data sources behind the traffic lights.
+- [Dashboard](Dashboard) -- the working view for IT staff.
+- [Cyber Essentials Readiness](Cyber-Essentials-Readiness) -- the other page an
+  SLT account can open.
 
 _Last updated: 2026-10-17 (v0.192.4)_

@@ -9,6 +9,9 @@ notifications**, enter your mail server, a From address and at least one
 recipient, then click **Test SMTP**. Until that is done, neither the digest nor
 the immediate alerts are sent.
 
+The events these messages are about are the ones on the [Dashboard](Dashboard)
+feed, where you can also acknowledge and snooze them.
+
 ## The weekly digest
 
 An email on a schedule you choose (Monday 07:00 by default) summarising the
