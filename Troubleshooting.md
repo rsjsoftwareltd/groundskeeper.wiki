@@ -8,7 +8,7 @@ Common issues and questions. If something here doesn't cover it, ask in
 ### My browser shows a security / certificate warning
 
 This is expected. Groundskeeper serves the dashboard over HTTPS using a
-**self-signed certificate** generated at install time, so browsers warn that
+**self-signed certificate** made the first time the service starts, so browsers warn that
 they can't verify it. On a self-hosted tool on your own network this is normal.
 
 - For a one-off, click through the warning (Advanced -> proceed).
@@ -34,7 +34,8 @@ Work through:
 
 - **Is the service running?** Check the **Groundskeeper** Windows service is
   started (`services.msc`, or `sc query Groundskeeper`). The Start Menu folder
-  also has a Stop Service shortcut; starting is via the service or a reboot.
+  also has a **Stop Service** shortcut, which asks for administrator approval.
+  There is no Start shortcut: start it from `services.msc`, or reboot.
 - **Right address?** It's HTTPS on port 8443 --
   `https://<server-address>:8443` (not `http`, not port 8000).
 - **Firewall:** if you're reaching it from another machine, make sure inbound
@@ -42,6 +43,16 @@ Work through:
 - **Logs:** check the `logs` folder under
   `C:\ProgramData\RSJ Software\Groundskeeper\Server` (not the install
   directory) for startup errors.
+- **The service stops straight after starting, and the log mentions the TLS
+  key?** Groundskeeper never quietly replaces its HTTPS key, because every
+  agent is pinned to it. Usually the service account has lost read access to
+  the key. In `services.msc`, set the service's **Log On** to Local System for
+  now and start it; then open **General Settings > About > Service account**
+  and click **Apply now**, which grants the account read access to the key
+  again. If the key is lost or damaged for good,
+  delete the `certs` folder in the program folder and restart to make a new
+  one, then re-deploy the agents from **Agent Settings** (see
+  [below](#how-does-the-agent-know-its-talking-to-the-right-server)).
 - **The service won't start after the service account's password changed in
   Active Directory?** Windows then refuses to start it (error 1069, "logon
   failure"), and nothing in Groundskeeper can say so because it isn't running.
@@ -89,6 +100,14 @@ data are untouched; any other accounts need adding again in Settings > Users.
   [AI Features](AI-Features).
 - Everything else keeps working without the AI; only the summaries and
   "Ask Groundskeeper" wait for it.
+
+### Asking for help
+
+**General Settings > Logs** shows the live log, lets you change how much is
+logged, and has **Collect logs for support**. That builds a .zip on your own
+computer -- nothing is sent anywhere -- with passwords and keys taken out as
+far as it can. Look through it before you attach it to a post in
+[Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
 ### I can only enable 5 connectors
 
@@ -212,4 +231,4 @@ uses for host keys -- but it's worth knowing before a wide agent rollout.
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
 
-_Last updated: 2026-10-12 (v0.189.14)_
+_Last updated: 2026-10-17 (v0.192.4)_

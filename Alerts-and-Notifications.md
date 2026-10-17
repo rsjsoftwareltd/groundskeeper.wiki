@@ -1,14 +1,20 @@
 # Alerts and Notifications
 
-Groundskeeper tells you about problems three ways. All three are set up under
-**Settings -> Notifications**.
+Groundskeeper tells you about problems three ways: a weekly digest email,
+immediate alert emails, and messages to a Teams or Slack channel. All three are
+set up under **General Settings -> Notifications**.
+
+Email needs the *Email & SMTP* card filled in first: switch on **Enable email
+notifications**, enter your mail server, a From address and at least one
+recipient, then click **Test SMTP**. Until that is done, neither the digest nor
+the immediate alerts are sent.
 
 ## The weekly digest
 
 An email on a schedule you choose (Monday 07:00 by default) summarising the
 week. Goes to the recipients in the *Email & SMTP* card. Tick *Send digest
 even if everything is healthy* if you want the reassurance of a quiet week
-in writing.
+in writing. **Send digest now** sends one straight away.
 
 ## Immediate alerts
 
@@ -27,17 +33,27 @@ out. The **Immediate alert routing** card controls this:
   They stay on the feed and the dashboard; only the emails stop. Useful for
   a connector that is noisy while you tune it.
 
-The same quiet hours and muting are available for the **Teams & Slack
-webhook**, separately, so you can keep a chat channel live overnight while
-emails pause.
-
 Planned downtime is a different thing: see [Maintenance Windows](Maintenance-Windows)
-for telling Groundskeeper a device is expected to be off, which stops the
-alert being raised at all rather than holding the email back.
+for telling Groundskeeper a device is expected to be off. An outage inside a
+window is recorded on the feed as information, not as a warning or critical,
+so no alert goes out for it at all -- rather than the email being held back.
+
+## Teams and Slack
+
+The **Teams & Slack Webhook** card posts alerts to a chat channel. For Teams,
+in the channel choose **Workflows**, then *Post to a channel when a webhook
+request is received*, and paste the address it gives you. For Slack, use an
+incoming webhook address. Switch on **Enable webhook alerts**, choose whether
+to send on critical events (on by default) and on warning events (off by
+default), save, and click **Send test message**.
+
+The **Immediate alert routing** card has its own quiet hours and muting for
+the webhook, separate from email, so you can keep a chat channel live
+overnight while emails pause.
 
 ## Where it is stored
 
 Under `notifications.email` and `notifications.webhook` in `config.yaml`,
 so a settings backup carries it.
 
-_Last updated: 2026-09-03 (v0.126.0)_
+_Last updated: 2026-10-17 (v0.192.4)_

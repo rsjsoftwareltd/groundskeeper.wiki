@@ -1,10 +1,11 @@
 # Service Account
 
 Groundskeeper runs as a Windows service on your server. By default that service
-runs as **Local System** -- which is fine for the cloud connectors, but Local
-System has **no rights on the rest of your domain**, so it can't do the agentless
+runs as **Local System** -- which is fine for the cloud connectors. On the
+network, Local System acts as the server's own computer account, which has no
+administrator rights on your other machines. So it can't do the agentless
 WMI/CIM reads (Windows servers/clients, Active Directory, AD Account Health, and
-the other LAN connectors) that need a domain identity.
+the other LAN connectors) that need a proper domain account.
 
 To use those connectors, run the Groundskeeper service as a **domain account**.
 This page covers the account to create (a dedicated, low-privilege one), and how
@@ -19,7 +20,7 @@ upgrades.
 > also use the agentless **WMI** connectors (Windows Servers, Windows Clients,
 > Endpoint Reports), the account additionally needs **admin rights on the
 > machines it monitors** -- two ways to grant that, see
-> [Step 3](#step-3--admin-rights-on-monitored-machines-wmi-connectors).
+> [Step 3](#step-3----admin-rights-on-monitored-machines-wmi-connectors).
 
 ---
 
@@ -88,7 +89,7 @@ rights and set the account on its own service for you.
    **Apply now** to set it on the Groundskeeper service.
 4. **Restart the Groundskeeper service** for the change to take effect. The About
    screen then shows the service running as `svc-groundskeeper` instead of Local
-   System.
+   System. **Check service health** confirms the service came back up correctly.
 
 **Apply now** does several things in one click, so you don't need to touch Local
 Security Policy, file permissions, or `sc config` by hand:
@@ -102,15 +103,18 @@ Security Policy, file permissions, or `sc config` by hand:
   the database, and logs.
 - Grants the account **service-level start/stop control**, which the
   **Restart Service** button on this same screen relies on (see below).
-- Grants the account **Remote Desktop Services "Query Information" rights**
-  (added 2026-07-12), so it can see other users' RDP/console sessions via
+- Grants the account **Remote Desktop Services "Query Information" rights**,
+  so it can see other users' RDP/console sessions via
   `quser` -- needed for the Ollama automatic-install feature (Settings > AI)
   to find a live admin session to install into. A
   plain domain user can otherwise only see its own session, not anyone
-  else's. If you configured a service account before 2026-07-12, click
-  **Apply now** again once to pick up this grant -- it isn't applied
-  retroactively on its own.
+  else's. If you set the account up on an older version, click **Apply now**
+  once more to pick up this grant.
 - Points the Groundskeeper service at the account.
+
+Before changing anything, **Apply now** asks Windows to check the password. If
+Windows refuses it (wrong password, expired, account disabled or locked out),
+nothing is changed and the reason is shown.
 
 > **GPO gotcha.** If a Group Policy in your domain already defines the "Log on as
 > a service" User Rights Assignment, that GPO's list is what actually applies --
@@ -145,7 +149,8 @@ restart the service manually in that case.
 Only needed if you use the **agentless** Windows server/client connectors (as
 opposed to deploying the RSJ Agent to those machines, which needs none of this).
 Without this step, the Windows Servers **Test connection** button -- and the
-connector itself -- reports **"Access is denied"** for every server: Windows
+connector itself -- reports **"Access is denied"** for every server (once the
+firewall lets WMI through; before that it says "The RPC server is unavailable"): Windows
 requires the calling account to have admin rights on the target machine
 before it will answer remote WMI/DCOM queries.
 
@@ -196,6 +201,10 @@ To avoid that, Groundskeeper stores the account you set (username + password,
 account through the About screen -- rather than by hand in `services.msc` -- is
 what lets it survive upgrades.
 
+After an upgrade, Groundskeeper puts the account back and restarts the service
+once by itself. **Two starts in a row after an upgrade are normal**, and the
+dashboard may be slow for the first minute.
+
 > **Security note.** The stored password is encrypted with **machine-scoped
 > DPAPI**: it can only be decrypted on this server. That protects it against theft
 > of the config file **off** the box. It is, by necessity, reversible by anything
@@ -217,6 +226,11 @@ unreachable -- Groundskeeper is not running, so it cannot tell you. To fix it:
    choose Local System for now), and start the service.
 2. Open **General Settings > About**, enter the new password in the Service
    Account section and click **Apply now**.
+
+If the stored password stops working while Groundskeeper is still running (for
+example at an upgrade), it stays on its current account rather than breaking,
+and the feed shows **"The service account's password no longer works"**. Enter
+the new password and click **Apply now**; the problem clears once it works.
 
 ---
 
@@ -244,4 +258,4 @@ current account until it is next restarted or upgraded.
 and [Firewall and Network](Firewall-and-Network) for the WMI/DCOM firewall and
 permission checklist.*
 
-_Last updated: 2026-10-12 (v0.189.14)_
+_Last updated: 2026-10-17 (v0.192.4)_

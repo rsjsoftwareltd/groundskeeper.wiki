@@ -157,14 +157,20 @@ So:
 
 - **Restoring onto the same server** (e.g. after a reinstall): everything works,
   including the encrypted credentials.
-- **Moving to a new server:** restore `config.yaml` and `groundskeeper.db` to
-  get all your non-secret configuration and history back, then **re-enter the
-  connector credentials** once via Settings. Groundskeeper re-encrypts them to
-  the new machine on save. (Your connector choices, thresholds and history carry
-  over -- it's only the secret values that need re-entering.)
-
-If you're planning a server migration and want to avoid re-entering everything,
-note the credentials you'll need ahead of the move.
+- **Moving to a new server, the easy way:** on the old server, open **Settings
+  -> Backup -> Backup & Restore**, choose a password and click **Download
+  backup**. On the new server, use **Restore from backup** on the same card
+  with that file and password. Your settings and credentials come across and
+  are re-encrypted for the new machine; the old `config.yaml` is kept as
+  `config.yaml.bak`. Restart Groundskeeper afterwards. This file holds your
+  settings only, so copy `groundskeeper.db` across as well if you want your
+  history (see **Restoring** below).
+- **Moving to a new server by copying files:** restore `config.yaml` and
+  `groundskeeper.db` to get all your non-secret configuration and history back,
+  then **re-enter the connector credentials** once via Settings. Groundskeeper
+  re-encrypts them to the new machine on save. (Your connector choices,
+  thresholds and history carry over -- it's only the secret values that need
+  re-entering.)
 
 ## Restoring
 
@@ -180,7 +186,8 @@ note the credentials you'll need ahead of the move.
    beside it before starting the service.** They belong to the database you are
    replacing, and leaving them there can undo the restore.
 4. Start the service.
-5. If you've moved to a **new** machine, open **Settings** and re-save each
+5. If you've moved to a **new** machine, either restore the password-protected
+   backup from **Settings -> Backup -> Backup & Restore**, or re-save each
    connector's credentials (see the DPAPI note above).
 
 ## Upgrades preserve your data automatically
@@ -195,7 +202,9 @@ backup is still good practice, but the upgrade itself is non-destructive.
 
 Most of what Groundskeeper stores in `groundskeeper.db` prunes itself
 automatically on a rolling window (feed history and AI query logs after 90
-days, password reset tokens after 7 days, and so on). Two tables are
+days, password reset tokens after 7 days, and so on). One exception in the
+feed: the latest event for a problem that is still open is kept until the
+problem clears, so a long-running problem never drops off the feed. Two tables are
 exceptions worth knowing about specifically -- a MAT's Data Protection
 Officer may well ask "how long do you keep this?", and for these two the
 honest answer is "until you delete it yourself":
@@ -234,4 +243,4 @@ two tables against it is worth building into your routine.
 - [Getting Started](Getting-Started) -- installation and upgrades.
 - [Troubleshooting & FAQ](Troubleshooting).
 
-_Last updated: 2026-09-23 (v0.182.0)_
+_Last updated: 2026-10-17 (v0.192.4)_

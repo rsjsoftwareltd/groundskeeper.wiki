@@ -28,6 +28,10 @@ installed it but can't open the dashboard from my PC".
 |---|---|---|---|
 | Dashboard (browser) | Inbound to the GK server | TCP **8443** (HTTPS) | Windows Firewall on the GK server |
 | RSJ Agent check-in | Inbound to the GK server | TCP **8443** (HTTPS) | Windows Firewall on the GK server |
+| Central: the hub collecting from a school | Inbound to each **school's** GK server, from the hub | TCP **8443** (HTTPS) | Windows Firewall on the school's server, and any firewall between sites |
+
+With **Central**, the hub contacts each school; schools never connect to the
+hub. So it is each school's server that must accept the hub's connection.
 
 The installer can add this rule for you (a tick-box during setup). If you declined
 it, manage the firewall centrally by GPO, or want to add it by hand:
@@ -60,10 +64,13 @@ case allow HTTPS from the GK server to the relevant vendor domains.
 | Connector | Talks to (outbound HTTPS 443) |
 |---|---|
 | Cisco Meraki | `api.meraki.com` |
-| Action1 | `app.eu.action1.com` (EU region) |
+| Action1 | `app.eu.action1.com` (Europe), `app.action1.com` (North America) or `app.au.action1.com` (Australia) -- whichever region you chose |
 | M365 - Service Health | `graph.microsoft.com`, `login.microsoftonline.com` |
 | M365 - Licence Usage | `graph.microsoft.com`, `login.microsoftonline.com` |
-| WatchGuard Endpoint | WatchGuard Cloud API (deu region) |
+| Public SharePoint sites | `graph.microsoft.com`, `login.microsoftonline.com` |
+| Adobe - Licence Usage | `ims-na1.adobelogin.com`, `usermanagement.adobe.io` |
+| Aruba Central | The API gateway address you enter in its settings |
+| WatchGuard Endpoint | `api.deu.cloud.watchguard.com` (or `api.usa.` / `api.jpn.`, matching your region) |
 | Domain Security | Public DNS + the domains you monitor (SPF/DMARC/TLS checks) |
 | Internet Health | The URLs you test (default: Google, Microsoft 365, GitHub) |
 | School Services | The cloud services you tick (ParentPay, Wonde, RM Unify, etc.) |
@@ -71,6 +78,20 @@ case allow HTTPS from the GK server to the relevant vendor domains.
 
 If egress is filtered and a cloud connector shows nothing, this is almost always
 the cause -- allow outbound 443 from the GK server to the vendor domain.
+
+---
+
+## Outbound -- Groundskeeper itself (licence, updates, AI)
+
+Groundskeeper also makes a few outbound HTTPS (TCP 443) calls of its own. None
+carries monitoring data. If you filter outbound traffic, allow:
+
+| What | Talks to |
+|---|---|
+| Licence activation, the daily heartbeat, key requests and the school name lookup | `api.rsjsoftware.com` |
+| Checking for updates | `api.github.com` (and GitHub's download hosts, when you install an update) |
+| Installing or updating Ollama, and downloading AI models (only if you use them) | `github.com`, `objects.githubusercontent.com`, `release-assets.githubusercontent.com`, `registry.ollama.ai`, and Ollama's download storage on `*.cloudflarestorage.com` |
+| A cloud AI provider (only if you choose one) | That provider's address |
 
 ---
 
@@ -82,8 +103,19 @@ firewall and permission work, because the requirement is on the **target**
 machines, not the GK server.
 
 **Connectors that use WMI/DCOM:** Windows Servers, Windows Clients, Endpoint
-Reports, Hyper-V, DNS & DHCP, Windows Event Log, Active Directory, AD Account
-Health, Devices Left On Overnight, Exam Marking Software.
+Reports, Hyper-V, DNS & DHCP, Devices Left On Overnight, Exam Marking Software.
+
+Three Windows connectors do not use WMI, so the local-admin rule below does not
+apply to them:
+
+- **Windows Event Log** reads the domain controller's Security log remotely.
+  Allow Windows' *Remote Event Log Management* firewall rules on that server.
+  Membership of its **Event Log Readers** group is enough; it does not need
+  local admin.
+- **Active Directory** and **AD Account Health** use the Active Directory tools
+  (`RSAT-AD-PowerShell` on the Groundskeeper server) to talk to your domain
+  controllers. The FSMO check reaches each role holder on TCP 389, 636 or 9389,
+  and the SYSVOL/NETLOGON check reads those shares over SMB (TCP 445).
 
 **Two things each target needs:**
 
@@ -109,6 +141,11 @@ Health, Devices Left On Overnight, Exam Marking Software.
 (`Get-WmiObject -ComputerName`) rather than WinRM, because WinRM is rarely
 configured in schools and DCOM works out of the box on a domain once the firewall
 and admin rights are in place -- no per-machine `winrm quickconfig` needed.
+
+The one exception is **pushing the RSJ Agent** from **Agent Settings** (push
+deploy). That uses WinRM: each target PC must accept inbound **TCP 5985** from
+the Groundskeeper server. Groundskeeper never turns WinRM on for you. If WinRM
+is off on your PCs, use the deploy script or Group Policy instead.
 
 **Symptom when this isn't set up:** the connector reports targets as
 *"Server unreachable: SERVER01 -- The RPC server is unavailable."* (the firewall), *"... Access is denied."*
@@ -200,4 +237,4 @@ WMI/DCOM (TCP 135 + the dynamic RPC range) from the Groundskeeper server's IP.
 *See also: [Connectors](Connectors) for what each connector does, and
 [Troubleshooting](Troubleshooting) for general first-run checks.*
 
-_Last updated: 2026-10-12 (v0.189.14)_
+_Last updated: 2026-10-17 (v0.192.4)_

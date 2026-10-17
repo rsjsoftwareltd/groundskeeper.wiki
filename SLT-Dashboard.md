@@ -11,16 +11,21 @@ at a glance, without the technical detail of the main dashboard.
 
 The SLT view rolls the whole estate up into a small number of **red / amber /
 green** status indicators. Each light represents an area of IT health (for
-example backups, security, infrastructure, cloud services), derived from the
-underlying connector status:
+example backups, security updates, network and Wi-Fi, internet, Microsoft 365,
+servers), derived from the underlying connector status. Only the areas you
+monitor are shown.
 
 - **Green** -- everything in that area is healthy.
 - **Amber** -- something needs attention but isn't urgent.
 - **Red** -- something needs action now.
+- **Grey, "Not checked recently"** -- Groundskeeper has stopped hearing from
+  the system behind that area, so it cannot say it is healthy. Treat it as
+  "ask IT". While any area is grey, the banner never says everything is
+  healthy.
 
-There's no jargon, no per-device detail, and nothing that requires technical
-knowledge to read. The goal is a 5-second "all clear" or "go and ask IT about
-X".
+Cards give plain-English reasons, not technical detail. On an amber or red
+card, **Copy details for IT** and **Email IT** hand the detail to a
+technician. The goal is a 5-second "all clear" or "go and ask IT about X".
 
 ## Who it's for
 
@@ -46,10 +51,19 @@ browser -- a spare monitor, a meeting-room display, or a kiosk machine. A few
 tips:
 
 - Point the browser at `https://<server-address>:8443/slt` and full-screen it.
+- Click **Present** (or add `?present=1` to the address) to hide the menu and
+  show the school name and date instead -- tidier on a display or a shared
+  screen.
 - On a shared display machine, trust the Groundskeeper certificate first (see
   [Getting Started](Getting-Started) and [Troubleshooting & FAQ](Troubleshooting))
   so there's no certificate warning to click through.
-- The page refreshes itself, so it stays current without intervention.
+- The page refreshes itself every minute. If a refresh fails, the cards dim
+  and say when they were last current, so an old picture never passes for a
+  live one.
+- A sign-in lasts seven days, so a display left running needs signing in again
+  about once a week. A dedicated **SLT** account (see **General Settings ->
+  Users**; adding users beyond the first admin needs Pro) can see only the
+  SLT view and Cyber Essentials, which suits a shared screen.
 
 ## See also
 
@@ -57,4 +71,4 @@ tips:
 - [AI Features](AI-Features) -- note that the SLT view works with AI off.
 - [Connectors](Connectors) -- the data sources behind the traffic lights.
 
-_Last updated: 2026-06-28 (v0.61.2)_
+_Last updated: 2026-10-17 (v0.192.4)_

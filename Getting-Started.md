@@ -63,18 +63,23 @@ repository's README and security policy, not the product.
 > click **Run anyway**. A second warning, about the dashboard's certificate, comes
 > later in this step and is explained below. Neither means anything is wrong;
 > both are expected for a new, self-hosted tool that isn't on the public internet.
-> Each GitHub release also lists a SHA-256 checksum for both installers if you
-> want to verify your download first.
+> Each GitHub release also lists the installer's SHA-256 checksum if you want
+> to verify your download first (`Get-FileHash .\GroundskeeperSetup.exe` in
+> PowerShell shows yours).
 
 Run `GroundskeeperSetup.exe` as Administrator and follow the wizard. It will:
 
 - Install Groundskeeper to `C:\Program Files\RSJ Software\Groundskeeper`
 - Register and start the Groundskeeper Windows service (it starts
   automatically on boot from now on)
-- Open your browser to the first-run setup wizard
+- Offer to add a Windows Firewall rule for inbound TCP 8443, so other machines
+  can reach the dashboard (ticked by default; untick it if your firewall is
+  managed by Group Policy)
+- On a fresh install, offer to open the first-run setup wizard in your browser
+  when it finishes
 
 Groundskeeper serves its dashboard over HTTPS on port 8443 by default, using a
-self-signed certificate generated at install time. On the server itself the
+self-signed certificate made the first time the service starts. On the server itself the
 dashboard is at `https://localhost:8443`. From another machine, use
 `https://<server-address>:8443`.
 
@@ -125,8 +130,9 @@ Groundskeeper can produce plain-English summaries of your IT status. AI is
 - **A cloud provider** (Azure OpenAI, Anthropic Claude) -- more capable, but
   data is sent to that provider. If you choose cloud, prefer a UK/EU region
   for data residency.
-- **None** -- skip AI entirely. The dashboard, alerts and SLT view all work
-  fully without it.
+- **Skip for now** -- no AI. The dashboard, alerts and SLT view all work
+  fully without it. Other cloud providers (OpenAI, Google Gemini, a custom
+  endpoint) are under **General Settings > AI** later.
 
 See [AI Features](AI-Features) for the full comparison.
 
@@ -138,8 +144,14 @@ Connectors are how Groundskeeper reads from the systems you already run --
 Meraki, M365, Veeam, your MIS, domain security, and more. Pick the ones
 relevant to your school now; you can add the rest any time.
 
-Every connector is read-only and most just need an API key or a hostname. See
-[Connectors](Connectors) for setup details for each one.
+Every connector is read-only and most just need an API key or a hostname.
+Anything marked **Quick start** needs no credentials at all, so it is a quick
+way to see something working. See [Connectors](Connectors) for setup details
+for each one.
+
+Setting up a **Central** hub for a trust? It doesn't monitor systems itself, so
+click **Skip -- this is a Central hub** on the welcome screen and go straight to
+the end (see [Central Edition](Central-Edition)).
 
 > On the free **Community** edition you can enable up to 5 connectors. Pro
 > lifts that limit.
@@ -162,16 +174,20 @@ The final step confirms setup is complete and takes you to the dashboard.
 
 ## Step 5 -- Activate your licence key
 
-Groundskeeper needs a licence key to run. The free **Community** key is
-requested from within the dashboard:
+Register for the free **Community** key. Groundskeeper keeps working without
+one, but the dashboard shows a banner asking you to request it until you
+do. The key is requested from within the dashboard:
 
 1. On first load, the dashboard shows a key request banner.
 2. Enter your name, email, school name, and your school **URN** (or your
    trust's **Group UID**). Groundskeeper looks the identifier up to confirm
    your school.
 3. Submit the request. With a school email address your Community key is
-   issued straight away; from a webmail address it is checked by hand and
-   emailed within a business day. Groundskeeper activates it automatically.
+   issued and activated straight away. From a webmail address a person checks
+   the request and emails the key within a business day: paste it into
+   **Settings > Licence** to activate it. If a request cannot be approved, the
+   banner says so and lets you ask again, ideally with your school email
+   address.
 
 If you already have a key (for example you're reinstalling, or upgrading from
 Community to Pro), use **Settings > Licence** to paste it in directly --
@@ -185,7 +201,7 @@ Central licence.
 
 ## Step 6 -- You're up and running
 
-Once a key is active and at least one connector is configured, the dashboard
+Once at least one connector is configured, the dashboard
 begins populating as connectors run their first checks (this can take a few
 minutes depending on which connectors are enabled). From here you might want
 to:
@@ -200,7 +216,7 @@ to:
 
 ## Keeping Groundskeeper up to date
 
-Groundskeeper checks this repository's releases for a newer version: shortly
+Groundskeeper checks the public Groundskeeper releases for a newer version: shortly
 after every service start, and then daily by default (hourly or weekly under
 **Settings -> Updates**). When one is found, a notice appears once in the
 Dashboard feed and a banner offers three things:
@@ -227,4 +243,4 @@ check-in.
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
-_Last updated: 2026-10-14 (v0.191.1)_
+_Last updated: 2026-10-17 (v0.192.4)_

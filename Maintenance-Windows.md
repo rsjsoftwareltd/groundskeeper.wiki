@@ -17,7 +17,8 @@ row has:
 - **Name** -- what shows on the feed, e.g. *Firebox Sunday firmware update*.
 - **Covers** -- a connector (or *Any connector*), and optionally a list of
   devices, one per line, by hostname or IP address. Leave both open to cover
-  everything.
+  everything. A window with devices listed covers only alerts that name one of
+  those devices, so write each one exactly as the alerts show it.
 - **When** -- *Weekly* (tick the days, set a start and end time) or
   *One-off* (a from and a to date and time). A weekly window whose end is
   earlier than its start runs overnight and belongs to the day it starts:
@@ -75,4 +76,4 @@ off.
 - Windows are stored in `config.yaml` under `maintenance_windows`, so they
   travel with a settings backup.
 
-_Last updated: 2026-09-03 (v0.129.0)_
+_Last updated: 2026-10-17 (v0.192.4)_

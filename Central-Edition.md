@@ -8,8 +8,10 @@ giving a Multi-Academy Trust a single pane of glass across all member schools
 
 Each school runs its own Groundskeeper instance as normal. The Central hub is
 a separate Groundskeeper install (at the trust or IT team level) that schools
-pair with. Once paired, the hub pulls a summary feed from each spoke school
-on a regular schedule and aggregates them into a unified trust-level dashboard.
+pair with. Once paired, the hub asks each school for its status and brings the
+answers together in one trust-level view. It asks about every two minutes while
+someone has a Central page open, and once a week on its own to keep its weekly
+estate snapshot (and to send the estate digest email, if you switch it on).
 
 There is no cloud layer. The hub asks each school for its status directly, over
 your existing network or VPN. School data stays within the trust's own infrastructure.
@@ -19,7 +21,7 @@ your existing network or VPN. School data stays within the trust's own infrastru
 - **Trust overview** -- RAG status across all member schools at a glance
 - **Per-school drill-down** -- click any school to see its category status, its open
   critical and warning issues, its agent totals and the connectors it has switched on
-- **Cross-school alerts** -- critical events from any spoke surface at the hub
+- **Cross-school alerts** -- critical and warning alerts from any school surface at the hub
 - **Version tracking** -- see which Groundskeeper version each school is running
 
 ## Setting up the hub
@@ -31,8 +33,16 @@ your existing network or VPN. School data stays within the trust's own infrastru
    role to choose.
 3. Under **Settings --> Organisation**, set this hub's address as schools
    should reach it (pre-filled from your browser's address bar), then
-   add each school: its pairing bundle is generated in one step and
-   carries that address. Share the bundle with the school.
+   add each school: enter its name and its `https://` address (for example
+   `https://10.0.1.10:8443`), and its URN if you know it. Its pairing bundle
+   is generated in one step and carries the hub's address. Share the bundle
+   with the school.
+
+When the hub first reaches a school it records that school's certificate, and
+from then on it only accepts that certificate. If a school's certificate
+changes, the school's row says so and offers **Re-pin**. Only use it once you
+have confirmed the change was expected (for example, the school renewed its
+own certificate).
 
 ## Pairing a spoke school
 
@@ -53,7 +63,15 @@ Central is available as an annual subscription per trust group
 (see [groundskeeper.rsjsoftware.com](https://groundskeeper.rsjsoftware.com)
 for current pricing). Each school in the group holds its own Pro licence;
 Central is a separate fee for the hub on top, so a group pays for each school's
-Pro plus one Central.
+Pro plus one Central. The hub checks each school's licence: a school without a
+valid Pro (or higher) key is shown as not reached, with that reason, until it
+has one.
+
+If the hub's Central licence expires, the hub keeps showing the estate as it
+was when it last collected, read-only and dated, until the licence is renewed.
+Renewing keeps every pairing. A trust that is giving up Central can turn the
+hub back into an ordinary school with **Convert to a standalone school...** on
+its Central page.
 
 ## Requirements
 
@@ -71,18 +89,25 @@ Pro plus one Central.
 Yes. Pairing is additive -- nothing changes for the local IT team.
 
 **Does the hub store school data permanently?**
-The hub caches a rolling summary feed from each spoke. Raw school data
-remains on the spoke's own server.
+The hub keeps the alerts each school forwards, a weekly estate snapshot, and
+the last status view it collected. Full school data stays on the school's own
+server.
 
 **What happens if a spoke goes offline?**
-The hub marks that school as unreachable and shows the last known status.
-The spoke continues to function normally for its own IT team. Estate Agents
+The hub marks that school as unreachable and says why. It shows no status for
+it, because an old status could look healthy. Alerts the school sent earlier
+stay on the hub's alerts page, marked **Not current**. The spoke continues to
+function normally for its own IT team. Estate Agents
 and Estate Cyber Essentials say why beside the school ("Not reached: ..."),
 and the trust's overall Cyber Essentials posture is never green while a
 school is not reached: it reads amber and says how many schools are missing.
+
+A school that answers, but one of whose connectors has stopped polling, shows
+grey **Not checked recently** for those areas. The trust's view never reads
+"All clear" while that is so.
 
 **Can we add schools to the trust after initial setup?**
 Yes. Add the school on the hub (**Settings --> Organisation**) and apply its
 pairing bundle on the school's Central page, at any time.
 
-_Last updated: 2026-10-16 (v0.191.2)_
+_Last updated: 2026-10-17 (v0.192.4)_

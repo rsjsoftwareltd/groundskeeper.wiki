@@ -4,16 +4,22 @@
      Do not edit this page by hand: change the setting's help text in the
      registry and regenerate. The build fails if the two disagree. -->
 
-Every alert Groundskeeper raises comes from one connector, and every
-threshold a school can change is a setting on that connector's card under
-**Connector Settings**. This page lists them all, with the default each
-install starts on and the rule behind it, in the same words the Settings
-page uses.
+Most alerts come from a connector, and every threshold a connector uses is
+a setting on its card under **Connector Settings**. This page lists them
+all, with the default each install starts on and the rule behind it, in
+the same words the Settings page uses.
+
+Checks on machines running the RSJ Agent (BitLocker, Defender, pending
+restarts, disk space and more) are not listed here. Turn them on or off,
+and set their thresholds, under **Agent Settings -> Monitoring policy**.
 
 Two things to know before reading it:
 
-- **Silence means healthy.** Groundskeeper only reports problems, so a
-  connector that has nothing to say is a connector that found nothing wrong.
+- **Silence means healthy.** Groundskeeper reports problems, and says when
+  one clears. A connector with nothing to say found nothing wrong. A
+  connector that has stopped polling is shown as *Not polling* on the
+  dashboard and *Not checked recently* on the SLT view, so you can tell it
+  apart from a healthy one.
 - **A rule that says "two consecutive polls" is deliberate.** A server that
   spikes for one poll is not a problem; one that stays there is. Where a
   setting carries that qualifier, a single reading never raises anything.
@@ -124,11 +130,11 @@ Flags client machines running for 14+ hours -- energy saving and security hygien
 
 | | Setting | Default | The rule |
 |---|---|---|---|
+| Threshold | Overnight threshold (hours) | 14 | Flag devices running longer than this many hours. At 8am, 14h = machine running since 6pm yesterday. |
 | Threshold | Skip inactive AD computers (days) | 30 | Skip computers with no AD logon in this many days. |
 | Threshold | WMI timeout per machine (seconds) | 5 | Seconds to wait for each machine to respond via WMI. Machines that have not answered within four times this (minimum 20s) are counted as offline and the scan moves on -- otherwise one unreachable machine can hold up the whole run. |
 | Threshold | Maximum machines per scan | 2000 | Safety cap on how many machines one scan will check. If your domain has more eligible machines than this, the shortfall is reported in the feed -- results are never presented as covering the whole estate when they do not. Narrowing the AD search base above to a single school's OU is usually better than raising this. |
 | Threshold | Scan time limit (seconds) | 1800 | Total time the scan may take. It stops collecting shortly before this and reports what it managed, along with how many machines it did not reach -- a partial answer that says how partial it is, rather than nothing at all. |
-| How often | Overnight threshold (hours) | 14 | Flag devices running longer than this many hours. At 8am, 14h = machine running since 6pm yesterday. |
 | How often | Check window start (hour, 24h) | 6 | Only scan between these hours (24h local time). Outside this window polls are skipped silently. |
 | How often | Check window end (hour, 24h) | 10 | End of morning check window (exclusive). Default: scan runs 06:00-10:00. |
 | How often | Poll interval (minutes) | 240 | 240 = every 4 hours. The actual scan only fires during the morning check window. |
@@ -343,4 +349,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-09-25 (v0.183.9)_
+_Last updated: 2026-10-17 (v0.192.4)_

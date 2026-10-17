@@ -11,7 +11,7 @@ and optional AI-assisted summaries -- all running on your own network.
 
 - [Getting Started](Getting-Started) -- installation and first-run setup
 - [Connectors](Connectors) -- configuring each data source
-- [What Groundskeeper Watches](What-Groundskeeper-Watches) -- every threshold a school can change, its default, and the rule behind it
+- [What Groundskeeper Watches](What-Groundskeeper-Watches) -- every connector threshold a school can change, its default, and the rule behind it
 - [Firewall and Network](Firewall-and-Network) -- allowlists and network requirements
 - [Service Account](Service-Account) -- the Windows account the service runs as, and why it matters for remote monitoring
 - [AI Features](AI-Features) -- local and cloud AI options
@@ -31,4 +31,4 @@ Groundskeeper is built by **RSJ Software** -- a school IT professional
 who built it for himself first. Visit [rsjsoftware.com](https://rsjsoftware.com)
 for more information.
 
-_Last updated: 2026-09-22 (v0.180.23)_
+_Last updated: 2026-10-17 (v0.192.4)_

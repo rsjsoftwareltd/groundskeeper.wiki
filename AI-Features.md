@@ -98,10 +98,12 @@ for processing.
 An alternative local engine for a server with a GPU, under Settings > AI
 Provider's GPU tier. Like Ollama, nothing leaves the server.
 
-### None
+### Turning AI off
 
-Leave AI disabled. Everything else in Groundskeeper works exactly the same --
-you simply won't see the AI-generated narrative or the Ask Groundskeeper box.
+Switch off **Enable AI features** at the top of **Settings > AI**. Your
+provider settings are kept, so you can switch it back on later. Everything else
+in Groundskeeper works exactly the same -- you simply won't see the
+AI-generated narrative or the Ask Groundskeeper box.
 
 ## Privacy and the PII scrubber
 
@@ -135,17 +137,36 @@ is off:
   **Ask Groundskeeper** box where you can ask free-form questions about your
   monitoring data ("what should I look at first?", "why does Veeam keep
   failing?").
+- **Why? and Draft Comms on the dashboard feed** -- **Why?** asks the AI to
+  explain an event in plain English. **Draft Comms**, on critical events,
+  drafts a short note for senior leaders, with a **Copy** button so you can
+  paste it into an email and adjust it there.
+- **Morning summary** -- a fresh summary is made each morning (07:30 by
+  default), ready for the start of the day.
 - **AI Diagnostics page** -- provider health, a live call log, latency, and a
   test-prompt box so you can confirm the AI is working and see exactly what it
-  returns.
+  returns. **Open AI Diagnostics** at the top of **Settings > AI** takes you
+  there.
+
+The questions people ask (Ask Groundskeeper, Why?, Draft Comms, the Teams bot
+and the Network page's explanation) count towards a daily limit; when it is reached, Groundskeeper says so,
+and the count resets at midnight UTC. The automatic summaries are not counted.
+
+**Notes for the AI about your school** (optional, on the AI Provider card)
+gives the model background it can rely on, such as "the server room is in
+Block B". Keep it short and factual. With a cloud provider these notes leave
+your network along with the events, so write nothing there you would not send
+to that provider.
 
 ## Setting it up
 
 1. Go to **Settings > AI** (the AI Provider card).
 2. Choose a provider:
-   - **Ollama:** if it isn't installed yet, Groundskeeper can detect it and pull
-     a model, showing progress as it downloads. Once the model is present, AI is
-     ready.
+   - **Ollama:** if it isn't installed yet, click **Try automatic install**,
+     or use the link to install Ollama by hand. Then pick a model and
+     Groundskeeper downloads it, showing progress. Once the model is present,
+     AI is ready. Later, the **Ollama on this server** card on the same tab has
+     **Check Ollama version** and **Update Ollama binary**.
    - **A cloud provider:** enter its API key -- and, for Azure OpenAI, your
      resource's endpoint.
 3. Save. The background summary task picks up the new provider on its next run
@@ -163,4 +184,4 @@ hard dependency.
 - [SLT Dashboard](SLT-Dashboard) -- the leadership view, which works with no AI
   dependency.
 
-_Last updated: 2026-10-11 (v0.189.10)_
+_Last updated: 2026-10-17 (v0.192.4)_

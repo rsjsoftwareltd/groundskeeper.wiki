@@ -32,16 +32,18 @@ Use one of your recovery codes to sign in, then turn two-factor off and set
 it up again on the new phone. If you have no recovery codes left, an
 administrator can clear your two-factor from **Settings -> Users** with the
 **Reset 2FA** button beside your name; you then sign in with your password
-alone and set it up again.
+alone and set it up again. If you are the only administrator and have no
+recovery codes, see *I've forgotten the admin password* in
+[Troubleshooting](Troubleshooting) -- recreating the first admin account
+starts it without two-factor.
 
 ## Notes
 
-- Two-factor needs named user accounts. An install still on the original
-  shared admin password is asked to migrate to named accounts first (also
-  under Settings -> Users).
-- Codes depend on the phone's clock being roughly right (within a minute).
+- Two-factor belongs to your own named account, so you set it up while
+  signed in as yourself.
+- Codes depend on the phone's clock being roughly right (within about half a minute).
   If codes are refused, check the phone's time is set automatically.
 - The QR code is generated on your Groundskeeper server; the secret never
   leaves it except to your phone.
 
-_Last updated: 2026-09-03 (v0.127.0)_
+_Last updated: 2026-10-17 (v0.192.4)_

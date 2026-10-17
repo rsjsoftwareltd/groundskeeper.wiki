@@ -178,6 +178,8 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
   memory, storage and power supplies.
 - **What you need:** one row per iDRAC (the **iDRAC management IP**, not the
   server OS address). Leave SSL verification off for self-signed iDRAC certs.
+- **Tuning:** *Warn on Degraded components* is on by default. Untick it on older
+  hardware that reports Degraded all the time; Critical is always reported.
 - **Default poll:** 10 minutes.
 
 ### WatchGuard Firebox
@@ -222,8 +224,10 @@ Administrator) for step 4.
    (Licence Usage), **Group.Read.All** (Public SharePoint sites). Click **Add
    permissions**. (Application permissions, not Delegated.)
 4. Click **Grant admin consent for** your organisation. Each permission's status
-   should turn to a green tick; until it does, the connector's test says the
-   permission is missing.
+   should turn to a green tick. Until it does, **Test connection** for Service
+   Health and Licence Usage says the permission is missing. The Public
+   SharePoint sites test checks the sign-in only, so a missing
+   **Group.Read.All** shows on that connector's first poll instead.
 5. Open **Certificates & secrets > Client secrets > New client secret**, give it a
    description and an expiry (at most 24 months), and copy its **Value** straight
    away -- it is shown only once. The *Secret ID* beside it is not the secret.
@@ -273,7 +277,8 @@ its value in.
   Graph documentation, not yet against a live school tenant.
 - **What you need:** the same app registration as the Microsoft 365 connectors,
   with the **Group.Read.All** application permission added (read-only), with
-  admin consent granted.
+  admin consent granted. **Test** checks the sign-in only; if consent for
+  Group.Read.All is missing, the first poll reports it.
 - **Deliberately public groups:** list their group IDs (comma-separated) under
   *Acknowledged public groups* -- for example a whole-school announcements Team --
   and they are not flagged. A group's ID is in the event's details or the
@@ -307,6 +312,10 @@ its value in.
   Workspace, and any custom services you add.
 - **What you need:** nothing but the list of services to watch -- tick the ones
   you use. Custom entries take the form `Name|https://url`.
+- **Your own address:** for Arbor, Bromcom, CEDAR, Firefly, Lightspeed and
+  Google Workspace you can enter your school's own address. It is worth doing:
+  left blank, Groundskeeper checks the vendor's public website, which can be up
+  while your school's service is down.
 - **Default poll:** 10 minutes.
 
 ### Internet Health
@@ -347,7 +356,9 @@ its value in.
   > Managed Access**. Account ID format varies by account type
   (`ACC-XXXXXX` or `WGC-1-xxxxxxx`) -- it's on the same Managed Access page.
   UK schools use the **deu** region (WatchGuard's EMEA data region).
-- **Tuning:** coverage warning threshold (default 95% of enrolled endpoints).
+- **Tuning:** coverage warning threshold (default 95% of enrolled endpoints),
+  and a critical threshold (default 80%) for a bigger failure, such as the
+  agent no longer deploying.
 - **Default poll:** 60 minutes.
 
 ### Windows Event Log
@@ -384,7 +395,12 @@ RSJ Agent to your endpoints; see [Getting Started](Getting-Started).)
 - **What you need:** either auto-discovery from Active Directory (with a
   re-discovery schedule) or a manual server list -- or both. Set thresholds for
   CPU, RAM and disk, and list any Windows services to watch (e.g. DNS, NTDS,
-  W32Time, Spooler).
+  W32Time, Spooler). CPU and RAM must stay over the line for two polls in a
+  row before they warn, so a short burst is not reported. A server must miss
+  two polls in a row (*Alert unreachable after*) before it is reported
+  unreachable, so a reboot for updates stays quiet.
+- **Test connection** tests the servers in your list, or those found in Active
+  Directory. With neither set, it tests nothing and says what to add.
 - **Permissions:** the Groundskeeper service account needs administrator rights
   on each server it checks -- the [Service Account](Service-Account) page shows
   how, without Domain Admin. Active Directory discovery needs
@@ -474,6 +490,9 @@ RSJ Agent to your endpoints; see [Getting Started](Getting-Started).)
 - **Where to find it:** **Action1 > Configuration > API Credentials**. UK
   schools are almost always on the **Europe** region (app.eu.action1.com); the
   org ID UUID is in the dashboard URL.
+- **Weekly summary:** once a week the feed shows one information line per
+  organisation -- endpoints covered and pending patches -- so you can see a
+  quiet Action1 is still working. Untick *Weekly summary on the feed* to stop it.
 - **Default poll:** 60 minutes.
 
 ---
@@ -487,4 +506,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
 request one.
 
-_Last updated: 2026-10-16 (v0.192.0)_
+_Last updated: 2026-10-17 (v0.192.4)_
