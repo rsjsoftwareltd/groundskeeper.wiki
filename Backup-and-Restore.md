@@ -146,12 +146,14 @@ off the box, and covers `config.yaml` at the same time.
 ## The DPAPI caveat -- important if you move servers
 
 The encrypted secrets in `config.yaml` are protected using **Windows DPAPI**,
-which ties the encryption to **the machine they were encrypted on**. This is a
-good security property, but it has one consequence:
+which ties the encryption to **the machine they were encrypted on**. Two secrets
+that live in `groundskeeper.db` are protected the same way: on a **Central** hub,
+each paired school's token, and the **Aruba Central** sign-in. This is a good
+security property, but it has one consequence:
 
-> A `config.yaml` restored onto a **different** machine will not be able to
-> decrypt its stored credentials -- the encrypted values are only readable on
-> the original server.
+> A `config.yaml` or `groundskeeper.db` restored onto a **different** machine
+> will not be able to decrypt its stored credentials -- the encrypted values are
+> only readable on the original server.
 
 So:
 
@@ -162,15 +164,19 @@ So:
   backup**. On the new server, use **Restore from backup** on the same card
   with that file and password. Your settings and credentials come across and
   are re-encrypted for the new machine; the old `config.yaml` is kept as
-  `config.yaml.bak`. Restart Groundskeeper afterwards. This file holds your
-  settings only, so copy `groundskeeper.db` across as well if you want your
-  history (see **Restoring** below).
+  `config.yaml.bak`. Restart Groundskeeper afterwards. The file also carries
+  the Central school tokens and the Aruba Central sign-in, so a hub keeps its
+  schools. It holds no history, so copy `groundskeeper.db` across as well if you
+  want that (see **Restoring** below); copied before or after the restore, its
+  tokens are filled in from the backup when Groundskeeper starts.
 - **Moving to a new server by copying files:** restore `config.yaml` and
   `groundskeeper.db` to get all your non-secret configuration and history back,
   then **re-enter the connector credentials** once via Settings. Groundskeeper
   re-encrypts them to the new machine on save. (Your connector choices,
   thresholds and history carry over -- it's only the secret values that need
-  re-entering.)
+  re-entering.) On a **Central** hub that includes each school's token
+  (re-add the school with its token), and the **Aruba Central** connector needs
+  a new initial refresh token. Use the backup file above to avoid both.
 
 ## Restoring
 
@@ -243,4 +249,4 @@ two tables against it is worth building into your routine.
 - [Getting Started](Getting-Started) -- installation and upgrades.
 - [Troubleshooting & FAQ](Troubleshooting).
 
-_Last updated: 2026-10-18 (v0.192.7)_
+_Last updated: 2026-10-18 (v0.192.10)_
