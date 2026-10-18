@@ -17,6 +17,12 @@ and optional AI-assisted summaries -- all running on your own network.
 - [Service Account](Service-Account) -- the Windows account the service runs as, and why it matters for remote monitoring
 - [AI Features](AI-Features) -- local and cloud AI options
 - [Dashboard](Dashboard) -- the activity feed, acknowledge and snooze, Why?, search and export
+- [Devices](Devices) -- every machine and network device in one table, with filters, tags and a detail drawer
+- [Alerts Page](Alerts-Page) -- the list of warnings and criticals still to deal with, the digest buttons and the Teams bot
+- [Incident Log](Incident-Log) -- a simple record of what you did about a problem
+- [Network Diagram](Network-Diagram) -- the diagram built from your connectors, with editing and export
+- [Reports Page](Reports-Page) -- connector run history, the estate scans and the IT health report
+- [Intelligence Page](Intelligence-Page) -- recurring events, the AI briefing and Ask Groundskeeper
 - [SLT Dashboard](SLT-Dashboard) -- the traffic-light view for leadership
 - [Cyber Essentials Readiness](Cyber-Essentials-Readiness) -- the five technical controls, measured from your devices
 - [DfE Filtering and Monitoring Readiness](DfE-Filtering-and-Monitoring-Readiness) -- the DfE standards: what is measured and what you attest
@@ -35,4 +41,4 @@ Groundskeeper is built by **RSJ Software** -- a school IT professional
 who built it for himself first. Visit [rsjsoftware.com](https://rsjsoftware.com)
 for more information.
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-10-18 (v0.192.7)_

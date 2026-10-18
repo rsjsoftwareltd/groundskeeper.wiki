@@ -10,7 +10,9 @@ recipient, then click **Test SMTP**. Until that is done, neither the digest nor
 the immediate alerts are sent.
 
 The events these messages are about are the ones on the [Dashboard](Dashboard)
-feed, where you can also acknowledge and snooze them.
+feed, where you can also acknowledge and snooze them. The [Alerts Page](Alerts-Page)
+lists the warnings and criticals still to deal with, and has buttons to send the
+digest and to test email and Teams.
 
 ## The weekly digest
 
@@ -59,4 +61,4 @@ overnight while emails pause.
 Under `notifications.email` and `notifications.webhook` in `config.yaml`,
 so a settings backup carries it.
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-10-18 (v0.192.7)_

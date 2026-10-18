@@ -103,7 +103,9 @@ Provider's GPU tier. Like Ollama, nothing leaves the server.
 Switch off **Enable AI features** at the top of **Settings > AI**. Your
 provider settings are kept, so you can switch it back on later. Everything else
 in Groundskeeper works exactly the same -- you simply won't see the
-AI-generated narrative or the Ask Groundskeeper box.
+AI-generated narrative or briefing. The Ask Groundskeeper boxes on the
+Dashboard and the Intelligence page stay where they are; if you use one, it
+answers that AI features are turned off and points you to **Settings > AI**.
 
 ## Privacy and the PII scrubber
 
@@ -184,4 +186,4 @@ hard dependency.
 - [SLT Dashboard](SLT-Dashboard) -- the leadership view, which works with no AI
   dependency.
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-10-18 (v0.192.7)_

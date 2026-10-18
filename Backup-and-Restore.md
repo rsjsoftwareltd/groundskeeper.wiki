@@ -215,8 +215,8 @@ honest answer is "until you delete it yourself":
   overwritten on every checkin -- but the row itself is **kept
   indefinitely**. There's no automatic expiry. To remove a retired device's
   record, delete it manually from the dashboard.
-- **Incident log entries.** "Deleting" an incident from the Incident Log
-  only hides it from the normal view. The underlying record is **never
+- **Incident log entries.** The **Hide** button on an incident in the Incident
+  Log only hides it from the normal view. The underlying record is **never
   permanently removed** -- this is deliberate, so the log can serve as a
   reliable audit trail, not an accident.
 
@@ -243,4 +243,4 @@ two tables against it is worth building into your routine.
 - [Getting Started](Getting-Started) -- installation and upgrades.
 - [Troubleshooting & FAQ](Troubleshooting).
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-10-18 (v0.192.7)_
