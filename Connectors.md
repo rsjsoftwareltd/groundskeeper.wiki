@@ -201,6 +201,21 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
 > would need a separate always-on trap listener and is tracked as a
 > possible future connector.
 
+### Ping checks
+
+- **What it shows:** devices on your network that should always answer a ping
+  -- door controllers such as Paxton Net2, cameras, switches, anything without
+  a connector of its own. A device that stops answering is reported once, and
+  once again when it answers.
+- **What you need:** the devices, one per line, as `Name|address` or just the
+  address -- for example `Net2 main entrance|10.0.0.50`. The address can be an
+  IP address or a host name. The Groundskeeper server must be allowed to ping
+  them (ICMP echo through any firewall in between).
+- **How a check is made:** 3 pings from the Groundskeeper server, a second each.
+  One reply is enough, so a single dropped packet is not an alert. A router
+  answering "Destination host unreachable" does not count as the device answering.
+- **Default poll:** 5 minutes.
+
 ---
 
 ## Cloud & online services
@@ -316,6 +331,14 @@ its value in.
   Google Workspace you can enter your school's own address. It is worth doing:
   left blank, Groundskeeper checks the vendor's public website, which can be up
   while your school's service is down.
+- **Devices with their own certificate:** switches, door controllers and printers
+  often answer https with a certificate they made themselves, which a normal
+  check rejects. With *Accept a device's own certificate on internal addresses*
+  ticked (the default), an internal address -- a private IP such as 10.x or
+  192.168.x, a name with no dots, or one ending .local, .lan, .internal,
+  .home.arpa or .localdomain -- is checked without checking its certificate,
+  including when it redirects http to https. Public addresses are always
+  checked properly. The Test connection button follows the same setting.
 - **Default poll:** 10 minutes.
 
 ### Internet Health
@@ -421,9 +444,9 @@ RSJ Agent to your endpoints; see [Getting Started](Getting-Started).)
 
 - **What it shows:** disk-space and Windows 11 readiness scans across the
   estate, surfaced on the Reports page.
-- **What you need:** your AD search base in LDAP form (e.g.
-  `DC=school,DC=local`). Requires
-  `Add-WindowsFeature RSAT-AD-PowerShell`.
+- **What you need:** nothing more by default -- left blank, the AD search base
+  is the whole domain; set it (e.g. `OU=Computers,DC=school,DC=local`) to scan
+  one part. Requires `Add-WindowsFeature RSAT-AD-PowerShell`.
 - **Default poll:** 1440 minutes (once a day).
 
 ### Printers / MFDs
@@ -506,4 +529,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
 request one.
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-10-19 (v0.192.12)_

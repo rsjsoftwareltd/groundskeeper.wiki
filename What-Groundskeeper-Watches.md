@@ -47,6 +47,7 @@ than *when* it speaks.
 - [M365 - Licence Usage](#m365---licence-usage)
 - [M365 - Service Health](#m365---service-health)
 - [MIS Status](#mis-status)
+- [Ping checks](#ping-checks)
 - [Printers / MFDs](#printers--mfds)
 - [Public SharePoint sites (beta)](#public-sharepoint-sites-beta)
 - [School Services](#school-services)
@@ -223,6 +224,14 @@ Live status for Arbor (SIMS, Bromcom and SEEMiS have no readable public status p
 |---|---|---|---|
 | How often | Poll interval (minutes) | 10 | 10 minutes recommended. |
 
+## Ping checks
+
+Pings devices on your network -- door controllers, cameras, switches -- and alerts when one stops answering
+
+| | Setting | Default | The rule |
+|---|---|---|---|
+| How often | Poll interval (minutes) | 5 | How often to ping each device. Each check sends 3 pings. |
+
 ## Printers / MFDs
 
 Toner/ink levels, paper trays and error state for network printers via SNMP v2c
@@ -349,4 +358,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-10-19 (v0.192.12)_

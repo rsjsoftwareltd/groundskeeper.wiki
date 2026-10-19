@@ -155,4 +155,4 @@ The card and the PDF show the same figures, so they cannot disagree.
 - [Connectors](Connectors) -- setting up the School Services connector.
 - [SLT Dashboard](SLT-Dashboard) -- the leadership view.
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-10-17 (v0.192.5)_

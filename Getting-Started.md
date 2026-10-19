@@ -246,4 +246,4 @@ check-in.
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-10-17 (v0.192.5)_

@@ -103,7 +103,7 @@ If no report has produced any results yet, the page shows a **No report data
 yet** box listing the usual reasons:
 
 - Reports are not enabled. Switch them on in Reports Settings.
-- The AD search base is not set.
+- The AD search base is wrong (blank searches the whole domain).
 - The scan is still running.
 - The ActiveDirectory PowerShell module (RSAT) is not installed on the
   Groundskeeper server.
@@ -177,4 +177,4 @@ Software and OneDrive Usage have a **Run now** button.
   measured against the five controls.
 - [Devices](Devices) -- per-machine detail behind these counts.
 
-_Last updated: 2026-10-18 (v0.192.7)_
+_Last updated: 2026-10-19 (v0.192.12)_

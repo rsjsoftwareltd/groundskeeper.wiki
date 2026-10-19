@@ -154,4 +154,4 @@ cross-school Cyber Essentials view on the hub.
 - [What Groundskeeper Watches](What-Groundskeeper-Watches) -- thresholds for
   those individual events.
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-10-17 (v0.192.5)_
