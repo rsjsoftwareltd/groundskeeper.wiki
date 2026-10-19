@@ -82,10 +82,17 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
   Hyper-V hosts.
 - **What you need:** one row per Hyper-V host. Requires
   `Add-WindowsFeature RSAT-Hyper-V-Tools` on the Groundskeeper server. Hosts must
-  be reachable on TCP 135. Leave a row's username and password blank for a
-  domain-joined host (the service account is used); for a host that is not on the
-  domain, fill them in and enable its WMI firewall rules. You can list VMs that
-  are intentionally switched off so they don't raise alerts.
+  be reachable on TCP 135 (WMI over DCOM; WinRM is not needed). Leave a row's
+  username and password blank for a domain-joined host (the service account is
+  used). You can list VMs that are intentionally switched off so they don't raise
+  alerts.
+- **A host that is not on the domain:** fill in that row's username and password
+  with an account that exists on the host itself, written as `HOSTNAME\username`,
+  with admin rights there. Its firewall is often on the Public profile: enable
+  the **Windows Management Instrumentation (WMI)** inbound rules for whichever
+  profile is active (they open TCP 135 and the dynamic RPC ports). If a local
+  account other than the built-in Administrator is refused, that is Windows'
+  remote UAC filtering of local accounts; the built-in Administrator avoids it.
 - **Clusters (optional):** set the failover cluster's name to add node and
   Cluster Shared Volume checks; this also needs `RSAT-Clustering-PowerShell`.
 - **Default poll:** 5 minutes.
@@ -529,4 +536,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
 request one.
 
-_Last updated: 2026-10-19 (v0.192.12)_
+_Last updated: 2026-10-19 (v0.192.13)_
