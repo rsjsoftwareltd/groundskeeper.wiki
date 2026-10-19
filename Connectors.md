@@ -208,6 +208,34 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
 > would need a separate always-on trap listener and is tracked as a
 > possible future connector.
 
+### FortiGate (Beta)
+
+- **What it shows:** each Fortinet FortiGate's reachability, its CPU and memory,
+  and every FortiGuard and FortiCare subscription that is running out -- a
+  warning a month before each one expires (each unit can renew on a different
+  date), and again if one lapses. Read-only: it only reads the FortiGate's REST
+  API and never changes anything on it.
+- **What you need:** on each FortiGate, a REST API admin with a read-only
+  profile:
+  1. **System > Admin Profiles > Create New**: a profile with **Read** access
+     (or None) for everything -- nothing needs Read/Write.
+  2. **System > Administrators > Create New > REST API Admin**: give it that
+     profile, and under **Trusted Hosts** enter your Groundskeeper server's IP
+     address (`/32`), so the key works from nowhere else.
+  3. Copy the **API key** it shows once (it is not shown again).
+- **In Groundskeeper:** add one row per FortiGate -- a name, its admin address
+  (add `:port` if the admin HTTPS port is not 443) and its API key. The key is
+  stored encrypted and never shown again; leave the box blank on a later save to
+  keep it. A FortiGate on an internal address is read with its own
+  (self-signed) certificate; a public address is always checked properly.
+- **Tuning:** the warning period (default 30 days), CPU and memory warning levels
+  (90%, on two polls running, so a short spike is not an alert), and any
+  subscriptions you don't want watched. A subscription you never bought is not
+  warned about.
+- **Default poll:** 10 minutes.
+- **Beta:** built from FortiOS 7.x's documented API replies; it has not yet run
+  against a school's own units.
+
 ### Ping checks
 
 - **What it shows:** devices on your network that should always answer a ping

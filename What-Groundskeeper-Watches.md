@@ -42,6 +42,7 @@ than *when* it speaks.
 - [Domain Security](#domain-security)
 - [Endpoint Reports](#endpoint-reports)
 - [Exam Marking Software](#exam-marking-software)
+- [FortiGate (beta)](#fortigate-beta)
 - [Hyper-V](#hyper-v)
 - [Internet Health](#internet-health)
 - [M365 - Licence Usage](#m365---licence-usage)
@@ -179,6 +180,17 @@ Detects teacher-side exam marking software on domain endpoints -- forewarns IT o
 | Threshold | Per-machine timeout (seconds) | 10 | How long to wait for each machine to answer before treating it as unreachable. |
 | Threshold | Scan timeout (seconds) | 3600 | Overall budget for the whole estate scan (3600 = one hour). Raise it on a large estate; a scan that times out reports an error rather than partial results. |
 | How often | Poll interval (minutes) | 10080 | 10080 = once per week (recommended). |
+
+## FortiGate (beta)
+
+Fortinet FortiGate firewalls: a unit offline, CPU and memory, and FortiGuard / FortiCare subscriptions running out -- read-only, over the FortiOS REST API. Beta: built from the API's documented replies, not yet run against a school's own units.
+
+| | Setting | Default | The rule |
+|---|---|---|---|
+| Threshold | Warn before a subscription expires (days) | 30 | Each FortiGuard and FortiCare subscription is warned about this many days before it expires, and again if it lapses. |
+| Threshold | CPU warning (%) | 90 | Warn when a unit's CPU is at or above this on two polls running. |
+| Threshold | Memory warning (%) | 90 | Warn when a unit's memory is at or above this on two polls running. |
+| How often | Poll interval (minutes) | 10 | How often each FortiGate is read. |
 
 ## Hyper-V
 
@@ -358,4 +370,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-10-19 (v0.192.12)_
+_Last updated: 2026-10-19 (v0.192.13)_
