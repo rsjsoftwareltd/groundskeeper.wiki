@@ -236,6 +236,48 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
 - **Beta:** built from FortiOS 7.x's documented API replies; it has not yet run
   against a school's own units.
 
+### Synology NAS (Beta)
+
+- **What it shows:** each Synology NAS's reachability; a storage pool or volume
+  that is degraded, crashed, or repairing; a volume filling (with a rough
+  "days to full" once it has a few days of history); a disk with a health
+  warning, bad sectors or little life left; a DSM update waiting; and what
+  Security Advisor finds. The main reason to use it: **backups** -- for every
+  Hyper Backup and Active Backup for Business task, by name, a warning if the
+  last run failed or if it has not succeeded in two days (you can change that).
+  Read-only: it only reads, and signs out again after every check.
+- **What you need:** a DSM account made just for Groundskeeper, **not** an
+  administrator's:
+  1. **Control Panel > User & Group > Create**: a user such as `gk-monitor`
+     with a strong password, not in the `administrators` group, with no 2-step
+     verification (a script cannot enter a code).
+  2. Under **Applications**, allow only **DSM** (nothing else needs to be
+     allowed). If you use Hyper Backup or Active Backup for Business, use
+     **Control Panel > Delegation** to give the user the **Hyper Backup
+     management** role and/or access to Active Backup for Business.
+  3. Optionally, under **Control Panel > Security > Account** (or the user's
+     Applications tab), allow sign-in only from your Groundskeeper server's
+     address.
+- **If DSM will not let that account read something,** Groundskeeper says so
+  ("could not read storage", "could not read Hyper Backup") and the connector
+  shows an error. It never carries on and looks healthy. Storage Manager's
+  information in particular is something DSM may answer only for accounts
+  allowed to open Storage Manager; if yours is refused, tell us -- this is part
+  of what the Beta is for.
+- **In Groundskeeper:** add one row per NAS -- a name, its DSM address (add
+  `:port` if the HTTPS port is not 5001), and the account's user name and
+  password. The password is stored encrypted and never shown again; leave the
+  box blank on a later save to keep it. A NAS on an internal address is read
+  with its own (self-signed) certificate; a public address is always checked
+  properly.
+- **Tuning:** how many days without a successful backup (default 2), the volume
+  full warning (default 85%), and any backup tasks you don't want watched.
+  A backup package that isn't installed on the NAS is simply not checked.
+- **Default poll:** 15 minutes.
+- **Beta:** built from DSM's documented sign-in and the replies used by
+  open-source integrations; Hyper Backup and Active Backup for Business are not
+  in Synology's published guides. It has not yet run against a school's own NAS.
+
 ### Ping checks
 
 - **What it shows:** devices on your network that should always answer a ping
@@ -564,4 +606,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
 request one.
 
-_Last updated: 2026-10-19 (v0.192.13)_
+_Last updated: 2026-10-20 (v0.193.1)_

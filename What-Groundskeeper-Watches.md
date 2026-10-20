@@ -54,6 +54,7 @@ than *when* it speaks.
 - [School Services](#school-services)
 - [SSL Certificates](#ssl-certificates)
 - [Switches (SNMP)](#switches-snmp)
+- [Synology NAS (beta)](#synology-nas-beta)
 - [UPS](#ups)
 - [Veeam](#veeam)
 - [WatchGuard Endpoint](#watchguard-endpoint)
@@ -291,6 +292,16 @@ Port status, uplink vs device-port classification, interface errors and uptime f
 | Threshold | Alert unreachable after (consecutive failed polls) | 2 | How many polls in a row a switch must fail to answer SNMP before it is alerted as unreachable. SNMP runs over UDP, so a single lost packet is normal -- each poll already retries before it counts as a failure, and this waits for that many failed polls (2 recommended) so one blip never emails you. Set to 1 to alert on the first failed poll. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended. |
 
+## Synology NAS (beta)
+
+Synology NAS units: a storage pool or volume degraded or filling, a disk with a health warning, a DSM update waiting, and whether Hyper Backup and Active Backup for Business last worked -- read-only, over DSM's web API. Beta: built from documented and open-source reply shapes, not yet run against a school's own units.
+
+| | Setting | Default | The rule |
+|---|---|---|---|
+| Threshold | Warn when a backup has not succeeded for (days) | 2 | Each Hyper Backup and Active Backup for Business task is warned about if its last run failed, or if it has not succeeded in this many days. |
+| Threshold | Volume full warning (%) | 85 | Warn when a volume is at or above this full. |
+| How often | Poll interval (minutes) | 15 | How often each NAS is read. |
+
 ## UPS
 
 Battery capacity, runtime, load and on-battery detection for APC and Eaton UPS units via SNMP v2c
@@ -370,4 +381,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-10-19 (v0.192.13)_
+_Last updated: 2026-10-20 (v0.193.1)_
