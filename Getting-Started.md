@@ -243,7 +243,19 @@ Your machines follow the server: each release bundles a version of the RSJ
 Agent, and every machine's agent updates itself to it at a following
 check-in.
 
+### Trying new features early: the beta channel
+
+Choose **Beta** under Settings -> Updates -> Update channel to be offered beta
+builds: newer than the weekly release, for trying what is coming. They are
+tested by RSJ Software but may still have rough edges, and are published at
+[groundskeeper-beta](https://github.com/rsjsoftwareltd/groundskeeper-beta).
+On Beta your server is offered whichever is newer, the latest beta or the
+latest weekly release, so you get every weekly release too; no GitHub token
+is needed. Switching back to **Stable** never installs an older version:
+the server stays on the beta it has until a newer weekly release arrives.
+Feedback on a beta goes in [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
+
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
 
-_Last updated: 2026-10-17 (v0.192.5)_
+_Last updated: 2026-10-20 (v0.193.1)_
