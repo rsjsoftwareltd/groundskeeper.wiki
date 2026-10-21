@@ -294,12 +294,13 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
   drives and the firmware list the iLO holds (system ROM, iLO, controllers,
   drives) -- useful when checking whether a BIOS is years old. Read-only: it only
   reads, and never sends a command to the iLO.
-- **What you need:** an iLO account made just for Groundskeeper, with the
-  **Login privilege only** (never an administrator's):
+- **What you need:** an iLO account made just for Groundskeeper, with **no
+  extra privileges** (never an administrator's):
   1. In the iLO web page: **Administration > User Administration > New**; give
-     it a name such as `gk-monitor`, a strong password, and tick only
-     **Login**. Leave Remote Console, Virtual Power and Reset, Virtual Media and
-     Configure iLO Settings unticked.
+     it a name such as `gk-monitor` and a strong password. On **iLO 4** leave
+     every privilege box unticked (every account can log in; the boxes only add
+     powers). On **iLO 5** tick only **Login**. Leave Remote Console, Virtual
+     Power and Reset, Virtual Media and Configure iLO Settings unticked.
   2. The iLO must be reachable from the Groundskeeper server on HTTPS (port 443).
   3. iLO 4 needs firmware **2.30 or later** (it has the Redfish interface); iLO 5
      is supported too. If the iLO says Redfish is unavailable, update its
