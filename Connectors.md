@@ -279,6 +279,48 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
   open-source integrations; Hyper Backup and Active Backup for Business are not
   in Synology's published guides. It has not yet run against a school's own NAS.
 
+### HPE iLO (Beta)
+
+- **What it shows:** the hardware health of HPE ProLiant servers, read from each
+  server's iLO (the management controller, which works even with the server's
+  operating system off). The main reason to use it: **disk drives**. A drive the
+  Smart Array controller expects to fail, or one that has failed, is reported
+  by bay and model -- including a drive that is not part of any RAID volume
+  ("unassigned"), which many other tools never mention. It also reports a RAID
+  volume that is degraded or failed, a failed fan or power supply, a
+  temperature over its limit, memory or processor health, and the server's
+  overall health. Each alert appears once when the problem starts and once when
+  it ends. The Devices page lists each server with its model, serial number, its
+  drives and the firmware list the iLO holds (system ROM, iLO, controllers,
+  drives) -- useful when checking whether a BIOS is years old. Read-only: it only
+  reads, and never sends a command to the iLO.
+- **What you need:** an iLO account made just for Groundskeeper, with the
+  **Login privilege only** (never an administrator's):
+  1. In the iLO web page: **Administration > User Administration > New**; give
+     it a name such as `gk-monitor`, a strong password, and tick only
+     **Login**. Leave Remote Console, Virtual Power and Reset, Virtual Media and
+     Configure iLO Settings unticked.
+  2. The iLO must be reachable from the Groundskeeper server on HTTPS (port 443).
+  3. iLO 4 needs firmware **2.30 or later** (it has the Redfish interface); iLO 5
+     is supported too. If the iLO says Redfish is unavailable, update its
+     firmware first.
+- **In Groundskeeper:** add one row per server -- a name, its **iLO address**
+  (the management port, not the server's own address), and the account's user name
+  and password. Each row has its own account. The password is stored encrypted
+  and never shown again; leave the box blank on a later save to keep it. An iLO on
+  an internal address is read with its own (self-signed) certificate; a public
+  address is always checked properly.
+- **If the iLO will not let the account read something,** Groundskeeper says so
+  and the connector shows an error. It never carries on and looks healthy.
+- **Warnings:** a Warning on a drive usually means the controller expects it to
+  fail. Turn off "Warn on Warning-level components" only for a server that reports
+  a Warning that cannot be cleared; Critical is always reported.
+- **Default poll:** 10 minutes.
+- **Beta:** built from HPE's documented replies for iLO 4 and iLO 5. How a
+  predictive-failure drive is spelled in a real iLO's reply has not been checked
+  against a real unit, so any drive Warning is reported (as "predicted to fail"
+  where the iLO says so). It has not yet run against a school's own servers.
+
 ### Ping checks
 
 - **What it shows:** devices on your network that should always answer a ping

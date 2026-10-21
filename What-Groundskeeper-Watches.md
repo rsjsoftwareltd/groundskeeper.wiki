@@ -43,6 +43,7 @@ than *when* it speaks.
 - [Endpoint Reports](#endpoint-reports)
 - [Exam Marking Software](#exam-marking-software)
 - [FortiGate (beta)](#fortigate-beta)
+- [HPE iLO (beta)](#hpe-ilo-beta)
 - [Hyper-V](#hyper-v)
 - [Internet Health](#internet-health)
 - [M365 - Licence Usage](#m365---licence-usage)
@@ -192,6 +193,14 @@ Fortinet FortiGate firewalls: a unit offline, CPU and memory, and FortiGuard / F
 | Threshold | CPU warning (%) | 90 | Warn when a unit's CPU is at or above this on two polls running. |
 | Threshold | Memory warning (%) | 90 | Warn when a unit's memory is at or above this on two polls running. |
 | How often | Poll interval (minutes) | 10 | How often each FortiGate is read. |
+
+## HPE iLO (beta)
+
+HPE ProLiant server hardware health through each server's iLO: failed or predicted-to-fail disk drives, degraded RAID volumes, fans, power supplies, temperatures, memory and processors, plus the firmware list on the Devices page -- read-only, over Redfish (iLO 4 firmware 2.30 or later, and iLO 5). Beta: built from HPE's documented replies, not yet run against a school's own servers.
+
+| | Setting | Default | The rule |
+|---|---|---|---|
+| How often | Poll interval (minutes) | 10 | How often each iLO is read. 10 minutes recommended. |
 
 ## Hyper-V
 
