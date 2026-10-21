@@ -231,7 +231,8 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
 - **Tuning:** the warning period (default 30 days), CPU and memory warning levels
   (90%, on two polls running, so a short spike is not an alert), and any
   subscriptions you don't want watched. A subscription you never bought is not
-  warned about.
+  warned about, and FortiConverter (the one-off migration service some units show
+  as "expiring") is never watched.
 - **Default poll:** 10 minutes.
 - **Beta:** built from FortiOS 7.x's documented API replies; it has not yet run
   against a school's own units.
@@ -606,4 +607,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
 request one.
 
-_Last updated: 2026-10-20 (v0.193.1)_
+_Last updated: 2026-10-21 (v0.193.1)_
