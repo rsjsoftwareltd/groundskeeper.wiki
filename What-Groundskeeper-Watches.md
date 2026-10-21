@@ -331,6 +331,7 @@ AV/EDR coverage, unprotected endpoints, and security event activity
 |---|---|---|---|
 | Threshold | Coverage warning threshold (%) | 95 | Warn when AV coverage drops below this percentage of enrolled endpoints. Above this, a few unprotected machines (rebuilds, new starters) are not reported -- set it higher, e.g. 99, if you want tighter cover. |
 | Threshold | Coverage critical threshold (%) | 80 | Raise a CRITICAL alert when coverage drops below this percentage -- a systemic failure such as the agent having stopped deploying, rather than a few machines. |
+| Threshold | Warn when an endpoint has not connected for (days) | 30 | Warn when endpoints listed in WatchGuard have not contacted it for this many days: retired computers still listed, or machines that are off or broken. Set to 0 to switch this off. |
 | How often | Poll interval (minutes) | 60 | 60 minutes recommended. |
 
 ## WatchGuard Firebox
@@ -381,4 +382,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-10-20 (v0.193.1)_
+_Last updated: 2026-10-21 (v0.193.1)_

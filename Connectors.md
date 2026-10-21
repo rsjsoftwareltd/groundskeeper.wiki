@@ -460,6 +460,18 @@ its value in.
 - **Tuning:** coverage warning threshold (default 95% of enrolled endpoints),
   and a critical threshold (default 80%) for a bigger failure, such as the
   agent no longer deploying.
+- **Duplicate endpoints:** when a computer is re-imaged, WatchGuard often keeps
+  the old entry beside the new one, and the old one may still use a licence
+  seat. If WatchGuard lists two or more endpoints with the same name (capitals
+  and the domain suffix are ignored), Groundskeeper raises one warning per
+  name, says which entry connected most recently and when each older one last
+  connected, and which to delete in the WatchGuard Cloud console. The warning
+  closes when WatchGuard holds one entry again. Groundskeeper never deletes
+  anything. Untick **Warn about duplicate endpoints** to switch it off.
+- **Not connected for a while:** one warning lists endpoints that have not
+  contacted WatchGuard for 30 days or more (change **Warn when an endpoint has
+  not connected for (days)**; 0 switches it off). An older copy already
+  reported as a duplicate is not listed twice.
 - **Default poll:** 60 minutes.
 
 ### Windows Event Log
