@@ -447,7 +447,7 @@ its value in.
   CEDAR, eduLink One, Firefly, MCAS, Lightspeed, Senso, Azure, Google
   Workspace, and any custom services you add.
 - **What you need:** nothing but the list of services to watch -- tick the ones
-  you use. Custom entries take the form `Name|https://url`.
+  you use. Custom entries take the form `Name|address`, or just the address (it is named by its host). A line that is neither is reported by the Test button, not skipped.
 - **Your own address:** for Arbor, Bromcom, CEDAR, Firefly, Lightspeed and
   Google Workspace you can enter your school's own address. It is worth doing:
   left blank, Groundskeeper checks the vendor's public website, which can be up
