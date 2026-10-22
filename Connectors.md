@@ -659,7 +659,7 @@ You can enable, disable or reconfigure connectors at any time on the
 **Connector Settings** page -- nothing here is locked in at setup. New connectors
 are added in Groundskeeper releases; see the
 [Releases page](https://github.com/rsjsoftwareltd/groundskeeper/releases) and
-[Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) to
+[Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper) to
 request one.
 
-_Last updated: 2026-10-21 (v0.193.1)_
+_Last updated: 2026-10-22 (v0.193.1)_

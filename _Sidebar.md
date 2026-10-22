@@ -31,4 +31,4 @@
 ---
 
 - [Releases](https://github.com/rsjsoftwareltd/groundskeeper/releases)
-- [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions)
+- [Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper)

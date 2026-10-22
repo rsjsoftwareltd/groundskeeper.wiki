@@ -33,7 +33,7 @@ and optional AI-assisted summaries -- all running on your own network.
 - [Two-Factor Sign-in](Two-Factor-Login) -- a code from your authenticator app at sign-in
 - [Troubleshooting](Troubleshooting) -- common issues and FAQ
 - [Releases](https://github.com/rsjsoftwareltd/groundskeeper/releases) -- download the latest version
-- [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions) -- ask questions, request features, share feedback
+- [Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper) -- ask questions, request features, share feedback
 
 ## About
 
@@ -41,4 +41,4 @@ Groundskeeper is built by **RSJ Software** -- a school IT professional
 who built it for himself first. Visit [rsjsoftware.com](https://rsjsoftware.com)
 for more information.
 
-_Last updated: 2026-10-18 (v0.192.7)_
+_Last updated: 2026-10-22 (v0.193.1)_

@@ -253,9 +253,9 @@ On Beta your server is offered whichever is newer, the latest beta or the
 latest weekly release, so you get every weekly release too; no GitHub token
 is needed. Switching back to **Stable** never installs an older version:
 the server stays on the beta it has until a newer weekly release arrives.
-Feedback on a beta goes in [Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
+Feedback on a beta goes in [Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper).
 
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
-[Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
+[Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper).
 
-_Last updated: 2026-10-20 (v0.193.1)_
+_Last updated: 2026-10-22 (v0.193.1)_

@@ -1,7 +1,7 @@
 # Troubleshooting & FAQ
 
 Common issues and questions. If something here doesn't cover it, ask in
-[Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
+[Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper).
 
 ## Installation & access
 
@@ -107,7 +107,7 @@ data are untouched; any other accounts need adding again in Settings > Users.
 logged, and has **Collect logs for support**. That builds a .zip on your own
 computer -- nothing is sent anywhere -- with passwords and keys taken out as
 far as it can. Look through it before you attach it to a post in
-[Discussions](https://github.com/rsjsoftwareltd/groundskeeper/discussions).
+[Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper).
 
 ### I can only enable 5 connectors
 
@@ -231,4 +231,4 @@ uses for host keys -- but it's worth knowing before a wide agent rollout.
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-10-22 (v0.193.1)_
