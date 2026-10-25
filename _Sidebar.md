@@ -12,6 +12,7 @@
 - [Service Account](Service-Account)
 - [AI Features](AI-Features)
 - [Dashboard](Dashboard)
+- [Staff Status Page](Staff-Status-Page)
 - [Devices](Devices)
 - [Alerts Page](Alerts-Page)
 - [Incident Log](Incident-Log)

@@ -24,6 +24,7 @@ and optional AI-assisted summaries -- all running on your own network.
 - [Reports Page](Reports-Page) -- connector run history, the estate scans and the IT health report
 - [Intelligence Page](Intelligence-Page) -- recurring events, the AI briefing and Ask Groundskeeper
 - [SLT Dashboard](SLT-Dashboard) -- the traffic-light view for leadership
+- [Staff Status Page](Staff-Status-Page) -- a calm "is everything working?" page for teachers, optionally on a plain web address for staff desktops
 - [Cyber Essentials Readiness](Cyber-Essentials-Readiness) -- the five technical controls, measured from your devices
 - [DfE Filtering and Monitoring Readiness](DfE-Filtering-and-Monitoring-Readiness) -- the DfE standards: what is measured and what you attest
 - [Central Edition](Central-Edition) -- MAT hub-and-spoke aggregation
@@ -41,4 +42,4 @@ Groundskeeper is built by **RSJ Software** -- a school IT professional
 who built it for himself first. Visit [rsjsoftware.com](https://rsjsoftware.com)
 for more information.
 
-_Last updated: 2026-10-22 (v0.193.1)_
+_Last updated: 2026-10-25 (v0.193.4)_
