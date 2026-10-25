@@ -17,6 +17,15 @@ If Groundskeeper sits behind a reverse proxy that provides its HTTPS, give the s
 2. New > Shortcut. Action: Create. Location: Desktop. Name: *Is everything working?* Target type: URL. Target URL: `http://<server name>:8480/`.
 3. Apply it only to staff, using an organisational unit or security group. **Do not apply it to pupil machines; they have their own [student page](#student-page).**
 
+## What people see
+
+On both pages, admins get the same **What people see** card in the settings box at the bottom: a **Show ...** tick for every tile and every section, and one Save button. Everything is shown by default (on the student page, planned work is the one exception: off until you turn it on, and then a tile inside a maintenance window reads *Planned work*, with no time, instead of *Having problems*).
+
+- **Staff page:** each of the six tiles, Planned work, Message from IT, This computer (the personal check and the note about computers without the RSJ Agent) and Useful links.
+- **Student page:** Internet, School Wi-Fi, Learning websites, Planned work, Message from IT, Your places, Forgotten your password and Report a problem.
+
+A hidden item is left out of the page entirely, including the plain web page, so nothing of it is sent. The words and addresses you typed are kept, so ticking it again brings it back.
+
 ## Message from IT
 
 Admins can post a short message (up to 200 characters) shown above the lines for 1 hour to 3 days, for example "Printers in B block are off until 2pm."
@@ -33,7 +42,7 @@ It shows, all chosen by IT, with nothing about machines or devices:
 
 - **The school's name and logo** (the ones in Settings, *School identity*), then *Welcome*.
 - **Your places:** IT's own list of shortcuts (up to 12, one per line, `Title | https://address`) such as Teams or Google Classroom, the learning platform, email and the library. This list is separate from the staff page's links.
-- **Is it just me?** Three tiles, only for what pupils use: **Internet**, **School Wi-Fi** and **Learning websites**, each *Working*, *Having problems* or *Not checked recently*, with the same rules as the staff page (a stopped connector is never shown as working). A tile appears only when that connector is set up. Planned work is not shown to pupils.
+- **Is it just me?** Three tiles, only for what pupils use: **Internet**, **School Wi-Fi** and **Learning websites**, each *Working*, *Having problems* or *Not checked recently*, with the same rules as the staff page (a stopped connector is never shown as working). A tile appears only when that connector is set up. Planned work is off by default; see *What people see* above.
 - **Forgotten your password?** Help text you type (for example "Ask your form tutor, or go to the IT office in the library at break or lunch."), and optionally a *Reset your password* button to an address. Leave both blank and the card is hidden.
 - **Report a problem:** a *Tell IT* button to your own helpdesk or form. Leave the address blank and the card is hidden.
 - An optional **Message from IT** for 1 hour to 3 days, as on the staff page.
