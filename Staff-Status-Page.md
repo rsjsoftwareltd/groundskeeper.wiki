@@ -15,7 +15,7 @@ If Groundskeeper sits behind a reverse proxy that provides its HTTPS, give the s
 
 1. In a GPO that applies to **staff** computers (not pupil computers), go to *User Configuration > Preferences > Windows Settings > Shortcuts*.
 2. New > Shortcut. Action: Create. Location: Desktop. Name: *Is everything working?* Target type: URL. Target URL: `http://<server name>:8480/`.
-3. Apply it only to staff, using an organisational unit or security group. **Do not apply it to pupil machines.**
+3. Apply it only to staff, using an organisational unit or security group. **Do not apply it to pupil machines; they have their own [student page](#student-page).**
 
 ## Message from IT
 
@@ -24,5 +24,36 @@ Admins can post a short message (up to 200 characters) shown above the lines for
 ## Planned work
 
 A maintenance window (see [Maintenance Windows](Maintenance-Windows)) shows the matching line as *Planned work, until 14:00*. The window's name and devices are never shown.
+
+## Student page
+
+A sibling page for pupils, meant to be the **browser home page on student machines**. It is served by Groundskeeper inside the school, with no external fonts, scripts or images, so it still works when the school website is down. If the website is the home page and it goes down, everyone thinks they cannot get on their email; this page does not depend on it.
+
+It shows, all chosen by IT, with nothing about machines or devices:
+
+- **The school's name and logo** (the ones in Settings, *School identity*), then *Welcome*.
+- **Your places:** IT's own list of shortcuts (up to 12, one per line, `Title | https://address`) such as Teams or Google Classroom, the learning platform, email and the library. This list is separate from the staff page's links.
+- **Is it just me?** Three tiles, only for what pupils use: **Internet**, **School Wi-Fi** and **Learning websites**, each *Working*, *Having problems* or *Not checked recently*, with the same rules as the staff page (a stopped connector is never shown as working). A tile appears only when that connector is set up. Planned work is not shown to pupils.
+- **Forgotten your password?** Help text you type (for example "Ask your form tutor, or go to the IT office in the library at break or lunch."), and optionally a *Reset your password* button to an address. Leave both blank and the card is hidden.
+- **Report a problem:** a *Tell IT* button to your own helpdesk or form. Leave the address blank and the card is hidden.
+- An optional **Message from IT** for 1 hour to 3 days, as on the staff page.
+
+The page is called **Student page** by default. IT can rename it (for example *Pupil page*); the name is the page title and the menu label.
+
+### Where to find it and how to switch it on
+
+- **Signed in (preview):** open the **Student page** entry under *School pages* in the menu, as an admin, technician or SLT user. Admins see the settings box at the bottom.
+- **Without signing in (optional, off by default):** tick *Serve the student page without sign-in* in that settings box. It uses the **same listener and port as the staff page** (8480 by default, set on the Staff Status page) at the path `/student`: `http://<server name>:8480/student`. The staff page and the student page each have their own switch; either can be on without the other. If only the student page is on, `http://<server name>:8480/` goes to it.
+
+**Read this before switching it on.** Like the staff page it is plain HTTP with no sign-in: anyone who can reach that port can read it. It carries only the three tiles, your shortcuts and text, and the school's logo, never device names, addresses or error text. Do not put anything private in the shortcut list.
+
+### Setting it as the home page with Group Policy
+
+1. In a GPO that applies to **student** computers, go to *User Configuration > Policies > Administrative Templates > Microsoft Edge > Startup, home page and new tab page* (and the equivalent *Google Chrome* branch if you use it).
+2. Set **Configure the home page URL** to `http://<server name>:8480/student`, and **Show Home button on toolbar** to Enabled.
+3. To open it when the browser starts, set **Action to take on startup** to *Open a list of URLs* and add the same address under **Sites to open when the browser starts**.
+4. Apply it with an organisational unit or security group for students.
+
+The page is the same for everyone and fetches nothing from the internet, so it opens instantly and keeps working through an outage of the school website or the internet link.
 
 _Last updated: 2026-10-25 (v0.193.4)_
