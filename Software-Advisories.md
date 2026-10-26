@@ -40,6 +40,8 @@ A product that carries another product inside it, such as XAMPP, which includes 
 | Product | What it is | Date | Source |
 | --- | --- | --- | --- |
 | PHP | Security fix | 2026-10-21 | CVE-2026-109618, CVE-2026-109619, [github.com](https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w), [github.com](https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp), [php.net](https://www.php.net/ChangeLog-8.php), [php.net](https://www.php.net/supported-versions.php) |
+| .NET 7 and older (including .NET Core) | End of support | See the source | [dotnet.microsoft.com](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) |
+| .NET 8 and 9 | End of support | 2026-11-10 | [dotnet.microsoft.com](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) |
 | Adobe Flash Player | End of support | 2020-12-31 | [adobe.com](https://www.adobe.com/products/flashplayer/end-of-life-alternative.html) |
 | Adobe Shockwave Player | End of support | 2019-04-09 | [adobe.com](https://www.adobe.com/products/flashplayer/end-of-life-alternative.html) |
 | Internet Explorer | End of support | 2022-06-15 | [learn.microsoft.com](https://learn.microsoft.com/en-gb/lifecycle/faq/internet-explorer-microsoft-edge) |
@@ -47,9 +49,16 @@ A product that carries another product inside it, such as XAMPP, which includes 
 | Java 7 (Oracle) | End of support | See the source | [oracle.com](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) |
 | Java SE 6 | End of support | See the source | [oracle.com](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) |
 | Java SE 7 | End of support | See the source | [oracle.com](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) |
+| Microsoft Office 2010 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-office-2010) |
+| Microsoft Office 2013 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-office-2013) |
+| Microsoft Office 2016 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-office-2016) |
+| Microsoft Office 2019 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-office-2019) |
 | Microsoft Silverlight | End of support | 2021-10-12 | [support.microsoft.com](https://support.microsoft.com/en-gb/windows/silverlight-end-of-support-0a3be3c7-bead-e203-2dfd-74f0a64f1788) |
 | PHP 8.1 and older | End of support | See the source | [php.net](https://www.php.net/eol.php), [php.net](https://www.php.net/supported-versions.php) |
 | Python 2 | End of support | 2020-01-01 | [python.org](https://www.python.org/doc/sunset-python-2/) |
+| Python 3.10 and older | End of support | See the source | [devguide.python.org](https://devguide.python.org/versions/) |
+| SQL Server 2014 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2014) |
+| SQL Server 2016 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016) |
 | Windows 10 | End of support | 2025-10-14 | Microsoft's published Windows lifecycle dates |
 | Windows 7 | End of support | 2020-01-14 | Microsoft's published Windows lifecycle dates |
 | Windows 8 / 8.1 | End of support | 2023-01-10 | Microsoft's published Windows lifecycle dates |
