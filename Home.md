@@ -43,4 +43,4 @@ Groundskeeper is built by **RSJ Software** -- a school IT professional
 who built it for himself first. Visit [rsjsoftware.com](https://rsjsoftware.com)
 for more information.
 
-_Last updated: 2026-10-25 (v0.193.4)_
+_Last updated: 2026-10-25 (v0.193.5)_
