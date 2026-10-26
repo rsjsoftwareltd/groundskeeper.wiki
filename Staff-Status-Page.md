@@ -2,6 +2,8 @@
 
 A calm page for teachers and other staff that answers "is the internet up? should my email be working?" in plain words. Each line says **Working**, **Having problems**, **Planned work** or **Not checked recently**, and when it was last checked. It never shows device names, addresses or error text.
 
+> **Prefer to watch?** A [52-second video](https://www.youtube.com/watch?v=S1fbOomS_CA) shows the staff page and the student page and what IT can choose to show. More in the [how-to videos](https://www.youtube.com/@RSJSoftware/playlists).
+
 ## Where to find it
 
 - **Signed in:** open `/staff-status` on the Groundskeeper address, as an admin, technician or SLT user.
