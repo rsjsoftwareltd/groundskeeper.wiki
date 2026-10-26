@@ -40,8 +40,8 @@ A product that carries another product inside it, such as XAMPP, which includes 
 | Product | What it is | Date | Source |
 | --- | --- | --- | --- |
 | PHP | Security fix | 2026-10-21 | CVE-2026-109618, CVE-2026-109619, [github.com](https://github.com/php/php-src/security/advisories/GHSA-w8hw-w9fx-j79w), [github.com](https://github.com/php/php-src/security/advisories/GHSA-6wmf-4rv5-p3rp), [php.net](https://www.php.net/ChangeLog-8.php), [php.net](https://www.php.net/supported-versions.php) |
-| Adobe Flash Player | End of support | 2020-12-31 | [adobe.com](https://www.adobe.com/products/flashplayer/end-of-life.html) |
-| Adobe Shockwave Player | End of support | 2019-04-09 | [adobe.com](https://www.adobe.com/products/shockwaveplayer.html) |
+| Adobe Flash Player | End of support | 2020-12-31 | [adobe.com](https://www.adobe.com/products/flashplayer/end-of-life-alternative.html) |
+| Adobe Shockwave Player | End of support | 2019-04-09 | [adobe.com](https://www.adobe.com/products/flashplayer/end-of-life-alternative.html) |
 | Internet Explorer | End of support | 2022-06-15 | [learn.microsoft.com](https://learn.microsoft.com/en-gb/lifecycle/faq/internet-explorer-microsoft-edge) |
 | Java 6 (Oracle) | End of support | See the source | [oracle.com](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) |
 | Java 7 (Oracle) | End of support | See the source | [oracle.com](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) |
