@@ -18,6 +18,7 @@
 - [Incident Log](Incident-Log)
 - [Network Diagram](Network-Diagram)
 - [Reports Page](Reports-Page)
+- [Software Advisories](Software-Advisories)
 - [Intelligence Page](Intelligence-Page)
 - [SLT Dashboard](SLT-Dashboard)
 - [Cyber Essentials Readiness](Cyber-Essentials-Readiness)

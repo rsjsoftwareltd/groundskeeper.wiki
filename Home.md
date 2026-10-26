@@ -22,6 +22,7 @@ and optional AI-assisted summaries -- all running on your own network.
 - [Incident Log](Incident-Log) -- a simple record of what you did about a problem
 - [Network Diagram](Network-Diagram) -- the diagram built from your connectors, with editing and export
 - [Reports Page](Reports-Page) -- connector run history, the estate scans and the IT health report
+- [Software Advisories](Software-Advisories) -- which computers run software with a published security fix or that the maker no longer supports
 - [Intelligence Page](Intelligence-Page) -- recurring events, the AI briefing and Ask Groundskeeper
 - [SLT Dashboard](SLT-Dashboard) -- the traffic-light view for leadership
 - [Staff Status Page](Staff-Status-Page) -- a calm "is everything working?" page for teachers, optionally on a plain web address for staff desktops
