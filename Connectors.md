@@ -73,8 +73,30 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
 - **What it shows:** backup job status, failures and warnings.
 - **What you need:** one row per Veeam Backup & Replication server, with an
   account that has the **Veeam Restore Operator** role. Supports Veeam B&R 12
-  and 13 (REST API).
+  and 13. Each row says **How to read Veeam**: the REST API (the default), or
+  Veeam PowerShell (see below).
 - **Default poll:** 30 minutes.
+
+**If Veeam says "License restrictions apply".** Veeam opens its REST API only on
+Enterprise Plus, or a Universal Licence, for socket licences, so on other
+editions the poll fails with "refused the REST API because of its licence".
+Change that server's **How to read Veeam** to **Veeam PowerShell (any edition;
+needs remote PowerShell to the backup server)**, save, and press Test
+connection. Groundskeeper then reads the jobs through Veeam's own read-only
+PowerShell cmdlets on the backup server, which work on every edition. The
+backup server needs:
+
+- **Remote PowerShell (WinRM) turned on** and reachable from the Groundskeeper
+  server (`Enable-PSRemoting -Force` in an administrator PowerShell on the
+  backup server; its firewall must allow Windows Remote Management, port 5985).
+  Use the backup server's name, not an IP address.
+- **An account allowed to sign in remotely**: a member of Remote Management
+  Users, or a local administrator, on the backup server. Leave the user name
+  blank to use the Groundskeeper service account.
+- **A Veeam role that can read jobs.** Backup Viewer is Veeam's read-only role.
+- **The Veeam console installed**, which provides the PowerShell module
+  (`Veeam.Backup.PowerShell`). Veeam 13's module needs **PowerShell 7**
+  (`pwsh.exe`) on the backup server; install it from Microsoft if it is missing.
 
 ### Hyper-V
 
@@ -662,4 +684,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper) to
 request one.
 
-_Last updated: 2026-10-22 (v0.193.1)_
+_Last updated: 2026-10-27 (v0.193.8)_
