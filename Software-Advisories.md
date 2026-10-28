@@ -44,6 +44,9 @@ A product that carries another product inside it, such as XAMPP, which includes 
 | .NET 8 and 9 | End of support | 2026-11-10 | [dotnet.microsoft.com](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core) |
 | Adobe Flash Player | End of support | 2020-12-31 | [adobe.com](https://www.adobe.com/products/flashplayer/end-of-life-alternative.html) |
 | Adobe Shockwave Player | End of support | 2019-04-09 | [adobe.com](https://www.adobe.com/products/flashplayer/end-of-life-alternative.html) |
+| Exchange Server 2013 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/exchange-server-2013) |
+| Exchange Server 2016 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/exchange-server-2016) |
+| Exchange Server 2019 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/exchange-server-2019) |
 | Internet Explorer | End of support | 2022-06-15 | [learn.microsoft.com](https://learn.microsoft.com/en-gb/lifecycle/faq/internet-explorer-microsoft-edge) |
 | Java 6 (Oracle) | End of support | See the source | [oracle.com](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) |
 | Java 7 (Oracle) | End of support | See the source | [oracle.com](https://www.oracle.com/java/technologies/java-se-support-roadmap.html) |
@@ -55,10 +58,17 @@ A product that carries another product inside it, such as XAMPP, which includes 
 | Microsoft Office 2019 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-office-2019) |
 | Microsoft Silverlight | End of support | 2021-10-12 | [support.microsoft.com](https://support.microsoft.com/en-gb/windows/silverlight-end-of-support-0a3be3c7-bead-e203-2dfd-74f0a64f1788) |
 | PHP 8.1 and older | End of support | See the source | [php.net](https://www.php.net/eol.php), [php.net](https://www.php.net/supported-versions.php) |
+| PowerShell 7.3 and older (including PowerShell 6) | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle), [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/powershell) |
+| PowerShell 7.4 and 7.5 | End of support | 2026-11-10 | [learn.microsoft.com](https://learn.microsoft.com/en-us/powershell/scripting/install/powershell-support-lifecycle) |
 | Python 2 | End of support | 2020-01-01 | [python.org](https://www.python.org/doc/sunset-python-2/) |
 | Python 3.10 and older | End of support | See the source | [devguide.python.org](https://devguide.python.org/versions/) |
+| SharePoint Server 2013 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-2013) |
+| SharePoint Server 2016 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-2016) |
+| SharePoint Server 2019 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/sharepoint-server-2019) |
 | SQL Server 2014 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2014) |
 | SQL Server 2016 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016) |
+| Visio and Project 2016 and 2019 | End of support | See the source | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/visio-2016), [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/visio-2019), [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/project-2016), [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/project-2019) |
+| Visual Studio 2017 | End of support | 2027-04-13 | [learn.microsoft.com](https://learn.microsoft.com/en-us/lifecycle/products/visual-studio-2017) |
 | Windows 10 | End of support | 2025-10-14 | Microsoft's published Windows lifecycle dates |
 | Windows 7 | End of support | 2020-01-14 | Microsoft's published Windows lifecycle dates |
 | Windows 8 / 8.1 | End of support | 2023-01-10 | Microsoft's published Windows lifecycle dates |
@@ -82,4 +92,4 @@ By default only computers that run the RSJ Agent are covered. In **Settings -> U
 
 Where a computer has an agent, the agent's own report is used. A computer that cannot be read keeps its last list, and a computer that could only be read in part never has a finding closed because of it. If Active Directory cannot be read, or none of the computers can be read, Groundskeeper says so once on the feed and again when it works.
 
-_Last updated: 2026-10-26 (v0.193.5)_
+_Last updated: 2026-10-28 (v0.193.9)_

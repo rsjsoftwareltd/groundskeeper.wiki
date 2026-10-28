@@ -67,4 +67,4 @@ The page is called **Student page** by default. IT can rename it (for example *P
 
 The page is the same for everyone and fetches nothing from the internet, so it opens instantly and keeps working through an outage of the school website or the internet link.
 
-_Last updated: 2026-10-25 (v0.193.4)_
+_Last updated: 2026-10-25 (v0.193.5)_
