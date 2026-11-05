@@ -593,6 +593,10 @@ RSJ Agent to your endpoints; see [Getting Started](Getting-Started).)
   host list. Tune the BitLocker requirement, pending-reboot warning age
   (default 7 days, for KCSIE compliance), update-age warning, and disk
   threshold. Requires `RSAT-AD-PowerShell`.
+- **Switched-off computers:** these do not get a warning each. The feed shows one
+  line, such as "412 of 700 computers did not answer", and a warning only if none of
+  them answered. At most 40 computers are checked at once, so a large school's
+  scan takes a while and does not strain the server.
 - **Default poll:** 1440 minutes (once a day).
 
 ### Endpoint Reports
@@ -684,4 +688,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper) to
 request one.
 
-_Last updated: 2026-10-27 (v0.193.8)_
+_Last updated: 2026-11-05 (v0.195.0)_

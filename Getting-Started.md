@@ -86,6 +86,12 @@ self-signed certificate made the first time the service starts. On the server it
 dashboard is at `https://localhost:8443`. From another machine, use
 `https://<server-address>:8443`.
 
+> **A different port:** if another program on the server already uses 8443, a fresh
+> install asks which port to use (or accepts `/PORT=9443` when installed silently), and an
+> upgrade keeps the port you already have. You can change it later under General Settings,
+> About, Web address port; computers running the agent then need setting up again. See
+> [Firewall and Network](Firewall-and-Network) for the firewall rule.
+
 > **Note on the certificate:** because the certificate is self-signed, the
 > first time you open the dashboard your browser will show a security warning.
 > This is expected for a self-hosted tool on your own network. To remove the
@@ -119,7 +125,9 @@ Settings.
 ### Welcome
 
 The opening screen confirms the safety model (data stays local, read-only
-connections, skip-and-return). Click **Get started** to begin.
+connections, skip-and-return). Click **Get started** to begin. If you already
+have a Pro, Central or Community key, there is a box for it on this screen: a
+key entered here lifts the connector limit straight away.
 
 <img width="535" height="434" alt="image" src="https://github.com/user-attachments/assets/fa235cab-29b3-4218-9c0e-700b557d5f3e" />
 
@@ -153,11 +161,14 @@ way to see something working. See [Connectors](Connectors) for setup details
 for each one.
 
 Setting up a **Central** hub for a trust? It doesn't monitor systems itself, so
-click **Skip -- this is a Central hub** on the welcome screen and go straight to
+enter your Central key in the box on the welcome screen, then click **Skip -- this
+is a Central hub** to go straight to
 the end (see [Central Edition](Central-Edition)).
 
 > On the free **Community** edition you can enable up to 5 connectors. Pro
-> lifts that limit.
+> lifts that limit. If you already have a Pro, Central or Community key, enter it
+> in the box on the welcome screen or above the connector list on this step: the
+> limit lifts at once and your choices are kept.
 
 <img width="533" height="466" alt="image" src="https://github.com/user-attachments/assets/01788709-1a72-4443-b490-2051ec63549b" />
 
@@ -193,8 +204,9 @@ do. The key is requested from within the dashboard:
    address.
 
 If you already have a key (for example you're reinstalling, or upgrading from
-Community to Pro), use **Settings > Licence** to paste it in directly --
-there's an "Already have a key?" link on the banner for exactly this.
+Community to Pro), you can enter it during setup, in the box on the welcome
+screen or above the connector list, or later in **Settings > Licence** -- there's an "Already have
+a Pro or Community key?" link on the banner for exactly this.
 
 Running a Multi-Academy Trust? The banner also has a **Groundskeeper Central**
 enquiry option -- enter your Group UID and we'll be in touch to arrange a
@@ -258,4 +270,4 @@ Feedback on a beta goes in [Discussions](https://github.com/orgs/rsjsoftwareltd/
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper).
 
-_Last updated: 2026-10-22 (v0.193.1)_
+_Last updated: 2026-11-05 (v0.195.0)_
