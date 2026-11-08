@@ -2,7 +2,7 @@
 
 Welcome to the Groundskeeper documentation.
 
-Groundskeeper is a self-hosted IT operations intelligence platform for
+Groundskeeper is a self-hosted IT intelligence platform for
 schools and Multi-Academy Trusts. It pulls data from the systems your IT
 team already uses into one dashboard, with alerts, an SLT traffic-light view,
 and optional AI-assisted summaries -- all running on your own network.
@@ -43,4 +43,4 @@ Groundskeeper is built by **RSJ Software** -- a school IT professional
 who built it for himself first. Visit [rsjsoftware.com](https://rsjsoftware.com)
 for more information.
 
-_Last updated: 2026-10-25 (v0.193.5)_
+_Last updated: 2026-11-08 (v0.195.5)_
