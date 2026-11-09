@@ -137,10 +137,10 @@ Flags client machines running for 14+ hours -- energy saving and security hygien
 | Threshold | Overnight threshold (hours) | 14 | Flag devices running longer than this many hours. At 8am, 14h = machine running since 6pm yesterday. |
 | Threshold | Skip inactive AD computers (days) | 30 | Skip computers with no AD logon in this many days. |
 | Threshold | WMI timeout per machine (seconds) | 5 | Seconds to wait for each machine to respond via WMI. Machines that have not answered within four times this (minimum 20s) are counted as offline and the scan moves on -- otherwise one unreachable machine can hold up the whole run. |
-| Threshold | Maximum machines per scan | 2000 | Safety cap on how many machines one scan will check. If your domain has more eligible machines than this, the shortfall is reported in the feed -- results are never presented as covering the whole estate when they do not. Narrowing the AD search base above to a single school's OU is usually better than raising this. |
+| Threshold | Maximum machines per scan | 2000 | The most computers one scan checks. |
 | Threshold | Scan time limit (seconds) | 1800 | Total time the scan may take. It stops collecting shortly before this and reports what it managed, along with how many machines it did not reach -- a partial answer that says how partial it is, rather than nothing at all. |
 | How often | Check window start (hour, 24h) | 6 | Only scan between these hours (24h local time). Outside this window polls are skipped silently. |
-| How often | Check window end (hour, 24h) | 10 | End of morning check window (exclusive). Default: scan runs 06:00-10:00. |
+| How often | Check window end (hour, 24h) | 10 | The hour after which no morning scan starts (24-hour clock). With 10, none starts at or after 10:00. |
 | How often | Poll interval (minutes) | 240 | 240 = every 4 hours. The actual scan only fires during the morning check window. |
 
 ## DNS & DHCP
@@ -298,7 +298,7 @@ Port status, uplink vs device-port classification, interface errors and uptime f
 | | Setting | Default | The rule |
 |---|---|---|---|
 | Threshold | Interface error threshold (per poll) | 100 | Warn when an interface accumulates more than this many errors between polls. |
-| Threshold | Alert unreachable after (consecutive failed polls) | 2 | How many polls in a row a switch must fail to answer SNMP before it is alerted as unreachable. SNMP runs over UDP, so a single lost packet is normal -- each poll already retries before it counts as a failure, and this waits for that many failed polls (2 recommended) so one blip never emails you. Set to 1 to alert on the first failed poll. |
+| Threshold | Alert unreachable after (consecutive failed polls) | 2 | How many checks in a row a device must miss before it is reported unreachable. 1 means the first miss. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended. |
 
 ## Synology NAS (beta)
@@ -321,7 +321,7 @@ Battery capacity, runtime, load and on-battery detection for APC and Eaton UPS u
 | Threshold | Battery critical threshold (%) | 20 | Critical alert when battery capacity falls below this percentage. |
 | Threshold | Runtime warning threshold (minutes) | 10 | Warn when estimated battery runtime falls below this many minutes. |
 | Threshold | Load warning threshold (%) | 80 | Warn when UPS output load exceeds this percentage of capacity. |
-| Threshold | Alert unreachable after (consecutive failed polls) | 2 | How many polls in a row a UPS must fail to answer SNMP before it is alerted as unreachable. SNMP runs over UDP, so a single lost packet is normal -- each poll already retries, and this waits for that many failed polls (2 recommended) so one blip never emails you. Set to 1 to alert on the first failed poll. |
+| Threshold | Alert unreachable after (consecutive failed polls) | 2 | How many checks in a row a device must miss before it is reported unreachable. 1 means the first miss. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended. |
 
 ## Veeam
@@ -360,7 +360,7 @@ Endpoint health for Windows 10/11 PCs -- BitLocker, pending reboots, AV, updates
 | | Setting | Default | The rule |
 |---|---|---|---|
 | Threshold | Skip inactive AD computers (days) | 30 | Skip endpoints with no AD logon in this many days. |
-| Threshold | Warn if pending reboot older than (days) | 7 | Critical alert when a pending reboot has been outstanding for this many days (KCSIE compliance). |
+| Threshold | Critical if pending reboot older than (days) | 7 | Raise a critical alert when a computer has waited this many days for a restart. |
 | Threshold | Warn if no update installed in (days) | 30 | Warn when no Windows Update has been installed in this many days. |
 | Threshold | Disk warning threshold -- C: (% used) | 90 | Warn when C: is more than this percentage full. |
 | Threshold | Scan timeout (seconds) | 1800 | Overall budget for the domain-wide client scan (1800 = 30 minutes). Raise it on a large estate -- on roughly 2000 clients the default can be tight. |
@@ -391,4 +391,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-10-21 (v0.193.1)_
+_Last updated: 2026-11-09 (v0.195.8)_
