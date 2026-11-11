@@ -49,6 +49,7 @@ than *when* it speaks.
 - [M365 - Licence Usage](#m365---licence-usage)
 - [M365 - Service Health](#m365---service-health)
 - [MIS Status](#mis-status)
+- [PaperCut NG/MF (beta)](#papercut-ngmf-beta)
 - [Ping checks](#ping-checks)
 - [Printers / MFDs](#printers--mfds)
 - [Public SharePoint sites (beta)](#public-sharepoint-sites-beta)
@@ -56,8 +57,10 @@ than *when* it speaks.
 - [SSL Certificates](#ssl-certificates)
 - [Switches (SNMP)](#switches-snmp)
 - [Synology NAS (beta)](#synology-nas-beta)
+- [Ubiquiti UniFi (beta)](#ubiquiti-unifi-beta)
 - [UPS](#ups)
 - [Veeam](#veeam)
+- [VMware vSphere (beta)](#vmware-vsphere-beta)
 - [WatchGuard Endpoint](#watchguard-endpoint)
 - [WatchGuard Firebox](#watchguard-firebox)
 - [Windows Clients](#windows-clients)
@@ -246,6 +249,17 @@ Live status for Arbor (SIMS, Bromcom and SEEMiS have no readable public status p
 |---|---|---|---|
 | How often | Poll interval (minutes) | 10 | 10 minutes recommended. |
 
+## PaperCut NG/MF (beta)
+
+Print system health from PaperCut's own System Health interface: its database or server unhealthy, printers and copier panels in error, site servers and print providers offline, the licence and upgrade cover running out, and when a newer PaperCut is out -- read-only. Beta: built from PaperCut's published documentation and not yet run against a school's own PaperCut server -- tell us how it goes.
+
+| | Setting | Default | The rule |
+|---|---|---|---|
+| Threshold | Port | 9192 | 9192 for HTTPS (recommended), 9191 for HTTP. |
+| Threshold | Report a printer after it has been offline or in error for (minutes) | 15 | Short blips (a paper jam cleared at once) are not reported. |
+| Threshold | Warn before the licence or upgrade cover ends (days) | 60 | PaperCut's licence and its Maintenance & Support. When upgrade cover ends, new versions may not be included. |
+| How often | Poll interval (minutes) | 10 | How often to check PaperCut. 10 minutes recommended. |
+
 ## Ping checks
 
 Pings devices on your network -- door controllers, cameras, switches -- and alerts when one stops answering
@@ -311,6 +325,14 @@ Synology NAS units: a storage pool or volume degraded or filling, a disk with a 
 | Threshold | Volume full warning (%) | 85 | Warn when a volume is at or above this full. |
 | How often | Poll interval (minutes) | 15 | How often each NAS is read. |
 
+## Ubiquiti UniFi (beta)
+
+Gateway, switch and access point health from your UniFi console: devices offline, the internet connection, firmware updates waiting. Beta: built from Ubiquiti's published documentation and not yet tested against a real console -- tell us how it goes.
+
+| | Setting | Default | The rule |
+|---|---|---|---|
+| How often | Poll interval (minutes) | 5 | How often to check the console. 5 minutes recommended. |
+
 ## UPS
 
 Battery capacity, runtime, load and on-battery detection for APC and Eaton UPS units via SNMP v2c
@@ -331,6 +353,17 @@ Backup job status, failures, warnings -- supports Veeam B&R 12 and 13
 | | Setting | Default | The rule |
 |---|---|---|---|
 | How often | Poll interval (minutes) | 30 | 30 minutes recommended. |
+
+## VMware vSphere (beta)
+
+Host, virtual machine, datastore, snapshot and alarm health from vCenter. Beta: built from VMware's documentation and not yet tested against a live vCenter -- tell us how it goes.
+
+| | Setting | Default | The rule |
+|---|---|---|---|
+| Threshold | Datastore warning (% free) | 20 | Warn when a datastore has less than this much space free. |
+| Threshold | Datastore critical (% free) | 10 | Raise a critical alert when a datastore has less than this much space free. |
+| Threshold | Warn about snapshots older than (days) | 3 | Snapshots grow and slow a virtual machine down. 0 switches the snapshot check off. |
+| How often | Poll interval (minutes) | 10 | How often to check vCenter. 10 minutes recommended. |
 
 ## WatchGuard Endpoint
 
@@ -391,4 +424,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-11-09 (v0.195.8)_
+_Last updated: 2026-11-11 (v0.196.0)_
