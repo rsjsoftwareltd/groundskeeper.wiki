@@ -27,6 +27,7 @@
 - [Backup and Restore](Backup-and-Restore)
 - [Maintenance Windows](Maintenance-Windows)
 - [Alerts and Notifications](Alerts-and-Notifications)
+- [Phone Alerts (ntfy)](Phone-Alerts-ntfy)
 - [Two-Factor Sign-in](Two-Factor-Login)
 - [Troubleshooting](Troubleshooting)
 

@@ -56,9 +56,14 @@ The **Immediate alert routing** card has its own quiet hours and muting for
 the webhook, separate from email, so you can keep a chat channel live
 overnight while emails pause.
 
+## Phone alerts
+
+The **Phone push (ntfy)** card sends a short push message to a technician's phone, a path that does not depend on
+Microsoft. See [Phone Alerts (ntfy)](Phone-Alerts-ntfy).
+
 ## Where it is stored
 
-Under `notifications.email` and `notifications.webhook` in `config.yaml`,
+Under `notifications.email`, `notifications.webhook` and `notifications.ntfy` in `config.yaml`,
 so a settings backup carries it.
 
-_Last updated: 2026-10-18 (v0.192.7)_
+_Last updated: 2026-11-13 (v0.196.6)_

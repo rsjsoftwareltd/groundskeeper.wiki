@@ -32,6 +32,7 @@ and optional AI-assisted summaries -- all running on your own network.
 - [Backup and Restore](Backup-and-Restore) -- protecting your configuration and data
 - [Maintenance Windows](Maintenance-Windows) -- telling Groundskeeper about planned downtime
 - [Alerts and Notifications](Alerts-and-Notifications) -- the digest, immediate alerts, quiet hours and muting
+- [Phone Alerts (ntfy)](Phone-Alerts-ntfy) -- alerts pushed to a phone, so they still arrive when email and Teams are down
 - [Two-Factor Sign-in](Two-Factor-Login) -- a code from your authenticator app at sign-in
 - [Troubleshooting](Troubleshooting) -- common issues and FAQ
 - [Releases](https://github.com/rsjsoftwareltd/groundskeeper/releases) -- download the latest version
@@ -43,4 +44,4 @@ Groundskeeper is built by **RSJ Software** -- a school IT professional
 who built it for himself first. Visit [rsjsoftware.com](https://rsjsoftware.com)
 for more information.
 
-_Last updated: 2026-11-08 (v0.195.5)_
+_Last updated: 2026-11-13 (v0.196.6)_
