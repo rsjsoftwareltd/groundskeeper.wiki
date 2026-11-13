@@ -394,8 +394,8 @@ Endpoint health for Windows 10/11 PCs -- BitLocker, pending reboots, AV, updates
 |---|---|---|---|
 | Threshold | Skip inactive AD computers (days) | 30 | Skip endpoints with no AD logon in this many days. |
 | Threshold | Critical if pending reboot older than (days) | 7 | Raise a critical alert when a computer has waited this many days for a restart. |
-| Threshold | Warn if no update installed in (days) | 30 | Warn when no Windows Update has been installed in this many days. |
-| Threshold | Disk warning threshold -- C: (% used) | 90 | Warn when C: is more than this percentage full. |
+| Threshold | Windows updates: warn after (days) | 30 | Warn when no Windows Update has been installed in this many days. Ignored while the Windows updates check is unticked. |
+| Threshold | Disk space: warn above (% used on C:) | 90 | Warn when C: is more than this percentage full. Ignored while the disk space check is unticked. |
 | Threshold | Scan timeout (seconds) | 1800 | Overall budget for the domain-wide client scan (1800 = 30 minutes). Raise it on a large estate -- on roughly 2000 clients the default can be tight. |
 | How often | Poll interval (minutes) | 1440 | 1440 = once per day. |
 
@@ -424,4 +424,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-11-11 (v0.196.0)_
+_Last updated: 2026-11-13 (v0.196.5)_
