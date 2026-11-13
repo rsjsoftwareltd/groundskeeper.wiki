@@ -28,6 +28,7 @@
 - [Maintenance Windows](Maintenance-Windows)
 - [Alerts and Notifications](Alerts-and-Notifications)
 - [Phone Alerts (ntfy)](Phone-Alerts-ntfy)
+- [Power BI Feed](Power-BI-Feed)
 - [Two-Factor Sign-in](Two-Factor-Login)
 - [Troubleshooting](Troubleshooting)
 

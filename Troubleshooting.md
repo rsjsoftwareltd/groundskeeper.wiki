@@ -72,6 +72,13 @@ account again -- from a browser on the server itself. Your configuration and
 data are untouched; any other accounts need adding again in Settings > Users.
 (Keep the admin password somewhere safe to avoid needing this.)
 
+### Everything that reaches the internet fails with a certificate message
+
+If the internet check, the connection tests or the key request all fail with a certificate message, something on your
+network is probably inspecting HTTPS traffic (a web filter or proxy that re-signs websites). Groundskeeper only trusts
+the certificate authorities it ships with, so it will not accept the filter's replacement certificate. Ask whoever
+runs the filter to exempt this server's outgoing traffic from HTTPS inspection, then try again.
+
 ## Connectors
 
 ### A connector shows an error
@@ -231,4 +238,4 @@ uses for host keys -- but it's worth knowing before a wide agent rollout.
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
 
-_Last updated: 2026-10-22 (v0.193.1)_
+_Last updated: 2026-11-13 (v0.196.7)_
