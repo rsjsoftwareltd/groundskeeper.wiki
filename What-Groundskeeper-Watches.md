@@ -221,7 +221,7 @@ Outbound connectivity checks via HTTPS on port 443
 
 | | Setting | Default | The rule |
 |---|---|---|---|
-| Threshold | Timeout (seconds) | 10 | Alert if any computer takes longer than this. |
+| Threshold | Timeout (seconds) | 10 | Alert if any website takes longer than this to answer. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended. |
 
 ## M365 - Licence Usage
