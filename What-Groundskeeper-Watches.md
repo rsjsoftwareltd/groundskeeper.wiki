@@ -69,7 +69,7 @@ than *when* it speaks.
 
 ## Action1
 
-Endpoint patch status, missing updates, device inventory
+Computer patch status, missing updates, device inventory
 
 | | Setting | Default | The rule |
 |---|---|---|---|
@@ -133,15 +133,15 @@ Server hardware health via iDRAC Redfish API -- CPU, memory, storage, PSUs
 
 ## Devices Left On Overnight
 
-Flags client machines running for 14+ hours -- energy saving and security hygiene
+Flags client computers running for 14+ hours -- energy saving and security hygiene
 
 | | Setting | Default | The rule |
 |---|---|---|---|
-| Threshold | Overnight threshold (hours) | 14 | Flag devices running longer than this many hours. At 8am, 14h = machine running since 6pm yesterday. |
+| Threshold | Overnight threshold (hours) | 14 | Flag devices running longer than this many hours. At 8am, 14h = computer running since 6pm yesterday. |
 | Threshold | Skip inactive AD computers (days) | 30 | Skip computers with no AD logon in this many days. |
-| Threshold | WMI timeout per machine (seconds) | 5 | Seconds to wait for each machine to respond via WMI. Machines that have not answered within four times this (minimum 20s) are counted as offline and the scan moves on -- otherwise one unreachable machine can hold up the whole run. |
-| Threshold | Maximum machines per scan | 2000 | The most computers one scan checks. |
-| Threshold | Scan time limit (seconds) | 1800 | Total time the scan may take. It stops collecting shortly before this and reports what it managed, along with how many machines it did not reach -- a partial answer that says how partial it is, rather than nothing at all. |
+| Threshold | WMI timeout per computer (seconds) | 5 | Seconds to wait for each computer to respond via WMI. Computers that have not answered within four times this (minimum 20s) are counted as offline and the scan moves on -- otherwise one unreachable computer can hold up the whole run. |
+| Threshold | Maximum computers per scan | 2000 | The most computers one scan checks. |
+| Threshold | Scan time limit (seconds) | 1800 | Total time the scan may take. It stops collecting shortly before this and reports what it managed, along with how many computers it did not reach -- a partial answer that says how partial it is, rather than nothing at all. |
 | How often | Check window start (hour, 24h) | 6 | Only scan between these hours (24h local time). Outside this window polls are skipped silently. |
 | How often | Check window end (hour, 24h) | 10 | The hour after which no morning scan starts (24-hour clock). With 10, none starts at or after 10:00. |
 | How often | Poll interval (minutes) | 240 | 240 = every 4 hours. The actual scan only fires during the morning check window. |
@@ -177,12 +177,12 @@ Disk space and Windows 11 readiness scans via PowerShell
 
 ## Exam Marking Software
 
-Detects teacher-side exam marking software on domain endpoints -- forewarns IT of exam season support demand
+Detects teacher-side exam marking software on domain computers -- forewarns IT of exam season support demand
 
 | | Setting | Default | The rule |
 |---|---|---|---|
-| Threshold | Skip inactive AD computers (days) | 30 | Skip endpoints with no AD logon in this many days. |
-| Threshold | Per-machine timeout (seconds) | 10 | How long to wait for each machine to answer before treating it as unreachable. |
+| Threshold | Skip inactive AD computers (days) | 30 | Skip computers with no AD logon in this many days. |
+| Threshold | Per-computer timeout (seconds) | 10 | How long to wait for each computer to answer before treating it as unreachable. |
 | Threshold | Scan timeout (seconds) | 3600 | Overall budget for the whole estate scan (3600 = one hour). Raise it on a large estate; a scan that times out reports an error rather than partial results. |
 | How often | Poll interval (minutes) | 10080 | 10080 = once per week (recommended). |
 
@@ -221,7 +221,7 @@ Outbound connectivity checks via HTTPS on port 443
 
 | | Setting | Default | The rule |
 |---|---|---|---|
-| Threshold | Timeout (seconds) | 10 | Alert if any endpoint takes longer than this. |
+| Threshold | Timeout (seconds) | 10 | Alert if any computer takes longer than this. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended. |
 
 ## M365 - Licence Usage
@@ -367,13 +367,13 @@ Host, virtual machine, datastore, snapshot and alarm health from vCenter. Beta: 
 
 ## WatchGuard Endpoint
 
-AV/EDR coverage, unprotected endpoints, and security event activity
+AV/EDR coverage, unprotected computers, and security event activity
 
 | | Setting | Default | The rule |
 |---|---|---|---|
-| Threshold | Coverage warning threshold (%) | 95 | Warn when AV coverage drops below this percentage of enrolled endpoints. Above this, a few unprotected machines (rebuilds, new starters) are not reported -- set it higher, e.g. 99, if you want tighter cover. |
-| Threshold | Coverage critical threshold (%) | 80 | Raise a CRITICAL alert when coverage drops below this percentage -- a systemic failure such as the agent having stopped deploying, rather than a few machines. |
-| Threshold | Warn when an endpoint has not connected for (days) | 30 | Warn when endpoints listed in WatchGuard have not contacted it for this many days: retired computers still listed, or machines that are off or broken. Set to 0 to switch this off. |
+| Threshold | Coverage warning threshold (%) | 95 | Warn when AV coverage drops below this percentage of enrolled computers. Above this, a few unprotected computers (rebuilds, new starters) are not reported -- set it higher, e.g. 99, if you want tighter cover. |
+| Threshold | Coverage critical threshold (%) | 80 | Raise a CRITICAL alert when coverage drops below this percentage -- a systemic failure such as the agent having stopped deploying, rather than a few computers. |
+| Threshold | Warn when a computer has not connected for (days) | 30 | Warn when computers listed in WatchGuard have not contacted it for this many days: retired computers still listed, or computers that are off or broken. Set to 0 to switch this off. |
 | How often | Poll interval (minutes) | 60 | 60 minutes recommended. |
 
 ## WatchGuard Firebox
@@ -388,11 +388,11 @@ Firewall reachability and BOVPN tunnel status via SNMPv3
 
 ## Windows Clients
 
-Endpoint health for Windows 10/11 PCs -- BitLocker, pending reboots, AV, updates, disk
+Computer health for Windows 10/11 PCs -- BitLocker, pending reboots, AV, updates, disk
 
 | | Setting | Default | The rule |
 |---|---|---|---|
-| Threshold | Skip inactive AD computers (days) | 30 | Skip endpoints with no AD logon in this many days. |
+| Threshold | Skip inactive AD computers (days) | 30 | Skip computers with no AD logon in this many days. |
 | Threshold | Critical if pending reboot older than (days) | 7 | Raise a critical alert when a computer has waited this many days for a restart. |
 | Threshold | Windows updates: warn after (days) | 30 | Warn when no Windows Update has been installed in this many days. Ignored while the Windows updates check is unticked. |
 | Threshold | Disk space: warn above (% used on C:) | 90 | Warn when C: is more than this percentage full. Ignored while the disk space check is unticked. |
@@ -424,4 +424,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-11-13 (v0.196.5)_
+_Last updated: 2026-11-14 (v0.196.9)_

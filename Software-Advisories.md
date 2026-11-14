@@ -2,7 +2,7 @@
 
 Groundskeeper already knows which programs are installed on your computers. **Software Advisories** compares that list with a short, dated list that RSJ keeps of published security fixes and of products the maker no longer fixes, and tells you which computers are affected and what to update to.
 
-> Groundskeeper is not antivirus. It compares the software your machines report with public security advisories, so you know what to update. It never changes anything on your machines.
+> Groundskeeper is not antivirus. It compares the software your computers report with public security advisories, so you know what to update. It never changes anything on your computers.
 
 It works in three ways:
 
@@ -92,4 +92,4 @@ By default only computers that run the RSJ Agent are covered. In **Settings -> U
 
 Where a computer has an agent, the agent's own report is used. A computer that cannot be read keeps its last list, and a computer that could only be read in part never has a finding closed because of it. If Active Directory cannot be read, or none of the computers can be read, Groundskeeper says so once on the feed and again when it works.
 
-_Last updated: 2026-10-28 (v0.193.9)_
+_Last updated: 2026-11-14 (v0.196.9)_
