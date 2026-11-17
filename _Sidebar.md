@@ -25,12 +25,14 @@
 - [DfE Filtering and Monitoring Readiness](DfE-Filtering-and-Monitoring-Readiness)
 - [Central Edition](Central-Edition)
 - [Backup and Restore](Backup-and-Restore)
+- [Updates](Updates)
 - [Maintenance Windows](Maintenance-Windows)
 - [Alerts and Notifications](Alerts-and-Notifications)
 - [Phone Alerts (ntfy)](Phone-Alerts-ntfy)
 - [Power BI Feed](Power-BI-Feed)
 - [Two-Factor Sign-in](Two-Factor-Login)
 - [Troubleshooting](Troubleshooting)
+- [Support Bundle](Support-Bundle)
 
 ---
 

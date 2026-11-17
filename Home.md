@@ -30,12 +30,14 @@ and optional AI-assisted summaries -- all running on your own network.
 - [DfE Filtering and Monitoring Readiness](DfE-Filtering-and-Monitoring-Readiness) -- the DfE standards: what is measured and what you attest
 - [Central Edition](Central-Edition) -- MAT hub-and-spoke aggregation
 - [Backup and Restore](Backup-and-Restore) -- protecting your configuration and data
+- [Updates](Updates) -- update channels, updating by hand or automatically, and how the computers follow
 - [Maintenance Windows](Maintenance-Windows) -- telling Groundskeeper about planned downtime
 - [Alerts and Notifications](Alerts-and-Notifications) -- the digest, immediate alerts, quiet hours and muting
 - [Phone Alerts (ntfy)](Phone-Alerts-ntfy) -- alerts pushed to a phone, so they still arrive when email and Teams are down
 - [Power BI Feed](Power-BI-Feed) -- a daily record of how IT is doing, for your school's own Power BI
 - [Two-Factor Sign-in](Two-Factor-Login) -- a code from your authenticator app at sign-in
 - [Troubleshooting](Troubleshooting) -- common issues and FAQ
+- [Support Bundle](Support-Bundle) -- what to send when you ask for help, and what is in it
 - [Releases](https://github.com/rsjsoftwareltd/groundskeeper/releases) -- download the latest version
 - [Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper) -- ask questions, request features, share feedback
 
@@ -45,4 +47,4 @@ Groundskeeper is built by **RSJ Software** -- a school IT professional
 who built it for himself first. Visit [rsjsoftware.com](https://rsjsoftware.com)
 for more information.
 
-_Last updated: 2026-11-13 (v0.196.7)_
+_Last updated: 2026-11-16 (v0.196.14)_
