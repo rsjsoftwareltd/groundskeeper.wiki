@@ -40,6 +40,7 @@ than *when* it speaks.
 - [Devices Left On Overnight](#devices-left-on-overnight)
 - [DNS & DHCP](#dns--dhcp)
 - [Domain Security](#domain-security)
+- [DPM (beta)](#dpm-beta)
 - [Endpoint Reports](#endpoint-reports)
 - [Exam Marking Software](#exam-marking-software)
 - [FortiGate (beta)](#fortigate-beta)
@@ -166,6 +167,16 @@ SPF, DMARC, DKIM, TLS certs -- replaces NCSC Mail Check
 | | Setting | Default | The rule |
 |---|---|---|---|
 | How often | Poll interval (minutes) | 1440 | 1440 = once per day. |
+
+## DPM (beta)
+
+System Center Data Protection Manager: a data source whose newest backup is getting old (even while DPM still calls it protected), DPM's own active alerts and its services stopping -- read-only. DPM 2016 to 2025 and Microsoft Azure Backup Server. Beta: checked against one real DPM 2025 server so far -- tell us how it goes.
+
+| | Setting | Default | The rule |
+|---|---|---|---|
+| Threshold | Warn when the newest backup is older than (days) | 3 | 3 days leaves room for a weekend when backups run on weekdays only. |
+| Threshold | Critical when older than (days) | 7 | A data source with no backup at all is always critical. |
+| How often | Poll interval (minutes) | 60 | Backups run daily at most, so hourly is plenty. |
 
 ## Endpoint Reports
 
@@ -424,4 +435,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-11-14 (v0.196.9)_
+_Last updated: 2026-11-16 (v0.196.14)_
