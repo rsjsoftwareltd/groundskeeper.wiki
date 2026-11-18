@@ -33,9 +33,7 @@ it up again on the new phone. If you have no recovery codes left, an
 administrator can clear your two-factor from **Settings -> Users** with the
 **Reset 2FA** button beside your name; you then sign in with your password
 alone and set it up again. If you are the only administrator and have no
-recovery codes, see *I've forgotten the admin password* in
-[Troubleshooting](Troubleshooting) -- recreating the first admin account
-starts it without two-factor.
+recovery codes, run `groundskeeper.exe --setup-admin` from an elevated prompt in the program folder on the server. After you type YES it makes another administrator without changing any existing account; sign in with it and reset your two-factor from **Settings -> Users**.
 
 ## Notes
 
@@ -46,4 +44,4 @@ starts it without two-factor.
 - The QR code is generated on your Groundskeeper server; the secret never
   leaves it except to your phone.
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-11-17 (v0.196.14)_
