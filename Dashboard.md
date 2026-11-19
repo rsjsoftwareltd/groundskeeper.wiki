@@ -17,6 +17,8 @@ minute, and the AI summary every five. You do not need to reload it.
 The feed lists **problems, not good news**. Connectors only add an event when
 they find something wrong, or when something that was wrong has recovered.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/dashboard-feed.webp" alt="The dashboard's activity feed for a made-up school: filter buttons across the top, then events such as a Microsoft advisory, missing updates and a full disk, each with Why?, Acknowledge and Snooze buttons." width="1200" height="764" />
+
 **A quiet feed means a healthy estate.** When the feed is empty and your
 connectors have been checking in, the dashboard says so and tells you when
 they last checked.
@@ -160,6 +162,8 @@ The panel on the right shows how each connector is doing.
 - Once agents are set up, an **RSJ Agent** entry shows how many enrolled
   devices are online. Click its status to open Agent Settings.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/dashboard-connectors.webp" alt="The connector status panel on the dashboard, with a System entry showing last night's verified backup and a green OK for each connector, such as Action1, Active Directory, DNS & DHCP and Hyper-V." width="648" height="940" />
+
 If a connector shows an error, its row in the feed says what went wrong. Open
 **Connector Settings** to check its credentials and settings. The
 [Connectors](Connectors) page explains each one.
@@ -183,4 +187,4 @@ If a connector shows an error, its row in the feed says what went wrong. Open
   connector raise an event.
 - [Maintenance Windows](Maintenance-Windows) -- planned downtime.
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-11-19 (v0.197.2)_

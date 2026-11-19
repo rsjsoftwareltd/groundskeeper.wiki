@@ -38,6 +38,8 @@ At the top is a banner with the overall result and a count of how many of the
 five controls are fully met. Below it are four tiles (enrolled clients,
 controls met, amber controls, red controls) and one card for each control.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/cyber-essentials-readiness.webp" alt="The Cyber Essentials readiness page: an overall banner, counts of enrolled clients and controls met, and a card for each control, such as Firewalls and Secure Configuration, with a progress bar and the devices needing attention." width="1200" height="600" />
+
 Each card shows:
 
 - A coloured label for the control.
@@ -154,4 +156,4 @@ cross-school Cyber Essentials view on the hub.
 - [What Groundskeeper Watches](What-Groundskeeper-Watches) -- thresholds for
   those individual events.
 
-_Last updated: 2026-10-17 (v0.192.5)_
+_Last updated: 2026-11-19 (v0.197.2)_

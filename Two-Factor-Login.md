@@ -17,6 +17,8 @@ anywhere. It is per person and optional.
 4. **Save the eight recovery codes** shown next. They appear once. Any one
    of them signs you in if you lose your phone, and each works only once.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/two-factor-login.webp" alt="The Two-factor sign-in card on Settings, Users, showing it is Off, with a Set up two-factor sign-in button." width="1200" height="163" />
+
 From then on, signing in asks for your password, then for the current code
 from the app (or one of your recovery codes).
 
@@ -44,4 +46,4 @@ recovery codes, run `groundskeeper.exe --setup-admin` from an elevated prompt in
 - The QR code is generated on your Groundskeeper server; the secret never
   leaves it except to your phone.
 
-_Last updated: 2026-11-17 (v0.196.14)_
+_Last updated: 2026-11-19 (v0.197.2)_

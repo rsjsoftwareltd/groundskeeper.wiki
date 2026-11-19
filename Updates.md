@@ -21,6 +21,8 @@ The check reads the public list of releases. Nothing about your school is sent w
 - **Alpha** -- RSJ's private development builds. It needs a GitHub token for the private repository and is not meant for
   schools.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/updates-tab.webp" alt="Settings, Updates: the current version with a Check for updates button, the update channel and how often to check, the automatic updates tick box and the hours updates may install." width="1200" height="793" />
+
 Switching from Beta back to Stable never installs an older version: the server stays on the Beta build it has until a
 newer Stable release arrives.
 
@@ -76,4 +78,4 @@ day. It is one plain download of a public file; nothing about your school is sen
 - **You would rather stay on a version for now.** Untick **Allow automatic updates**. Nothing installs until you choose
   **Update now**.
 
-_Last updated: 2026-11-16 (v0.196.14)_
+_Last updated: 2026-11-19 (v0.197.2)_

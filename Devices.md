@@ -5,6 +5,8 @@ Groundskeeper knows about, in one table. Computers that run the RSJ Agent
 sit beside the switches, access points, servers, UPSes and printers that your
 connectors watch.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/devices-table.webp" alt="The Devices page: summary chips for total, online, offline and stale computers, a search box, type filters, and a table of workstations with status, user, CPU, RAM and disk use." width="1200" height="620" />
+
 > Open it from the **Devices** item in the sidebar, or at
 > **`https://<server-address>:8443/devices`**. Admin and technician accounts
 > can see it. An SLT account cannot.
@@ -205,4 +207,4 @@ observes and does not act.
 - [Troubleshooting](Troubleshooting) -- a machine that is missing, or shows as
   stale.
 
-_Last updated: 2026-10-18 (v0.192.7)_
+_Last updated: 2026-11-19 (v0.197.2)_

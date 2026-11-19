@@ -4,6 +4,8 @@ Groundskeeper tells you about problems three ways: a weekly digest email,
 immediate alert emails, and messages to a Teams or Slack channel. All three are
 set up under **General Settings -> Notifications**.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/alerts-and-notifications-rows.webp" alt="Settings, Notifications: one row each for Email alerts, Weekly digest, Teams & Slack and Phone (ntfy), each with a one-line summary, a switch where it has one, and an Edit button." width="1200" height="320" />
+
 Email needs the *Email & SMTP* card filled in first: switch on **Enable email
 notifications**, enter your mail server, a From address and at least one
 recipient, then click **Test SMTP**. Until that is done, neither the digest nor
@@ -66,4 +68,4 @@ Microsoft. See [Phone Alerts (ntfy)](Phone-Alerts-ntfy).
 Under `notifications.email`, `notifications.webhook` and `notifications.ntfy` in `config.yaml`,
 so a settings backup carries it.
 
-_Last updated: 2026-11-13 (v0.196.6)_
+_Last updated: 2026-11-19 (v0.197.2)_

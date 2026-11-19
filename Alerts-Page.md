@@ -19,6 +19,8 @@ sums it up, for example "1 critical, 2 warnings need attention". A round badge
 next to the list heading shows the total. It is red if any of them is
 critical, and amber if they are all warnings.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/alerts-page.webp" alt="The Active alerts list: each open alert has a title, a plain-language detail, the connector it came from, how long ago, and Acknowledge, Snooze, Log what you did and View in feed buttons." width="1200" height="562" />
+
 An event is on this list when all of these are true:
 
 - It is a **warning** or a **critical**. Information and OK events are not
@@ -68,6 +70,8 @@ example of how the email is laid out.** The figures, names and dates in it
 (a low-disk warning on SERVER01, "Week ending Friday 6 June 2026") are made up
 for illustration. They are not your own data. Your real digest is built when it
 is sent.
+
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/alerts-and-notifications-digest.webp" alt="The weekly email digest preview on the Alerts page, built from made-up sample data: a warning banner, two open warnings, one resolved item and a list of healthy services." width="1200" height="800" />
 
 The card links to **General Settings -> Notifications**, where you choose the
 day, time and recipients.
@@ -139,4 +143,4 @@ not the result.
 - [Maintenance Windows](Maintenance-Windows) -- planned downtime that should not
   raise an alert.
 
-_Last updated: 2026-10-18 (v0.192.7)_
+_Last updated: 2026-11-19 (v0.197.2)_

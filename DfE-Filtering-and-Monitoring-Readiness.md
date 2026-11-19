@@ -34,6 +34,8 @@ Use it as a tidy record and a prompt to keep things up to date.
 - **Reports Settings** -> **Cloud and agent** tab -> **DfE Filtering &
   Monitoring Readiness**. This is where the facts are entered. Admins only.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/dfe-filtering-and-monitoring-readiness.webp" alt="The Filtering & Monitoring results window: counts of measured items, self-attested items and items needing attention, then a table of each standard item with whether it was measured or self-reported." width="1168" height="1578" />
+
 ## What it covers
 
 There are seven items, taken from the DfE's filtering and monitoring
@@ -155,4 +157,4 @@ The card and the PDF show the same figures, so they cannot disagree.
 - [Connectors](Connectors) -- setting up the School Services connector.
 - [SLT Dashboard](SLT-Dashboard) -- the leadership view.
 
-_Last updated: 2026-10-17 (v0.192.5)_
+_Last updated: 2026-11-19 (v0.197.2)_

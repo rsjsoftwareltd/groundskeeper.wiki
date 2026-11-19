@@ -25,6 +25,8 @@ not reported is counted as unknown, never as passing. A day the server was off h
    The gateway machine must trust Groundskeeper's certificate: run `tools/Trust-GroundskeeperCert.ps1` on it if you use
    the default self-signed one.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/power-bi-feed.webp" alt="The Power BI card on Settings, Integrations: a short explanation, the address Power BI connects to, a box to name a token and a Make token button." width="1200" height="453" />
+
 The other two addresses are `/api/powerbi/v1/info` (the school and what the record covers) and `/api/powerbi/v1/kpis`
 (the meaning of each figure). `kpi_daily` accepts `?from=YYYY-MM-DD&to=YYYY-MM-DD`.
 
@@ -33,4 +35,4 @@ The other two addresses are `/api/powerbi/v1/info` (the school and what the reco
 Click **Revoke** beside a token to stop Power BI reading the record at once. You can have up to five tokens. After five
 wrong tries from one address, that address is blocked for a minute.
 
-_Last updated: 2026-11-13 (v0.196.7)_
+_Last updated: 2026-11-19 (v0.197.2)_

@@ -3,6 +3,8 @@
 Connectors are how Groundskeeper reads from the systems your school already
 runs. Each one pulls status into the dashboard, the feed, and the SLT view.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/connectors-active.webp" alt="The Connectors page: a list of the enabled connectors, each with its description and a green line saying when it last polled successfully and what it saw." width="1200" height="642" />
+
 > **Every connector is read-only.** Groundskeeper never writes to, changes, or
 > controls anything on a monitored system -- it only reads status. Credentials
 > are stored encrypted at rest on your server (Windows DPAPI) and never leave
@@ -688,4 +690,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper) to
 request one.
 
-_Last updated: 2026-11-05 (v0.195.0)_
+_Last updated: 2026-11-19 (v0.197.2)_

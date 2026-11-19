@@ -5,6 +5,8 @@ coloured by how each one is doing. It builds itself from your connector
 settings, so there is nothing to draw by hand. You can move boxes around, give
 them your own names, and export the result as a picture.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/network-diagram.webp" alt="The live network diagram: the internet and Microsoft 365 at the top, a firewall and a core switch below them, then switches and access points, each box coloured by its current state." width="1200" height="640" />
+
 > Open it from the **Network** item in the sidebar, or at
 > **`https://<server-address>:8443/network`**. Admin and technician accounts can
 > use it, including the editing controls. An SLT account cannot.
@@ -140,4 +142,4 @@ edits. The files are called `groundskeeper-network.png` and
   neighbours.
 - [AI Features](AI-Features) -- the daily question limit.
 
-_Last updated: 2026-10-18 (v0.192.7)_
+_Last updated: 2026-11-19 (v0.197.2)_

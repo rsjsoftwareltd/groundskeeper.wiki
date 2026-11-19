@@ -25,6 +25,8 @@ row has:
   Saturday 23:00 to 01:00 is Saturday night.
 - **Note** -- optional, for your own reference.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/maintenance-windows.webp" alt="The Maintenance windows pop-out on Settings, School, with an explanation, an Add window button, the minutes to wait after a window ends, and Save maintenance windows." width="1200" height="735" />
+
 Times are your school's local time, the clock on the server.
 
 ## What happens inside a window
@@ -76,4 +78,4 @@ off.
 - Windows are stored in `config.yaml` under `maintenance_windows`, so they
   travel with a settings backup.
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-11-19 (v0.197.2)_

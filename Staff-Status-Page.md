@@ -2,6 +2,8 @@
 
 A calm page for teachers and other staff that answers "is the internet up? should my email be working?" in plain words. Each line says **Working**, **Having problems**, **Planned work** or **Not checked recently**, and when it was last checked. It never shows device names, addresses or error text.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/staff-status-page.webp" alt="The staff status page: the heading Is everything working?, the date, an overall message, and a row each for Internet, Wi-Fi and network, Email and Teams and the school management system, each marked Working or Having problems." width="1200" height="857" />
+
 > **Prefer to watch?** A [52-second video](https://www.youtube.com/watch?v=S1fbOomS_CA) shows the staff page and the student page and what IT can choose to show. More in the [how-to videos](https://www.youtube.com/@RSJSoftware/playlists).
 
 ## Where to find it
@@ -67,4 +69,4 @@ The page is called **Student page** by default. IT can rename it (for example *P
 
 The page is the same for everyone and fetches nothing from the internet, so it opens instantly and keeps working through an outage of the school website or the internet link.
 
-_Last updated: 2026-10-25 (v0.193.5)_
+_Last updated: 2026-11-19 (v0.197.2)_

@@ -23,6 +23,8 @@ monitor are shown.
   "ask IT". While any area is grey, the banner never says everything is
   healthy.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/slt-dashboard.webp" alt="The SLT dashboard: a banner saying a critical issue needs action, and a card for each area, such as Backups, Security Updates and Microsoft 365, with a plain status; the Network and Wi-Fi card shows Action required." width="1200" height="520" />
+
 Cards give plain-English reasons, not technical detail. On an amber or red
 card, **Copy details for IT** and **Email IT** hand the detail to a
 technician. The goal is a 5-second "all clear" or "go and ask IT about X".
@@ -82,4 +84,4 @@ tips:
 - [Cyber Essentials Readiness](Cyber-Essentials-Readiness) -- the other page an
   SLT account can open.
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-11-19 (v0.197.2)_

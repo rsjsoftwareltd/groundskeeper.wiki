@@ -35,6 +35,7 @@ than *when* it speaks.
 - [AD Account Health](#ad-account-health)
 - [Adobe - Licence Usage](#adobe---licence-usage)
 - [Aruba Central (beta)](#aruba-central-beta)
+- [BitLocker recovery keys (beta)](#bitlocker-recovery-keys-beta)
 - [Cisco Meraki](#cisco-meraki)
 - [Dell iDRAC](#dell-idrac)
 - [Devices Left On Overnight](#devices-left-on-overnight)
@@ -113,6 +114,14 @@ Access point, switch and gateway health via Aruba Central's classic API Gateway.
 | | Setting | Default | The rule |
 |---|---|---|---|
 | How often | Poll interval (minutes) | 5 | How often to check device status. 5 minutes recommended. |
+
+## BitLocker recovery keys (beta)
+
+Whether each computer with BitLocker on has its recovery key backed up to Microsoft Entra ID -- a drive encrypted with no stored key cannot be recovered if it locks. Reads only that a key exists, never the key itself. Checks Entra ID only for now; keys kept in on-premises Active Directory are not seen yet. Beta: built from Microsoft's documentation and not yet run against a school's own tenant -- tell us how it goes.
+
+| | Setting | Default | The rule |
+|---|---|---|---|
+| How often | Poll interval (minutes) | 240 | Recovery keys do not change minute to minute; every 4 hours (240) is plenty. |
 
 ## Cisco Meraki
 

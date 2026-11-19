@@ -17,6 +17,8 @@ it. See [AI Features](AI-Features) for switching AI on.
 A row of tiles across the top. They come straight from Groundskeeper's own
 database, so they load instantly and never wait for the AI.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/intelligence-page.webp" alt="The Intelligence page: five count tiles across the top, an AI briefing with bullet points, and a Recurring events panel." width="1200" height="620" />
+
 | Tile | What it counts |
 |------|----------------|
 | **Events (24h)** | Events recorded on the feed in the last 24 hours. |
@@ -100,4 +102,4 @@ page.
 - [Dashboard](Dashboard) -- the live feed, **Why?** and **Draft Comms**.
 - [SLT Dashboard](SLT-Dashboard) -- the leadership view, which needs no AI.
 
-_Last updated: 2026-10-18 (v0.192.7)_
+_Last updated: 2026-11-19 (v0.197.2)_

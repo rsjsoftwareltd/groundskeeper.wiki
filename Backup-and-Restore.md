@@ -34,6 +34,8 @@ night, Groundskeeper takes a copy of the database, checks that the copy is
 readable before keeping it, and deletes the oldest once it has more than it is
 asked to keep.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/backup-and-restore-tab.webp" alt="Settings, Backup: the nightly database backup with its folder, the list of copies and a Back up now button, then a password-protected Download backup and Restore from backup." width="1200" height="702" />
+
 **Settings -> Backup -> Database Backup** shows the schedule, where the files
 go, and what is there, with a **Back up now** button if you would rather not
 wait for tonight.
@@ -249,4 +251,4 @@ two tables against it is worth building into your routine.
 - [Getting Started](Getting-Started) -- installation and upgrades.
 - [Troubleshooting & FAQ](Troubleshooting).
 
-_Last updated: 2026-10-18 (v0.192.10)_
+_Last updated: 2026-11-19 (v0.197.2)_

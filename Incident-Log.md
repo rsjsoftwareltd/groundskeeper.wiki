@@ -44,6 +44,8 @@ Incidents are listed newest first. Each one shows:
 - A line at the bottom: who logged it, how long ago, and "edited ..." with the
   time if it has been changed since.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/incident-log.webp" alt="The incident list: each open incident has a title, a note of what was done, who logged it and when, and Edit, Close and Hide buttons." width="1200" height="388" />
+
 The author is taken from the account that was signed in when the entry was
 saved. You cannot type a different name.
 
@@ -94,4 +96,4 @@ disabled" page.
 - [DfE Filtering and Monitoring Readiness](DfE-Filtering-and-Monitoring-Readiness)
   -- a place to tick that incidents are logged and acted on.
 
-_Last updated: 2026-10-18 (v0.192.7)_
+_Last updated: 2026-11-19 (v0.197.2)_

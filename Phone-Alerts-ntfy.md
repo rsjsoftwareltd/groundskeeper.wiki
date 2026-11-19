@@ -14,6 +14,8 @@ Email and Teams alerts depend on Microsoft. On a day when Outlook and Teams are 
    (ntfy.sh) unless you run your own.
 5. Click **Send test message**. A message should appear on the phone within a few seconds.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/phone-alerts-ntfy.webp" alt="The Phone (ntfy) pop-out: the ntfy server, the topic with a Copy button, an optional access token, title-only, critical and warning choices, and Save and Send test message buttons." width="1200" height="1200" />
+
 ## What is sent
 
 By default **only the alert title and how serious it is** leave your network, for example *"Core switch is down"* with a
@@ -60,4 +62,4 @@ Under `notifications.ntfy` in `config.yaml`, so a settings backup carries it.
 
 _Last updated: 2026-11-12_
 
-_Last updated: 2026-11-13 (v0.196.6)_
+_Last updated: 2026-11-19 (v0.197.2)_

@@ -176,6 +176,8 @@ to that provider.
 4. Check the **AI Diagnostics** page to confirm the provider is healthy and send
    a test prompt.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/ai-features-rows.webp" alt="Settings, AI: rows for the AI features master switch, AI diagnostics, AI provider, Model library and Ollama on this server." width="1200" height="414" />
+
 You can change provider or turn AI off again at any time -- it never becomes a
 hard dependency.
 
@@ -186,4 +188,4 @@ hard dependency.
 - [SLT Dashboard](SLT-Dashboard) -- the leadership view, which works with no AI
   dependency.
 
-_Last updated: 2026-10-18 (v0.192.7)_
+_Last updated: 2026-11-19 (v0.197.2)_

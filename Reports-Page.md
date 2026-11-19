@@ -31,6 +31,8 @@ One card for each connector you have switched on, showing its state (**Idle**,
 **Running**, **OK** or **Error**), when it last finished and how long it took.
 A connector that is running shows a small spinner and what it is doing.
 
+<img src="https://groundskeeper.rsjsoftware.com/img/docs/reports-page.webp" alt="The Connectors section of the Reports page: a card for each connector, such as Cisco Meraki, Action1 and Veeam, showing OK, what it last saw and how long ago it ran." width="1200" height="562" />
+
 **Click a card** to see that connector's recent polls, newest first: when,
 whether it was OK or an Error, how long it took, and the detail or error
 message. Up to the last 25 polls are shown. A connector that has never run says
@@ -177,4 +179,4 @@ Software and OneDrive Usage have a **Run now** button.
   measured against the five controls.
 - [Devices](Devices) -- per-machine detail behind these counts.
 
-_Last updated: 2026-10-19 (v0.192.12)_
+_Last updated: 2026-11-19 (v0.197.2)_
