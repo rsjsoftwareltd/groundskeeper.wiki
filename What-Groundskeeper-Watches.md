@@ -117,10 +117,11 @@ Access point, switch and gateway health via Aruba Central's classic API Gateway.
 
 ## BitLocker recovery keys (beta)
 
-Whether each computer with BitLocker on has its recovery key backed up to Microsoft Entra ID -- a drive encrypted with no stored key cannot be recovered if it locks. Reads only that a key exists, never the key itself. Checks Entra ID only for now; keys kept in on-premises Active Directory are not seen yet. Beta: built from Microsoft's documentation and not yet run against a school's own tenant -- tell us how it goes.
+Whether each computer with BitLocker on has its recovery key backed up to Microsoft Entra ID and/or on-premises Active Directory -- a drive encrypted with no stored key cannot be recovered if it locks. Reads only that a key exists, never the key itself. Checks Entra ID, Active Directory, or both -- a computer counts as covered when either holds a key. Beta: built from Microsoft's documentation and not yet run against a school's own tenant or domain -- tell us how it goes.
 
 | | Setting | Default | The rule |
 |---|---|---|---|
+| Threshold | Active Directory read timeout (seconds) | 300 | How long the Active Directory read may run before it is abandoned; raise it on a very large directory. |
 | How often | Poll interval (minutes) | 240 | Recovery keys do not change minute to minute; every 4 hours (240) is plenty. |
 
 ## Cisco Meraki
