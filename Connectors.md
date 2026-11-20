@@ -37,8 +37,10 @@ Groundskeeper should run on a domain-joined Windows Server, and the relevant RSA
 - **What you need:** a Meraki Dashboard API key, and your organisation ID (or a
   list of organisations for multi-site).
 - **Where to find it:** in the Meraki Dashboard, your profile icon (top right)
-  -> **API access** -> **Generate API key**. The organisation ID is under
-  **Organisation > Settings**. For multiple schools, add one row per Meraki
+  -> **API access** -> **Generate API key**. To find the organisation ID, enter the
+  API key and press **Test connection**: it lists the organisations the key can
+  see, each with its ID. (The letters after `/o/` in the dashboard address are
+  not the ID.) For multiple schools, add one row per Meraki
   org -- the name label feeds through to events.
 - **Firmware upgrades:** Meraki publishes when it will upgrade each
   network's firmware and reboot its devices. The connector reads that
@@ -690,4 +692,4 @@ are added in Groundskeeper releases; see the
 [Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper) to
 request one.
 
-_Last updated: 2026-11-19 (v0.197.2)_
+_Last updated: 2026-11-20 (v0.197.4)_

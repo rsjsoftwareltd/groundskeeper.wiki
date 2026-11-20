@@ -9,7 +9,7 @@ A calm page for teachers and other staff that answers "is the internet up? shoul
 ## Where to find it
 
 - **Signed in:** open `/staff-status` on the Groundskeeper address, as an admin, technician or SLT user.
-- **Without signing in (optional, off by default):** as an admin, open the staff status page and use the box at the bottom, *Plain web page for staff desktops*. Tick it, choose a port (the default is 8480) and save. The page is then served at `http://<server name>:8480/`.
+- **Without signing in (optional, off by default):** as an admin, open **Pages** in the menu, choose the **Staff status** tab and use *Plain web page for staff desktops*, under the page's settings. Tick it, choose a port (the default is 8480) and save. The page is then served at `http://<server name>:8480/`.
 
 **Read this before switching it on.** That address is plain HTTP with no sign-in, so staff see no certificate warning, but anyone who can reach that port on your network can read it. What it shows is only whether services are working, a short message from IT, and planned work. If your firewall blocks the port, open it for the staff network only.
 
@@ -23,7 +23,7 @@ If Groundskeeper sits behind a reverse proxy that provides its HTTPS, give the s
 
 ## What people see
 
-On both pages, admins get the same **What people see** card in the settings box at the bottom: a **Show ...** tick for every tile and every section, and one Save button. Everything is shown by default (on the student page, planned work is the one exception: off until you turn it on, and then a tile inside a maintenance window reads *Planned work*, with no time, instead of *Having problems*).
+On both pages, admins get the same **What people see** card on that page's tab under **Pages** (the pages themselves show only what staff and students see): a **Show ...** tick for every tile and every section, and one Save button. Everything is shown by default (on the student page, planned work is the one exception: off until you turn it on, and then a tile inside a maintenance window reads *Planned work*, with no time, instead of *Having problems*).
 
 - **Staff page:** each of the six tiles, Planned work, Message from IT, This computer (the personal check and the note about computers without the RSJ Agent) and Useful links.
 - **Student page:** Internet, School Wi-Fi, Learning websites, Planned work, Message from IT, Your places, Forgotten your password and Report a problem.
@@ -55,8 +55,8 @@ The page is called **Student page** by default. IT can rename it (for example *P
 
 ### Where to find it and how to switch it on
 
-- **Signed in (preview):** open the **Student page** entry under *School pages* in the menu, as an admin, technician or SLT user. Admins see the settings box at the bottom.
-- **Without signing in (optional, off by default):** tick *Serve the student page without sign-in* in that settings box. It uses the **same listener and port as the staff page** (8480 by default, set on the Staff Status page) at the path `/student`: `http://<server name>:8480/student`. The staff page and the student page each have their own switch; either can be on without the other. If only the student page is on, `http://<server name>:8480/` goes to it.
+- **Signed in (preview):** open the **Student page** entry under *School pages* in the menu, as an admin, technician or SLT user. Admins find the page's settings on the **Student page** tab under **Pages**.
+- **Without signing in (optional, off by default):** tick *Serve the student page without sign-in* on that tab. It uses the **same listener and port as the staff page** (8480 by default, set on the Staff status tab) at the path `/student`: `http://<server name>:8480/student`. The staff page and the student page each have their own switch; either can be on without the other. If only the student page is on, `http://<server name>:8480/` goes to it.
 
 **Read this before switching it on.** Like the staff page it is plain HTTP with no sign-in: anyone who can reach that port can read it. It carries only the three tiles, your shortcuts and text, and the school's logo, never device names, addresses or error text. Do not put anything private in the shortcut list.
 
@@ -69,4 +69,4 @@ The page is called **Student page** by default. IT can rename it (for example *P
 
 The page is the same for everyone and fetches nothing from the internet, so it opens instantly and keeps working through an outage of the school website or the internet link.
 
-_Last updated: 2026-11-19 (v0.197.2)_
+_Last updated: 2026-11-20 (v0.197.4)_
