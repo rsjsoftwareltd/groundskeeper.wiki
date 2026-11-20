@@ -35,7 +35,7 @@ normal rules.
 ## Keeping it private
 
 On the free public server, **the topic is the password**: anyone who knows it can read your alerts. So Groundskeeper makes
-a long random one and will not accept a short topic there unless you use an access token. Treat the topic like a password:
+a long random one and will not accept a topic shorter than 16 characters there, with or without an access token. Treat the topic like a password:
 do not post it anywhere.
 
 Two ways to make it safer:
@@ -62,4 +62,4 @@ Under `notifications.ntfy` in `config.yaml`, so a settings backup carries it.
 
 _Last updated: 2026-11-12_
 
-_Last updated: 2026-11-19 (v0.197.2)_
+_Last updated: 2026-11-20 (v0.197.4)_

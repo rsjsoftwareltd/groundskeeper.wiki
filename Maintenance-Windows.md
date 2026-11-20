@@ -63,8 +63,8 @@ expected rather than as a fault, and the Network card stays green for it.
 The Maintenance Windows card shows these windows read-only. The schedule
 itself -- every upgrade Meraki has planned for your networks, and those
 completed in the last week, with the network, product, version and local
-time -- is at the bottom of the Cisco Meraki connector's own settings
-(Connector Settings -> Cisco Meraki). A newly scheduled upgrade is
+time -- is shown at the bottom of the Cisco Meraki pop-out you get when
+you add the connector from the Catalog tab of Connector Settings. A newly scheduled upgrade is
 announced on the dashboard feed, and again if Meraki moves or cancels it;
 nothing is posted when it completes, because the devices' own expected
 outage and recovery are the record. Untick *Treat Meraki's scheduled
@@ -78,4 +78,4 @@ off.
 - Windows are stored in `config.yaml` under `maintenance_windows`, so they
   travel with a settings backup.
 
-_Last updated: 2026-11-19 (v0.197.2)_
+_Last updated: 2026-11-20 (v0.197.4)_

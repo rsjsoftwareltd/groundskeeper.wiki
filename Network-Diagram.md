@@ -66,8 +66,9 @@ Be careful with the lines. **Only some of them are discovered.**
 - **Everything else is a best guess at the layout.** The firewall is drawn
   joined to the first switch in your list, which is treated as the core. A switch
   with no LLDP evidence is chained to the one before it. Servers, DNS & DHCP,
-  backup, UPS, printers and endpoint groups are drawn joined to that first
-  switch, whether or not they are plugged into it. Meraki devices with no LLDP
+  UPS, printers and endpoint groups are drawn joined to that first switch,
+  whether or not they are plugged into it. Backup is drawn joined to the first
+  server, with a dashed line. Meraki devices with no LLDP
   evidence are drawn joined to it too. Microsoft 365 is drawn joined to the
   Internet.
 - When there is LLDP evidence for more than one level of switches, the switch
@@ -142,4 +143,4 @@ edits. The files are called `groundskeeper-network.png` and
   neighbours.
 - [AI Features](AI-Features) -- the daily question limit.
 
-_Last updated: 2026-11-19 (v0.197.2)_
+_Last updated: 2026-11-20 (v0.197.4)_
