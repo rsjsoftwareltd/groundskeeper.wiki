@@ -89,7 +89,7 @@ dashboard is at `https://localhost:8443`. From another machine, use
 > **A different port:** if another program on the server already uses 8443, a fresh
 > install asks which port to use (or accepts `/PORT=9443` when installed silently), and an
 > upgrade keeps the port you already have. You can change it later under General Settings,
-> About, Web address port; computers running the agent then need setting up again. See
+> About, Web address port (Advanced: turn on Show advanced settings first, on the same About tab); computers running the agent then need setting up again. See
 > [Firewall and Network](Firewall-and-Network) for the firewall rule.
 
 > **Note on the certificate:** because the certificate is self-signed, the
@@ -233,7 +233,7 @@ to:
 
 Groundskeeper checks the public Groundskeeper releases for a newer version: shortly
 after every service start, and then daily by default (hourly or weekly under
-**Settings -> Updates**). When one is found, a notice appears once in the
+**Settings -> Updates**; Advanced: turn on **Show advanced settings** (General Settings, About) first). When one is found, a notice appears once in the
 Dashboard feed and a banner offers three things:
 
 - **Download** -- the installer, fetched through your server, to run yourself.
@@ -262,7 +262,7 @@ builds: newer than the latest public release, for trying what is coming. They ar
 tested by RSJ Software but may still have rough edges, and are published at
 [groundskeeper-beta](https://github.com/rsjsoftwareltd/groundskeeper-beta).
 On Beta your server is offered whichever is newer, the latest beta or the
-latest public release, so you get every public release too; no GitHub token
+latest public release, so you get every public release too; no token
 is needed. Switching back to **Stable** never installs an older version:
 the server stays on the beta it has until a newer public release arrives.
 Feedback on a beta goes in [Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper).
@@ -270,4 +270,4 @@ Feedback on a beta goes in [Discussions](https://github.com/orgs/rsjsoftwareltd/
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper).
 
-_Last updated: 2026-11-16 (v0.196.14)_
+_Last updated: 2026-12-07 (v0.197.40)_

@@ -44,7 +44,7 @@ netsh advfirewall firewall add rule name="Groundskeeper Dashboard (TCP 8443)" `
 **8443 is the default, not a fixed number.** If another program on the server already
 uses 8443 (door access software is a common one), choose another port: the installer asks
 on a fresh install (or accepts `/PORT=9443` for a silent install), and an administrator can
-change it later under **General Settings, About, Web address port**. The firewall rule is
+change it later under **General Settings, About, Web address port** (Advanced: turn on **Show advanced settings** first). The firewall rule is
 named for its port, for example `Groundskeeper Dashboard (TCP 9443)`, and the installer and
 that setting both move it for you. If you manage the firewall yourself, allow the port you
 chose:
@@ -255,4 +255,4 @@ WMI/DCOM (TCP 135 + the dynamic RPC range) from the Groundskeeper server's IP.
 *See also: [Connectors](Connectors) for what each connector does, and
 [Troubleshooting](Troubleshooting) for general first-run checks.*
 
-_Last updated: 2026-11-05 (v0.195.0)_
+_Last updated: 2026-12-07 (v0.197.39)_

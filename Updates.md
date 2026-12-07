@@ -5,7 +5,8 @@ Everything here is under **General Settings -> Updates**, and only administrator
 
 ## Checking for a new version
 
-Groundskeeper asks GitHub whether a newer release exists: **Hourly**, **Daily** (the default) or **Weekly**, and once more
+Groundskeeper asks GitHub whether a newer release exists: **Hourly**, **Daily** (the default) or **Weekly** (Advanced: turn on
+**Show advanced settings** (General Settings, About) first to change it), and once more
 shortly after every service start. **Check for updates** asks straight away. When a newer version is found, a one-time
 notice appears in the Dashboard feed.
 
@@ -19,7 +20,7 @@ The check reads the public list of releases. Nothing about your school is sent w
 - **Beta** -- builds that RSJ has tested on its own lab but that are newer than the latest Stable release. You get new
   features earlier, and you also get every Stable release as it comes out. A Beta build may still have rough edges.
 - **Alpha** -- RSJ's private development builds. It needs a GitHub token for the private repository and is not meant for
-  schools.
+  schools (Advanced: turn on **Show advanced settings** (General Settings, About) first to see it).
 
 <img src="https://groundskeeper.rsjsoftware.com/img/docs/updates-tab.webp" alt="Settings, Updates: the current version with a Check for updates button, the update channel and how often to check, the automatic updates tick box and the hours updates may install." width="1200" height="793" />
 
@@ -41,6 +42,7 @@ installs it without asking. Every automatic update, and any that fails, is writt
 **Install updates automatically only between** limits this to the hours you choose, for example **18:00** and **07:00**
 on the server's own clock (the window may cross midnight). An update found outside the window waits for the first check
 inside it. Leave both times blank to install as soon as an update is found. **Update now** ignores the window.
+(Advanced: turn on **Show advanced settings** (General Settings, About) first to see the hours.)
 
 If an automatic update fails before its installer has started (a download that broke, for example), it is tried again at
 the next check, up to three times for that version. After that it is not tried again on its own, and the feed says so:
@@ -78,4 +80,4 @@ day. It is one plain download of a public file; nothing about your school is sen
 - **You would rather stay on a version for now.** Untick **Allow automatic updates**. Nothing installs until you choose
   **Update now**.
 
-_Last updated: 2026-11-19 (v0.197.2)_
+_Last updated: 2026-12-07 (v0.197.39)_
