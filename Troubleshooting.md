@@ -129,8 +129,8 @@ do.
   and activated straight away. From a webmail address it is checked by hand and
   emailed within a business day; activation is then automatic. Not arrived?
   Check spam, or email licences@rsjsoftware.com.
-- If you already have a key, enter it under **Settings > Licence** (the "Already
-  have a key?" link on the dashboard banner takes you there).
+- If you already have a key, enter it under **Settings > About** (the **Licence** tab on an older version); the "Already
+  have a key?" link on the dashboard banner takes you there.
 - Groundskeeper has a **7-day offline grace period**, so a brief loss of
   internet won't stop it working.
 
@@ -235,4 +235,4 @@ uses for host keys -- but it's worth knowing before a wide agent rollout.
 - [AI Features](AI-Features)
 - [Backup & Restore](Backup-and-Restore)
 
-_Last updated: 2026-11-17 (v0.196.14)_
+_Last updated: 2026-12-16 (v0.197.52)_

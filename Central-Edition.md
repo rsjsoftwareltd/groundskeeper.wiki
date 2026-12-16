@@ -28,7 +28,7 @@ your existing network or VPN. School data stays within the trust's own infrastru
 
 1. Install Groundskeeper on the server that will act as the hub (a trust-level
    server, or the IT team's existing Groundskeeper install).
-2. Enter the trust's Central licence key under **Settings --> Licence**. The
+2. Enter the trust's Central licence key under **Settings --> About** (the **Licence** tab on an older version). The
    server becomes the hub as soon as the key is active -- there is no separate
    role to choose.
 3. Under **Settings --> Organisation**, set this hub's address as schools
@@ -110,4 +110,4 @@ grey **Not checked recently** for those areas. The trust's view never reads
 Yes. Add the school on the hub (**Settings --> Organisation**) and apply its
 pairing bundle on the school's Central page, at any time.
 
-_Last updated: 2026-10-17 (v0.192.4)_
+_Last updated: 2026-12-16 (v0.197.52)_

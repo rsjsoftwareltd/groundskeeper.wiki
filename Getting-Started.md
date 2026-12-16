@@ -199,13 +199,13 @@ do. The key is requested from within the dashboard:
 3. Submit the request. With a school email address your Community key is
    issued and activated straight away. From a webmail address a person checks
    the request and emails the key within a business day: paste it into
-   **Settings > Licence** to activate it. If a request cannot be approved, the
+   **Settings > About** (the **Licence** tab on an older version) to activate it. If a request cannot be approved, the
    banner says so and lets you ask again, ideally with your school email
    address.
 
 If you already have a key (for example you're reinstalling, or upgrading from
 Community to Pro), you can enter it during setup, in the box on the welcome
-screen or above the connector list, or later in **Settings > Licence** -- there's an "Already have
+screen or above the connector list, or later in **Settings > About** (the **Licence** tab on an older version) -- there's an "Already have
 a Pro or Community key?" link on the banner for exactly this.
 
 Running a Multi-Academy Trust? The banner also has a **Groundskeeper Central**
@@ -270,4 +270,4 @@ Feedback on a beta goes in [Discussions](https://github.com/orgs/rsjsoftwareltd/
 Stuck on anything? See [Troubleshooting & FAQ](Troubleshooting) or ask in
 [Discussions](https://github.com/orgs/rsjsoftwareltd/discussions/categories/groundskeeper).
 
-_Last updated: 2026-12-07 (v0.197.40)_
+_Last updated: 2026-12-16 (v0.197.52)_
