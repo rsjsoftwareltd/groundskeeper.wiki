@@ -373,7 +373,7 @@ Backup job status, failures, warnings -- supports Veeam B&R 12 and 13
 
 | | Setting | Default | The rule |
 |---|---|---|---|
-| Threshold | Warn when a job has not run for (days) | 4 | A job whose last backup ended longer ago than this is reported, even if Veeam still shows its last result as Success. The default of 4 days allows for a weekend; a job that runs less often than weekly needs a longer limit. |
+| Threshold | Warn when a job has not run for (days) | 4 | A job whose last backup ended longer ago than this is reported, even if Veeam still shows its last result as Success. The default of 4 days allows for a weekend. With the REST API this applies once a planned run is missed. With Veeam PowerShell, a job that runs less often than weekly needs a longer limit. |
 | Threshold | Critical after (days) | 7 | A job that has not run for this long is reported as critical. It must be more than the warning age. |
 | How often | Poll interval (minutes) | 30 | 30 minutes recommended. |
 
@@ -447,4 +447,4 @@ CPU, RAM, disk, services and uptime for Windows Server infrastructure
 | How often | Automatic re-discovery schedule | Daily | How often Groundskeeper automatically re-queries AD for new or removed servers. |
 | How often | Poll interval (minutes) | 5 | 5 minutes recommended for servers. |
 
-_Last updated: 2026-11-19 (v0.197.2)_
+_Last updated: 2026-12-24 (v0.197.55)_
